@@ -115,7 +115,8 @@ function parseComuniateCards(html) {
       trend24h = diffMatch[1] === 'down' && num > 0 ? -num : num;
     }
 
-    const clubCode = (teamMatch && toClubCode(teamMatch[1])) || 'LAL';
+    const clubCode = teamMatch ? toClubCode(teamMatch[1]) : null;
+    if (!clubCode) continue;
     players.push({
       id: idMatch ? `com_${idMatch[1]}` : `com_${name.toLowerCase().replace(/\W+/g, '_')}`,
       name,
@@ -185,12 +186,13 @@ async function fetchSofascoreStats() {
  */
 async function fetchNextFixtures() {
   const fixturesByClub = new Map();
+  let kickoffAt = null;
   try {
     const res = await fetch('https://www.futbolfantasy.com/laliga/calendario', {
       headers: { 'User-Agent': UA },
       signal: AbortSignal.timeout(20000),
     });
-    if (!res.ok) return { fixturesByClub, matchdayLabel: null };
+    if (!res.ok) return { fixturesByClub, matchdayLabel: null, kickoffAt: null };
     const html = await res.text();
 
     // Buscar partidos con fecha próxima (<div class="date">) donde ambos equipos sean de LaLiga
@@ -201,7 +203,14 @@ async function fetchNextFixtures() {
       const hasDate = card.includes('class="date"');
       if (!hasDate) continue;
 
-      const tooltipMatch = card.match(/data-tooltip="([^"]+)"/);
+      const tsMatch = card.match(/data-timestamp="(\d+)"/);
+      if (!kickoffAt && tsMatch) {
+        const ms = Number(tsMatch[1]) * (tsMatch[1].length <= 10 ? 1000 : 1);
+        if (!Number.isNaN(ms) && ms > Date.now()) {
+          kickoffAt = new Date(ms).toISOString();
+        }
+      }
+
       const roundMatch = card.match(/class="fase">\s*([^<]+?)\s*</);
       const localMatch = card.match(/class="equipo local"[\s\S]*?alt="([^"]+)"/);
       const awayMatch = card.match(/class="equipo visitante"[\s\S]*?alt="([^"]+)"/);
@@ -216,18 +225,71 @@ async function fetchNextFixtures() {
       if (currentRound && roundText && roundText !== currentRound) continue;
 
       if (!fixturesByClub.has(homeCode)) {
-        fixturesByClub.set(homeCode, { nextMatch: `vs ${awayCode} (C)`, isHome: true });
+        fixturesByClub.set(homeCode, { nextMatch: `vs ${awayCode} (C)`, isHome: true, opponent: awayCode });
       }
       if (!fixturesByClub.has(awayCode)) {
-        fixturesByClub.set(awayCode, { nextMatch: `vs ${homeCode} (F)`, isHome: false });
+        fixturesByClub.set(awayCode, { nextMatch: `vs ${homeCode} (F)`, isHome: false, opponent: homeCode });
       }
       if (fixturesByClub.size >= 20) break;
     }
 
-    return { fixturesByClub, matchdayLabel: currentRound };
+    return { fixturesByClub, matchdayLabel: currentRound, kickoffAt };
   } catch {
-    return { fixturesByClub, matchdayLabel: null };
+    return { fixturesByClub, matchdayLabel: null, kickoffAt: null };
   }
+}
+
+async function fetchStandingsDifficulty() {
+  const diffByClub = new Map();
+  try {
+    const res = await fetch('https://www.futbolfantasy.com/laliga/clasificacion', {
+      headers: { 'User-Agent': UA },
+      signal: AbortSignal.timeout(15000),
+    });
+    if (!res.ok) return diffByClub;
+    const html = await res.text();
+    const rows = html.split('<tr').slice(1);
+    let rank = 0;
+    for (const row of rows) {
+      const teamMatch = row.match(/alt="([^"]+)"/) || row.match(/class="nombre"[^>]*>([^<]+)</);
+      if (!teamMatch) continue;
+      const code = toClubCode(teamMatch[1]);
+      if (!code || diffByClub.has(code)) continue;
+      rank++;
+      // Top 4 -> 5, 5-8 -> 4, 9-12 -> 3, 13-16 -> 2, 17-20 -> 1
+      const diff = rank <= 4 ? 5 : rank <= 8 ? 4 : rank <= 12 ? 3 : rank <= 16 ? 2 : 1;
+      diffByClub.set(code, diff);
+      if (rank >= 20) break;
+    }
+  } catch {
+    // Usar dificultad neutra si falla
+  }
+  return diffByClub;
+}
+
+async function fetchProbableLineups() {
+  const probsByName = new Map();
+  try {
+    const res = await fetch('https://www.futbolfantasy.com/laliga/alineaciones-probables', {
+      headers: { 'User-Agent': UA },
+      signal: AbortSignal.timeout(15000),
+    });
+    if (!res.ok) return probsByName;
+    const html = await res.text();
+    const blocks = html.split('class="jugador').slice(1);
+    for (const b of blocks) {
+      const nameMatch = b.match(/class="nombre"[^>]*>([^<]+)</) || b.match(/>([A-ZÁÉÍÓÚÑa-záéíóúñ.\s-]{3,30})<\/a>/);
+      const pctMatch = b.match(/(\d{2,3})\s*%/);
+      if (!nameMatch || !pctMatch) continue;
+      const prob = Math.max(0, Math.min(100, Number(pctMatch[1])));
+      if (!Number.isNaN(prob)) {
+        probsByName.set(normalizeText(nameMatch[1]), prob);
+      }
+    }
+  } catch {
+    // Opcional
+  }
+  return probsByName;
 }
 
 async function fetchInjuriesAndSanctions() {
@@ -254,10 +316,12 @@ async function fetchInjuriesAndSanctions() {
         const reason = reasonMatch ? reasonMatch[1].trim() : type;
         const statusText = statusMatch ? statusMatch[1].trim() : '';
         const isDoubt = /duda|apercibido/i.test(`${statusText} ${reason}`);
+        const isApercibido = /apercibido|4 amarillas/i.test(`${statusText} ${reason}`);
 
         alerts.set(normalizeText(name), {
           status: isDoubt ? 'doubt' : 'injured',
           startProb: isDoubt ? 50 : 0,
+          cards: isApercibido ? 4 : 0,
           note: `${reason}${statusText ? ` · ${statusText}` : ''}`,
         });
 
@@ -348,9 +412,11 @@ async function run() {
       throw new Error(`Extracción insuficiente (${players.length} jugadores). Se conserva el último JSON válido.`);
     }
 
-    const [sofascoreMap, { fixturesByClub, matchdayLabel }, { alerts, news: medicalNews }, jpNews] = await Promise.all([
+    const [sofascoreMap, { fixturesByClub, matchdayLabel, kickoffAt }, diffByClub, probsByName, { alerts, news: medicalNews }, jpNews] = await Promise.all([
       fetchSofascoreStats(),
       fetchNextFixtures(),
+      fetchStandingsDifficulty(),
+      fetchProbableLineups(),
       fetchInjuriesAndSanctions(),
       fetchJornadaPerfectaRSS(),
     ]);
@@ -362,11 +428,14 @@ async function run() {
       const pNorm = normalizeText(p.name);
       const lastWord = pNorm.split(/\s+/).pop();
 
-      // 1. Cruzar calendario real de la jornada
+      // 1. Cruzar calendario real y dificultad del rival
       const fix = fixturesByClub.get(p.club);
       if (fix) {
         p.nextMatch = fix.nextMatch;
         p.isHome = fix.isHome;
+        if (diffByClub.has(fix.opponent)) {
+          p.fixtureDiff = diffByClub.get(fix.opponent);
+        }
       }
 
       // 2. Cruzar medias reales de Mister SofaScore (total y casa/fuera)
@@ -381,11 +450,18 @@ async function run() {
         statsMatched++;
       }
 
-      // 3. Cruzar lesionados/sancionados
+      // 3. Cruzar titularidad probable si existe en FútbolFantasy
+      const probHit = probsByName.get(pNorm) ?? (lastWord && lastWord.length >= 5 ? probsByName.get(lastWord) : undefined);
+      if (typeof probHit === 'number') {
+        p.startProb = probHit;
+      }
+
+      // 4. Cruzar lesionados/sancionados/apercibidos
       const alertHit = alerts.get(pNorm);
       if (alertHit) {
         p.status = alertHit.status;
         p.startProb = alertHit.startProb;
+        if (alertHit.cards) p.cards = alertHit.cards;
         p.note = alertHit.note;
       }
     }
@@ -394,6 +470,7 @@ async function run() {
       updatedAt: new Date().toISOString(),
       sourceStatus: 'ok',
       matchday: matchdayLabel,
+      kickoffAt,
       playerCount: players.length,
       statsMatched,
       fixturesCount: fixturesByClub.size,

@@ -47,8 +47,8 @@ export default {
 
       const prompt =
         mode === 'rivals'
-          ? 'Extrae de esta captura de Mister Fantasy una lista JSON con los rivales y sus saldos o fichajes: {"items":[{"name":"Nombre","value":1000000,"team":"Rival"}]}. Responde SOLO JSON válido.'
-          : 'Extrae de esta captura del mercado de Mister Fantasy una lista JSON de jugadores con su nombre abreviado, club si aparece y precio en euros: {"players":[{"name":"T. Kubo","value":9800000}]}. Responde SOLO JSON válido.';
+          ? 'Extrae de esta captura de plantilla o cláusulas de rival en Mister Fantasy una lista JSON con cada jugador, su club si aparece, su valor y su cláusula exacta en euros: {"items":[{"name":"L. Yamal","club":"BAR","value":21500000,"clausePrice":24500000}]}. Responde SOLO JSON válido.'
+          : 'Extrae de esta captura del mercado de Mister Fantasy una lista JSON de jugadores con su nombre abreviado, club si aparece, precio de mercado y puja mínima en euros: {"players":[{"name":"T. Kubo","club":"RSO","value":9800000,"suggestedBid":9800000}]}. Responde SOLO JSON válido.';
 
       const apiRes = await fetch(
         `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${env.GEMINI_API_KEY}`,

@@ -10,10 +10,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=14" />
+  <link rel="stylesheet" href="./styles.css?v=15" />
 </head>
 <body>
-  <div class="app-shell">
+  <div class="app-shell" id="app-shell">
     <header class="top-bar">
       <div class="brand-cluster">
         <span class="brand-mark" aria-hidden="true">
@@ -41,6 +41,10 @@
     </header>
 
     <main class="main-content">
+      <div id="ocr-progress" class="ocr-progress hidden" role="status" aria-live="polite">
+        <span class="ocr-spinner" aria-hidden="true"></span>
+        <span id="ocr-progress-text">Procesando capturas...</span>
+      </div>
       <!-- VISTA 1: EQUIPO (CAMPO TÁCTICO EDITABLE 1 A 1) -->
       <section class="view active" id="view-equipo" aria-label="Tu equipo y alineación">
         <div id="sim-banner" class="sim-banner hidden" role="status">
@@ -127,10 +131,10 @@
             <h2>Mercado Muy Intenso</h2>
             <span class="hint-text" id="market-count-label">Ciclo actual · Sube capturas</span>
           </div>
-          <div style="display:flex; gap:6px;">
+          <div class="market-upload-actions">
             <button type="button" class="btn-small hidden" id="btn-clear-market">Limpiar</button>
-            <label class="btn-small primary" style="cursor:pointer;">
-              <input type="file" id="market-ocr-upload" accept="image/png,image/jpeg,image/webp" multiple hidden />
+            <label class="btn-small primary file-btn">
+              <input type="file" id="market-ocr-upload" accept="image/png,image/jpeg,image/webp" multiple class="sr-only" />
               Subir capturas
             </label>
           </div>
@@ -157,6 +161,7 @@
           </div>
           <div class="copilot-chips">
             <button type="button" class="chip" data-ask="¿Qué jugador de todos mis rivales debería clausular?">¿A quién clausuro?</button>
+            <button type="button" class="chip" data-ask="¿Qué jugadores míos están en peligro de cláusula hoy?">¿Me pueden robar?</button>
             <button type="button" class="chip" data-ask="¿A quién vendo de mi equipo?">¿A quién vendo?</button>
             <button type="button" class="chip" data-ask="¿Quién tiene riesgo de rotación esta semana?">Rotaciones</button>
           </div>
@@ -179,43 +184,51 @@
         <!-- DETALLE DE UN RIVAL -->
         <div id="rival-detail" class="hidden">
           <div class="rival-detail-head">
-            <button type="button" class="btn-small" id="btn-back-rivals">← Volver</button>
+            <button type="button" class="btn-small" id="btn-back-rivals" aria-label="Volver a la lista de rivales">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5M12 19l-7-7 7-7" />
+              </svg>
+              <span>Volver</span>
+            </button>
             <div class="rival-detail-title">
               <h2 id="rival-detail-name">Rival</h2>
               <span class="hint-text" id="rival-detail-meta"></span>
             </div>
             <button type="button" class="btn-small" id="btn-edit-rival">Editar</button>
-            <label class="btn-small primary" style="cursor:pointer;">
-              <input type="file" id="rival-ocr-upload" accept="image/png,image/jpeg,image/webp" multiple hidden />
+            <label class="btn-small primary file-btn">
+              <input type="file" id="rival-ocr-upload" accept="image/png,image/jpeg,image/webp" multiple class="sr-only" />
               Capturas
             </label>
           </div>
 
-          <form class="copilot-form" id="add-rival-player-form" style="margin-bottom:10px;">
+          <form class="copilot-form rival-add-form" id="add-rival-player-form">
             <input type="text" id="rival-player-input" placeholder="Añadir jugador al rival (ej. Yamal, Pedri...)" autocomplete="off" />
-            <button type="submit" class="btn-small">+ Añadir</button>
+            <button type="submit" class="btn-small">Añadir</button>
           </form>
 
           <div class="bench-list" id="rival-players-list"></div>
 
-          <div style="margin-top:10px; display:flex; justify-content:flex-end;">
+          <div class="rival-danger-actions">
             <button type="button" class="btn-small danger" id="btn-delete-rival">Eliminar rival</button>
           </div>
         </div>
 
-        <div class="scanner-card" style="margin-top:14px;">
+        <div class="scanner-card">
           <div>
             <h2>Worker OCR Avanzado (Opcional)</h2>
             <p class="muted-copy">Sin URL usa el lector OCR integrado en tu móvil. Si despliegas tu Worker, pégalo aquí.</p>
           </div>
-          <label class="input-field" style="margin:0;">
+          <label class="input-field input-field-compact">
             <span>URL del Worker OCR</span>
             <input type="url" id="ocr-worker-url" placeholder="https://brocolis-ocr-proxy.tu-cuenta.workers.dev" />
           </label>
         </div>
 
         <div class="rules-card">
-          <h2>Reglas activas: Brócolis La Liga</h2>
+          <div class="rules-head">
+            <h2>Reglas activas: Brócolis La Liga</h2>
+            <span class="countdown-pill hidden" id="kickoff-countdown"></span>
+          </div>
           <ul class="rules-grid">
             <li><span>Puntuación</span><strong>SofaScore</strong></li>
             <li><span>Máx. plantilla</span><strong>16 jugadores</strong></li>
@@ -226,6 +239,10 @@
           </ul>
           <div class="backup-actions">
             <button type="button" class="btn-secondary" id="btn-export-json">Exportar copia</button>
+            <label class="btn-secondary file-btn">
+              <input type="file" id="import-json-input" accept=".json,application/json" class="sr-only" />
+              Importar copia
+            </label>
             <button type="button" class="btn-secondary" id="btn-reset-demo">Restaurar demo</button>
           </div>
         </div>
@@ -234,7 +251,7 @@
 
     <!-- NAVEGACIÓN INFERIOR (ZONA DEL PULGAR) -->
     <nav class="bottom-nav" aria-label="Navegación principal">
-      <button type="button" class="nav-item active" data-view="equipo">
+      <button type="button" class="nav-item active" data-view="equipo" aria-current="page">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="3" y="3" width="18" height="18" rx="2" />
           <path d="M3 12h18M12 3v18" />
@@ -280,9 +297,9 @@
 
     <div class="sheet-actions-top" id="sheet-actions-top"></div>
 
-    <div class="sheet-tabs">
-      <button type="button" class="sheet-tab active" data-sheet-tab="bench">Mi banquillo</button>
-      <button type="button" class="sheet-tab" data-sheet-tab="market">Simular mercado</button>
+    <div class="sheet-tabs" role="tablist" aria-label="Opciones de sustitución">
+      <button type="button" class="sheet-tab active" data-sheet-tab="bench" role="tab" aria-selected="true">Mi banquillo</button>
+      <button type="button" class="sheet-tab" data-sheet-tab="market" role="tab" aria-selected="false">Simular mercado</button>
     </div>
 
     <div class="sheet-body" id="sheet-body"></div>
@@ -324,8 +341,39 @@
     </form>
   </dialog>
 
-  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+  <!-- DIÁLOGO DE CONFIRMACIÓN PARA ACCIONES DESTRUCTIVAS -->
+  <dialog class="balance-dialog" id="confirm-dialog" aria-labelledby="confirm-dialog-title">
+    <form method="dialog" id="confirm-form">
+      <h2 id="confirm-dialog-title">Confirmar acción</h2>
+      <p class="muted-copy" id="confirm-dialog-msg"></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn-secondary" id="btn-cancel-confirm">Cancelar</button>
+        <button type="submit" class="btn-primary-action danger-action" id="btn-accept-confirm">Confirmar</button>
+      </div>
+    </form>
+  </dialog>
 
-  <script type="module" src="./app.js?v=14"></script>
+  <!-- DIÁLOGO PARA EDITAR CLÁUSULA DE JUGADOR RIVAL -->
+  <dialog class="balance-dialog" id="clause-dialog" aria-labelledby="clause-dialog-title">
+    <form method="dialog" id="clause-form">
+      <h2 id="clause-dialog-title">Editar cláusula</h2>
+      <p class="muted-copy" id="clause-dialog-subtitle"></p>
+      <label class="input-field">
+        <span>Cláusula exacta (€)</span>
+        <input type="number" id="clause-input" step="100000" min="0" required />
+      </label>
+      <div class="dialog-actions">
+        <button type="button" class="btn-secondary" id="btn-cancel-clause">Cancelar</button>
+        <button type="submit" class="btn-primary-action">Guardar cláusula</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite">
+    <span id="toast-msg"></span>
+    <button type="button" class="toast-undo hidden" id="toast-undo">Deshacer</button>
+  </div>
+
+  <script type="module" src="./app.js?v=15"></script>
 </body>
 </html>

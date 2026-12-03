@@ -1,5 +1,5 @@
 import { FORMATIONS, INITIAL_STATE, LEAGUE_RULES, MARKET_PLAYERS, NEWS_FEED, PLAYER_CATALOG, RIVALS } from './data.js';
-import { analyzeSquad, answerCopilotQuestion, computePlayerAnalysis, getClubMidweek, rankClauseTargets, rankMarketPlayers } from './engine.js';
+import { analyzeSquad, answerCopilotQuestion, computePlayerAnalysis, findClauseThreats, getClubMidweek, rankClauseTargets, rankMarketPlayers, suggestSalesForTarget } from './engine.js';
 
 const STORAGE_KEY = 'brocolis_mister_state_v1';
 
@@ -12,6 +12,18 @@ let simulatedSwaps = {}; // { [slotKey]: marketPlayer }
 let liveCatalog = [];
 let liveNews = [];
 let activeRivalId = null;
+let lastFocusedEl = null;
+let pendingConfirmFn = null;
+let editingClauseContext = null; // { rivalId, playerId }
+
+function escapeHtml(str = '') {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
 
 function normalizeText(str = '') {
   return str
@@ -101,12 +113,70 @@ function renderPlayerAvatar(player, sizeClass = '') {
   return `<div class="node-avatar ${sizeClass}">${fallbackHtml}</div>`;
 }
 
-function showToast(msg) {
+function showToast(msg, onUndo = null) {
   const toast = document.getElementById('toast');
-  toast.textContent = msg;
+  const msgEl = document.getElementById('toast-msg');
+  const undoBtn = document.getElementById('toast-undo');
+  msgEl.textContent = msg;
+
+  if (typeof onUndo === 'function') {
+    undoBtn.classList.remove('hidden');
+    undoBtn.onclick = () => {
+      clearTimeout(showToast._t);
+      toast.classList.add('hidden');
+      onUndo();
+    };
+  } else {
+    undoBtn.classList.add('hidden');
+    undoBtn.onclick = null;
+  }
+
   toast.classList.remove('hidden');
   clearTimeout(showToast._t);
-  showToast._t = setTimeout(() => toast.classList.add('hidden'), 2600);
+  showToast._t = setTimeout(() => toast.classList.add('hidden'), onUndo ? 5000 : 2800);
+}
+
+function confirmAction(title, msg, onConfirm) {
+  const dialog = document.getElementById('confirm-dialog');
+  document.getElementById('confirm-dialog-title').textContent = title;
+  document.getElementById('confirm-dialog-msg').textContent = msg;
+  pendingConfirmFn = onConfirm;
+  dialog.showModal();
+}
+
+function simulatePlayerInBestSlot(player) {
+  const formation = FORMATIONS[state.formation];
+  const count = formation[player.pos] || 0;
+  const starters = state.squad.filter((p) => p.starter && p.pos === player.pos);
+
+  // 1. Hueco vacío disponible
+  for (let i = 0; i < count; i++) {
+    const key = `${player.pos}_${i}`;
+    if (!starters[i] && !simulatedSwaps[key]) {
+      simulatedSwaps[key] = player;
+      return { slotKey: key, replaced: null };
+    }
+  }
+
+  // 2. Sustituir al titular con menor xPts (respetando al Capitán si hay otros)
+  let bestIdx = 0;
+  let lowestScore = Infinity;
+  for (let i = 0; i < count; i++) {
+    const key = `${player.pos}_${i}`;
+    if (simulatedSwaps[key]) continue;
+    const candidate = starters[i];
+    if (!candidate) continue;
+    const capPenalty = candidate.id === state.captainId ? 1000 : 0;
+    const score = computePlayerAnalysis(candidate).xPts + capPenalty;
+    if (score < lowestScore) {
+      lowestScore = score;
+      bestIdx = i;
+    }
+  }
+
+  const slotKey = `${player.pos}_${bestIdx}`;
+  simulatedSwaps[slotKey] = player;
+  return { slotKey, replaced: starters[bestIdx] || null };
 }
 
 function getTeamValue() {
@@ -225,11 +295,14 @@ function renderPitch() {
   document.getElementById('doubt-count-badge').textContent = `${doubtCount} ${doubtCount === 1 ? 'duda' : 'dudas'}`;
   document.getElementById('formation-select').value = state.formation;
 
-  const simCount = Object.keys(simulatedSwaps).length;
+  const simList = Object.values(simulatedSwaps);
+  const simCount = simList.length;
   const simBanner = document.getElementById('sim-banner');
   simBanner.classList.toggle('hidden', simCount === 0);
   if (simCount > 0) {
-    document.getElementById('sim-banner-text').textContent = `Simulando ${simCount} ${simCount === 1 ? 'fichaje' : 'fichajes'} en tu 11`;
+    const simCost = simList.reduce((acc, p) => acc + (p.suggestedBid || p.clausePrice || p.value || 0), 0);
+    const projectedBal = state.balance - simCost;
+    document.getElementById('sim-banner-text').textContent = `Simulando ${simCount} ${simCount === 1 ? 'fichaje' : 'fichajes'} · Saldo: € ${formatShortM(projectedBal)}`;
   }
 }
 
@@ -269,7 +342,8 @@ function renderBench() {
 function removePlayerFromSquad(playerId) {
   const idx = state.squad.findIndex((p) => p.id === playerId);
   if (idx === -1) return;
-  const removed = state.squad[idx];
+  const removed = { ...state.squad[idx] };
+  const prevCaptainId = state.captainId;
   state.squad.splice(idx, 1);
   if (state.captainId === playerId) {
     const nextStarter = state.squad.find((p) => p.starter) || state.squad[0];
@@ -277,7 +351,13 @@ function removePlayerFromSquad(playerId) {
   }
   saveState();
   renderAll();
-  showToast(`${removed.name} eliminado de tu equipo`);
+  showToast(`${removed.name} eliminado de tu equipo`, () => {
+    state.squad.splice(idx, 0, removed);
+    state.captainId = prevCaptainId;
+    saveState();
+    renderAll();
+    showToast(`${removed.name} restaurado`);
+  });
 }
 
 function promoteBenchPlayer(playerId) {
@@ -301,6 +381,7 @@ function promoteBenchPlayer(playerId) {
 }
 
 function openSlotSheet(pos, playerId, slotKey, isSimulated = false) {
+  lastFocusedEl = document.activeElement;
   activeSlot = { pos, playerId, slotKey, isSimulated };
   const player = playerId
     ? state.squad.find((p) => p.id === playerId) || simulatedSwaps[slotKey]
@@ -322,8 +403,8 @@ function openSlotSheet(pos, playerId, slotKey, isSimulated = false) {
     strip.className = 'stat-strip';
     strip.innerHTML = `
       <div class="stat-item"><span>Racha últ. 5</span><strong>${formatAvg(stats.last5)} (${formLabel})</strong></div>
-      <div class="stat-item"><span>Próximo partido</span><strong>${player.nextMatch || 'Por confirmar'}</strong></div>
-      <div class="stat-item"><span>Carga intersemanal</span><strong>${midweekLabel}</strong></div>
+      <div class="stat-item"><span>Próximo partido</span><strong>${escapeHtml(player.nextMatch || 'Por confirmar')}</strong></div>
+      <div class="stat-item"><span>Carga intersemanal</span><strong>${escapeHtml(midweekLabel)}</strong></div>
       <div class="stat-item"><span>Puntos esperados</span><strong class="trend-up">${formatAvg(stats.xPts)} xPts</strong></div>
     `;
     topActions.appendChild(strip);
@@ -382,27 +463,58 @@ function openSlotSheet(pos, playerId, slotKey, isSimulated = false) {
 
   renderSheetBody();
   document.getElementById('sheet-backdrop').classList.remove('hidden');
-  document.getElementById('player-sheet').classList.remove('hidden');
+  const sheet = document.getElementById('player-sheet');
+  sheet.classList.remove('hidden');
+  const shell = document.getElementById('app-shell');
+  if (shell) shell.inert = true;
+  document.getElementById('btn-close-sheet').focus();
 }
 
 function closeSheet() {
   activeSlot = null;
   document.getElementById('sheet-backdrop').classList.add('hidden');
   document.getElementById('player-sheet').classList.add('hidden');
+  const shell = document.getElementById('app-shell');
+  if (shell) shell.inert = false;
+  if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+    lastFocusedEl.focus();
+    lastFocusedEl = null;
+  }
+}
+
+function buildDeltaBadges(cand, currentPlayer) {
+  if (!currentPlayer) return '';
+  const candStats = computePlayerAnalysis(cand);
+  const currStats = computePlayerAnalysis(currentPlayer);
+  const diffX = candStats.xPts - currStats.xPts;
+  const diffProb = (cand.startProb || 0) - (currentPlayer.startProb || 0);
+  const diffVal = (cand.suggestedBid || cand.value || 0) - (currentPlayer.value || 0);
+  const sign = (n) => (n > 0 ? '+' : '');
+  const cls = (n) => (n > 0.05 ? 'pos' : n < -0.05 ? 'neg' : '');
+  return `
+    <div class="delta-row">
+      <span class="delta-pill ${cls(diffX)}">${sign(diffX)}${diffX.toFixed(1).replace('.', ',')} xPts</span>
+      <span class="delta-pill ${cls(diffProb)}">${sign(diffProb)}${diffProb}% tit.</span>
+      <span class="delta-pill">${sign(diffVal)}${formatShortM(diffVal)}</span>
+    </div>
+  `;
 }
 
 function renderSheetBody() {
   if (!activeSlot) return;
   const body = document.getElementById('sheet-body');
   body.innerHTML = '';
+  const currentPlayer = activeSlot.playerId
+    ? state.squad.find((p) => p.id === activeSlot.playerId) || simulatedSwaps[activeSlot.slotKey]
+    : null;
 
   if (activeSheetTab === 'bench') {
     const candidates = state.squad
       .filter((p) => !p.starter && p.pos === activeSlot.pos)
-      .sort((a, b) => b.startProb * b.avg - a.startProb * a.avg);
+      .sort((a, b) => computePlayerAnalysis(b).xPts - computePlayerAnalysis(a).xPts);
 
     if (candidates.length === 0) {
-      body.innerHTML = `<p class="muted-copy">No tienes suplentes disponibles en ${activeSlot.pos}. Prueba a simular un fichaje en la pestaña "Simular mercado".</p>`;
+      body.innerHTML = `<p class="muted-copy">No tienes suplentes disponibles en ${escapeHtml(activeSlot.pos)}. Prueba a simular un fichaje en la pestaña "Simular mercado".</p>`;
       return;
     }
 
@@ -411,10 +523,11 @@ function renderSheetBody() {
       row.className = 'player-row';
       row.innerHTML = `
         <div class="row-left">
-          <span class="pos-badge">${cand.pos}</span>
+          ${renderPlayerAvatar(cand, 'sm')}
           <div class="row-info">
-            <div class="row-name">${cand.name} · ${cand.club}</div>
+            <div class="row-name">${escapeHtml(cand.name)} · ${escapeHtml(cand.club)}</div>
             <div class="row-meta">${cand.startProb}% titular · Media ${formatAvg(cand.avg)}</div>
+            ${buildDeltaBadges(cand, currentPlayer)}
           </div>
         </div>
         <button type="button" class="btn-small primary">Elegir</button>
@@ -434,19 +547,24 @@ function renderSheetBody() {
       body.appendChild(row);
     });
   } else {
-    const marketCands = MARKET_PLAYERS.filter((m) => m.pos === activeSlot.pos && m.status !== 'injured');
+    const marketCands = getActiveMarket().filter((m) => m.pos === activeSlot.pos && m.status !== 'injured');
+    if (marketCands.length === 0) {
+      body.innerHTML = `<p class="muted-copy">No hay jugadores de ${escapeHtml(activeSlot.pos)} en tu mercado actual. Sube capturas en Mercado o prueba en el buscador.</p>`;
+      return;
+    }
     marketCands.forEach((mkt) => {
       const fitsBudget = mkt.suggestedBid <= getMaxBidAllowed();
       const row = document.createElement('div');
       row.className = 'player-row';
       row.innerHTML = `
         <div class="row-left">
-          <span class="pos-badge">${mkt.pos}</span>
+          ${renderPlayerAvatar(mkt, 'sm')}
           <div class="row-info">
-            <div class="row-name">${mkt.name} · ${mkt.club}</div>
+            <div class="row-name">${escapeHtml(mkt.name)} · ${escapeHtml(mkt.club)}</div>
             <div class="row-meta">
               Puja ${formatShortM(mkt.suggestedBid)} · ${fitsBudget ? 'Entra en techo' : 'Supera deuda máx.'}
             </div>
+            ${buildDeltaBadges(mkt, currentPlayer)}
           </div>
         </div>
         <button type="button" class="btn-small primary">Simular</button>
@@ -589,10 +707,10 @@ function renderMarket() {
     const simBtn = card.querySelector('[data-sim]');
     if (simBtn) {
       simBtn.addEventListener('click', () => {
-        simulatedSwaps[`${m.pos}_0`] = m;
+        const { replaced } = simulatePlayerInBestSlot(m);
         switchView('equipo');
         renderAll();
-        showToast(`${m.name} añadido en simulación`);
+        showToast(replaced ? `${m.name} simulado por ${replaced.name}` : `${m.name} añadido en simulación`);
       });
     }
 
@@ -604,11 +722,16 @@ function renderMarket() {
     const delMktBtn = card.querySelector('[data-remove-mkt]');
     if (delMktBtn) {
       delMktBtn.addEventListener('click', () => {
-        const base = Array.isArray(state.customMarket) ? state.customMarket : [...MARKET_PLAYERS];
+        const base = Array.isArray(state.customMarket) ? [...state.customMarket] : [...MARKET_PLAYERS];
+        const prevMarket = Array.isArray(state.customMarket) ? [...state.customMarket] : null;
         state.customMarket = base.filter((x) => x.id !== m.id);
         saveState();
         renderAll();
-        showToast(`${m.name} quitado del mercado`);
+        showToast(`${m.name} quitado del mercado`, () => {
+          state.customMarket = prevMarket;
+          saveState();
+          renderAll();
+        });
       });
     }
 
@@ -616,16 +739,7 @@ function renderMarket() {
   });
 }
 
-function buyMarketPlayer(m) {
-  if (state.squad.length >= LEAGUE_RULES.maxSquad) {
-    showToast(`Límite de ${LEAGUE_RULES.maxSquad} jugadores alcanzado en Brócolis`);
-    return;
-  }
-  if (state.squad.some((p) => p.id === m.id)) {
-    showToast(`${m.name} ya está en tu plantilla`);
-    return;
-  }
-
+function executeMarketPurchase(m) {
   state.balance -= m.suggestedBid;
   state.squad.push({
     id: m.id,
@@ -633,6 +747,11 @@ function buyMarketPlayer(m) {
     pos: m.pos,
     club: m.club,
     avg: m.avg,
+    last5Avg: m.last5Avg,
+    nextMatch: m.nextMatch,
+    isHome: m.isHome,
+    midweek: m.midweek,
+    photo: m.photo || null,
     startProb: m.startProb,
     value: m.value,
     trend24h: m.trend24h,
@@ -646,15 +765,43 @@ function buyMarketPlayer(m) {
   showToast(`Fichado ${m.name.replace(/\.$/, '')}. Saldo actualizado.`);
 }
 
+function buyMarketPlayer(m) {
+  if (state.squad.length >= LEAGUE_RULES.maxSquad) {
+    showToast(`Límite de ${LEAGUE_RULES.maxSquad} jugadores alcanzado en Brócolis`);
+    return;
+  }
+  if (state.squad.some((p) => p.id === m.id)) {
+    showToast(`${m.name} ya está en tu plantilla`);
+    return;
+  }
+
+  const maxBid = getMaxBidAllowed();
+  if (m.suggestedBid > maxBid) {
+    const plan = suggestSalesForTarget(state.squad, m.suggestedBid, maxBid, state.captainId);
+    const salesHint = plan.candidates.length
+      ? ` Vende a ${plan.candidates.map((c) => `${c.name} (+${formatShortM(c.value)})`).join(' o ')} para cuadrar caja.`
+      : '';
+    confirmAction(
+      'Puja excede el techo de deuda',
+      `${m.name} (${formatShortM(m.suggestedBid)}) supera tu techo permitido (${formatShortM(maxBid)}) en ${formatShortM(plan.deficit)}.${salesHint} ¿Fichar igualmente?`,
+      () => executeMarketPurchase(m)
+    );
+    return;
+  }
+
+  executeMarketPurchase(m);
+}
+
 function renderNews() {
   const list = document.getElementById('news-list');
   list.innerHTML = '';
-  const squadNames = new Set(state.squad.map((p) => normalizeText(p.name).split(/\s+/).pop()));
+  const trackedPlayers = [...state.squad, ...getActiveMarket()];
+  const trackedNames = new Set(trackedPlayers.map((p) => normalizeText(p.name).split(/\s+/).pop()));
   const baseFeed = liveNews.length > 0 ? liveNews : NEWS_FEED;
   const merged = baseFeed.map((n) => {
     const titleNorm = normalizeText(`${n.title} ${n.impact || ''}`);
-    const hitsSquad = Array.from(squadNames).some((w) => w.length >= 4 && titleNorm.includes(w));
-    return { ...n, relevant: n.relevant || hitsSquad };
+    const hitsTracked = Array.from(trackedNames).some((w) => w.length >= 4 && titleNorm.includes(w));
+    return { ...n, relevant: n.relevant || hitsTracked };
   });
   const items = currentNewsFilter === 'relevant' ? merged.filter((n) => n.relevant) : merged;
 
@@ -730,11 +877,17 @@ function renderRivals() {
     });
     row.querySelector('[data-edit-rival]').addEventListener('click', () => openRivalDialog(r));
     row.querySelector('[data-del-rival]').addEventListener('click', () => {
-      state.rivals = getRivalsList().filter((x) => x.id !== r.id);
-      if (activeRivalId === r.id) activeRivalId = null;
-      saveState();
-      renderRivals();
-      showToast(`Rival ${r.name} eliminado`);
+      confirmAction(
+        `Eliminar a ${r.name}`,
+        `Se borrarán sus ${(r.players || []).length} jugadores guardados.`,
+        () => {
+          state.rivals = getRivalsList().filter((x) => x.id !== r.id);
+          if (activeRivalId === r.id) activeRivalId = null;
+          saveState();
+          renderRivals();
+          showToast(`Rival ${r.name} eliminado`);
+        }
+      );
     });
     list.appendChild(row);
   });
@@ -747,7 +900,7 @@ function renderRivalDetail(rival) {
   const list = document.getElementById('rival-players-list');
   list.innerHTML = '';
   const maxBid = getMaxBidAllowed();
-  const report = analyzeSquad(state.squad, state.formation, maxBid, getActiveMarket());
+  const report = analyzeSquad(state.squad, state.formation, maxBid, getActiveMarket(), state.captainId);
   const ranked = rankClauseTargets([rival], maxBid, report.weakestLine.pos);
 
   if (ranked.length === 0) {
@@ -765,29 +918,46 @@ function renderRivalDetail(rival) {
       <div class="row-left">
         ${renderPlayerAvatar(avatarPlayer, 'sm')}
         <div class="row-info">
-          <div class="row-name">${p.name} · ${p.pos} · ${p.club}</div>
+          <div class="row-name">${escapeHtml(p.name)} · ${escapeHtml(p.pos)} · ${escapeHtml(p.club)}</div>
           <div class="row-meta">
-            Cláusula <strong class="${p.affordable ? 'trend-up' : 'trend-down'}">${formatShortM(p.clausePrice)}</strong> · ${formatAvg(p.analysis.xPts)} xPts (${p.xPtsPerMillion}/M€)
+            Cláusula <button type="button" class="btn-clause-edit ${p.affordable ? 'trend-up' : 'trend-down'}" data-edit-clause="${p.id}" title="Editar cláusula">${formatShortM(p.clausePrice)}</button> · ${formatAvg(p.analysis.xPts)} xPts (${p.xPtsPerMillion}/M€)
           </div>
         </div>
       </div>
       <div class="row-right">
         <button type="button" class="btn-small primary" data-sim-clause="${p.id}">Simular</button>
-        <button type="button" class="btn-small danger" data-del-rp="${p.id}" aria-label="Quitar ${p.name}">×</button>
+        <button type="button" class="btn-small danger" data-del-rp="${p.id}" aria-label="Quitar ${escapeHtml(p.name)}">×</button>
       </div>
     `;
 
+    row.querySelector('[data-edit-clause]').addEventListener('click', () => {
+      editingClauseContext = { rivalId: rival.id, playerId: p.id };
+      document.getElementById('clause-dialog-subtitle').textContent = `${p.name} (${rival.name})`;
+      document.getElementById('clause-input').value = p.clausePrice || Math.round((p.value || 1000000) * 1.5);
+      document.getElementById('clause-dialog').showModal();
+    });
+
     row.querySelector('[data-sim-clause]').addEventListener('click', () => {
-      simulatedSwaps[`${p.pos}_0`] = { ...avatarPlayer, suggestedBid: p.clausePrice };
+      const { replaced } = simulatePlayerInBestSlot({ ...avatarPlayer, suggestedBid: p.clausePrice });
       switchView('equipo');
       renderAll();
-      showToast(`Simulando clausulazo de ${p.name} (${formatShortM(p.clausePrice)})`);
+      showToast(
+        replaced
+          ? `Simulando clausulazo de ${p.name} por ${replaced.name} (${formatShortM(p.clausePrice)})`
+          : `Simulando clausulazo de ${p.name} (${formatShortM(p.clausePrice)})`
+      );
     });
 
     row.querySelector('[data-del-rp]').addEventListener('click', () => {
-      rival.players = (rival.players || []).filter((x) => x.id !== p.id);
+      const prevPlayers = [...(rival.players || [])];
+      rival.players = prevPlayers.filter((x) => x.id !== p.id);
       saveState();
       renderRivals();
+      showToast(`${p.name} quitado de ${rival.name}`, () => {
+        rival.players = prevPlayers;
+        saveState();
+        renderRivals();
+      });
     });
 
     list.appendChild(row);
@@ -799,7 +969,10 @@ function switchView(viewName) {
   document.getElementById(`view-${viewName}`).classList.add('active');
 
   document.querySelectorAll('.nav-item').forEach((btn) => {
-    btn.classList.toggle('active', btn.dataset.view === viewName);
+    const isActive = btn.dataset.view === viewName;
+    btn.classList.toggle('active', isActive);
+    if (isActive) btn.setAttribute('aria-current', 'page');
+    else btn.removeAttribute('aria-current');
   });
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
@@ -808,7 +981,8 @@ function renderSquadAnalysis() {
   const card = document.getElementById('squad-analysis');
   if (!card) return;
   const activeMarket = getActiveMarket();
-  const report = analyzeSquad(state.squad, state.formation, getMaxBidAllowed(), activeMarket);
+  const report = analyzeSquad(state.squad, state.formation, getMaxBidAllowed(), activeMarket, state.captainId);
+  const threats = findClauseThreats(state.squad, getRivalsList(), state.captainId);
 
   const sellsHtml = report.sellCandidates.length
     ? report.sellCandidates
@@ -816,8 +990,8 @@ function renderSquadAnalysis() {
           (p) => `
           <div class="analysis-row">
             <div>
-              <strong>Vender: ${p.name}</strong>
-              <div class="row-meta">${p.analysis.sellReasons.join(' · ')}</div>
+              <strong>Vender: ${escapeHtml(p.name)}</strong>
+              <div class="row-meta">${escapeHtml(p.analysis.sellReasons.join(' · '))}</div>
             </div>
             <button type="button" class="btn-small" data-sell-id="${p.id}">+${formatShortM(p.value)}</button>
           </div>`
@@ -831,8 +1005,8 @@ function renderSquadAnalysis() {
           (m) => `
           <div class="analysis-row">
             <div>
-              <strong>Fichar: ${m.name} (${m.pos})</strong>
-              <div class="row-meta">${formatAvg(m.analysis.xPts)} xPts · ${m.nextMatch} · Puja ${formatShortM(m.suggestedBid)}</div>
+              <strong>Fichar: ${escapeHtml(m.name)} (${escapeHtml(m.pos)})</strong>
+              <div class="row-meta">${formatAvg(m.analysis.xPts)} xPts · ${escapeHtml(m.nextMatch || '')} · Puja ${formatShortM(m.suggestedBid)}</div>
             </div>
             <button type="button" class="btn-small primary" data-sim-rec="${m.id}">Simular</button>
           </div>`
@@ -840,12 +1014,29 @@ function renderSquadAnalysis() {
         .join('')
     : '<div class="analysis-row"><span>Ningún chollo viable entra en tu techo actual.</span></div>';
 
+  const threatsHtml = threats.length
+    ? threats
+        .slice(0, 2)
+        .map(
+          (t) => `
+          <div class="analysis-row">
+            <div>
+              <span class="threat-pill">Riesgo cláusula</span>
+              <strong>${escapeHtml(t.player.name)}</strong>
+              <div class="row-meta">Cláusula est. ${formatShortM(t.clausePrice)} · Puede ${escapeHtml(t.buyers[0].name)} (${formatShortM(t.buyers[0].estimatedCash)})</div>
+            </div>
+          </div>`
+        )
+        .join('')
+    : '';
+
   card.innerHTML = `
     <h2>Diagnóstico estadístico del equipo</h2>
     <div class="analysis-row">
       <span>Línea más floja: <strong>${report.weakestLine.pos} (${formatAvg(report.weakestLine.avgX)} xPts)</strong></span>
       <span class="trend-up"><strong>${formatAvg(report.totalXPts)} xPts</strong> totales</span>
     </div>
+    ${threatsHtml}
     ${sellsHtml}
     ${buysHtml}
   `;
@@ -854,12 +1045,24 @@ function renderSquadAnalysis() {
     btn.addEventListener('click', () => {
       const idx = state.squad.findIndex((p) => p.id === btn.dataset.sellId);
       if (idx === -1) return;
-      const sold = state.squad[idx];
+      const sold = { ...state.squad[idx] };
+      const prevCap = state.captainId;
       state.balance += sold.value;
       state.squad.splice(idx, 1);
+      if (state.captainId === sold.id) {
+        const nextStarter = state.squad.find((p) => p.starter) || state.squad[0];
+        state.captainId = nextStarter ? nextStarter.id : null;
+      }
       saveState();
       renderAll();
-      showToast(`Vendido ${sold.name} (+${formatShortM(sold.value)})`);
+      showToast(`Vendido ${sold.name} (+${formatShortM(sold.value)})`, () => {
+        state.balance -= sold.value;
+        state.squad.splice(idx, 0, sold);
+        state.captainId = prevCap;
+        saveState();
+        renderAll();
+        showToast(`Venta de ${sold.name} deshecha`);
+      });
     });
   });
 
@@ -867,10 +1070,10 @@ function renderSquadAnalysis() {
     btn.addEventListener('click', () => {
       const m = getActiveMarket().find((x) => x.id === btn.dataset.simRec);
       if (!m) return;
-      simulatedSwaps[`${m.pos}_0`] = m;
+      const { replaced } = simulatePlayerInBestSlot(m);
       renderAll();
       window.scrollTo({ top: 0, behavior: 'smooth' });
-      showToast(`Simulando a ${m.name} en tu 11`);
+      showToast(replaced ? `Simulando a ${m.name} por ${replaced.name}` : `Simulando a ${m.name} en tu 11`);
     });
   });
 }
@@ -929,7 +1132,11 @@ document.getElementById('sheet-backdrop').addEventListener('click', closeSheet);
 document.querySelectorAll('.sheet-tab').forEach((tab) => {
   tab.addEventListener('click', () => {
     activeSheetTab = tab.dataset.sheetTab;
-    document.querySelectorAll('.sheet-tab').forEach((t) => t.classList.toggle('active', t === tab));
+    document.querySelectorAll('.sheet-tab').forEach((t) => {
+      const isSelected = t === tab;
+      t.classList.toggle('active', isSelected);
+      t.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+    });
     renderSheetBody();
   });
 });
@@ -1015,10 +1222,10 @@ function renderSearchResults(query) {
     `;
 
     row.querySelector('[data-sim-search]').addEventListener('click', () => {
-      simulatedSwaps[`${p.pos}_0`] = p;
+      const { replaced } = simulatePlayerInBestSlot(p);
       switchView('equipo');
       renderAll();
-      showToast(`Simulando a ${p.name} en tu 11`);
+      showToast(replaced ? `Simulando a ${p.name} por ${replaced.name}` : `Simulando a ${p.name} en tu 11`);
     });
 
     const addBtn = row.querySelector('[data-add-search]');
@@ -1110,7 +1317,23 @@ function matchPlayersFromOcrText(rawText) {
   return Array.from(found.values());
 }
 
-async function runLocalTesseractOcr(files) {
+function setOcrProgress(active, text = '') {
+  const bar = document.getElementById('ocr-progress');
+  const label = document.getElementById('ocr-progress-text');
+  if (bar && label) {
+    bar.classList.toggle('hidden', !active);
+    if (text) label.textContent = text;
+  }
+  ['market-ocr-upload', 'rival-ocr-upload'].forEach((id) => {
+    const input = document.getElementById(id);
+    if (input) {
+      input.disabled = active;
+      input.closest('.file-btn')?.classList.toggle('is-disabled', active);
+    }
+  });
+}
+
+async function runLocalTesseractOcr(files, onProgress) {
   if (!window.Tesseract) {
     await new Promise((resolve, reject) => {
       const s = document.createElement('script');
@@ -1121,8 +1344,9 @@ async function runLocalTesseractOcr(files) {
     });
   }
   let combinedText = '';
-  for (const file of files) {
-    const result = await window.Tesseract.recognize(file, 'spa+eng');
+  for (let i = 0; i < files.length; i++) {
+    if (onProgress) onProgress(i + 1, files.length);
+    const result = await window.Tesseract.recognize(files[i], 'spa+eng');
     combinedText += `\n${result?.data?.text || ''}`;
   }
   return combinedText;
@@ -1131,51 +1355,62 @@ async function runLocalTesseractOcr(files) {
 async function processScreenshots(files, mode) {
   if (!files || files.length === 0) return;
   const workerUrl = localStorage.getItem(WORKER_URL_KEY);
+  setOcrProgress(true, `Preparando ${files.length} captura(s)...`);
 
-  if (workerUrl) {
-    showToast(`Analizando ${files.length} captura(s) en Worker OCR...`);
-    try {
-      const detectedAll = [];
-      for (const file of files) {
-        const form = new FormData();
-        form.append('image', file);
-        form.append('mode', mode);
-        const res = await fetch(workerUrl, { method: 'POST', body: form });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        const items = data.players || data.items || [];
-        items.forEach((item) => detectedAll.push(enrichToMarketPlayer(item)));
-      }
-      if (mode === 'market' && detectedAll.length > 0) {
-        const existing = Array.isArray(state.customMarket) ? state.customMarket : [];
-        const { merged, added } = mergeUniquePlayers(existing, detectedAll);
-        state.customMarket = merged;
-        saveState();
-        renderAll();
-        showToast(`+${added} nuevos · Total ${merged.length} en mercado`);
-      } else if (mode === 'rivals' && activeRivalId && detectedAll.length > 0) {
-        const rival = getRivalsList().find((r) => r.id === activeRivalId);
-        if (rival) {
-          const incoming = detectedAll.map((d) => ({ ...d, clausePrice: Math.round((d.value || 1000000) * 1.5) }));
-          const { merged, added } = mergeUniquePlayers(rival.players || [], incoming);
-          rival.players = merged;
-          saveState();
-          renderRivals();
-          showToast(`+${added} en ${rival.name} · Total ${merged.length} jug.`);
-        }
-      } else {
-        showToast(`OCR completado: ${detectedAll.length} elementos detectados`);
-      }
-      return;
-    } catch {
-      showToast('Fallo en Worker OCR; probando lectura local en el navegador...');
-    }
-  }
-
-  // Lectura OCR local gratuita (Tesseract.js en tu móvil, sin servidores)
-  showToast(`Leyendo ${files.length} captura(s) en el navegador...`);
   try {
-    const text = await runLocalTesseractOcr(files);
+    if (workerUrl) {
+      setOcrProgress(true, `Analizando ${files.length} captura(s) en Worker OCR...`);
+      try {
+        const detectedAll = [];
+        for (let i = 0; i < files.length; i++) {
+          setOcrProgress(true, `Worker OCR: imagen ${i + 1} de ${files.length}...`);
+          const form = new FormData();
+          form.append('image', files[i]);
+          form.append('mode', mode);
+          const res = await fetch(workerUrl, { method: 'POST', body: form });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          const items = data.players || data.items || [];
+          items.forEach((item) => {
+            const enriched = enrichToMarketPlayer(item);
+            if (typeof item.suggestedBid === 'number' && item.suggestedBid > 0) enriched.suggestedBid = item.suggestedBid;
+            if (typeof item.clausePrice === 'number' && item.clausePrice > 0) enriched.clausePrice = item.clausePrice;
+            detectedAll.push(enriched);
+          });
+        }
+        if (mode === 'market' && detectedAll.length > 0) {
+          const existing = Array.isArray(state.customMarket) ? state.customMarket : [];
+          const { merged, added } = mergeUniquePlayers(existing, detectedAll);
+          state.customMarket = merged;
+          saveState();
+          renderAll();
+          showToast(`+${added} nuevos · Total ${merged.length} en mercado`);
+        } else if (mode === 'rivals' && activeRivalId && detectedAll.length > 0) {
+          const rival = getRivalsList().find((r) => r.id === activeRivalId);
+          if (rival) {
+            const incoming = detectedAll.map((d) => ({
+              ...d,
+              clausePrice: d.clausePrice || Math.round((d.value || 1000000) * 1.5),
+            }));
+            const { merged, added } = mergeUniquePlayers(rival.players || [], incoming);
+            rival.players = merged;
+            saveState();
+            renderRivals();
+            showToast(`+${added} en ${rival.name} · Total ${merged.length} jug.`);
+          }
+        } else {
+          showToast(`OCR completado: ${detectedAll.length} elementos detectados`);
+        }
+        return;
+      } catch {
+        setOcrProgress(true, 'Fallo en Worker OCR; cambiando a lectura local...');
+      }
+    }
+
+    // Lectura OCR local gratuita (Tesseract.js en tu móvil, sin servidores)
+    const text = await runLocalTesseractOcr(files, (idx, total) => {
+      setOcrProgress(true, `Leyendo captura ${idx} de ${total} en tu móvil...`);
+    });
     const detected = matchPlayersFromOcrText(text);
     if (detected.length === 0) {
       showToast('No se reconocieron nombres claros en la captura. Prueba acercando la lista.');
@@ -1203,6 +1438,8 @@ async function processScreenshots(files, mode) {
     }
   } catch {
     showToast('No se pudo cargar el lector OCR local (revisa tu conexión)');
+  } finally {
+    setOcrProgress(false);
   }
 }
 
@@ -1212,10 +1449,16 @@ document.getElementById('market-ocr-upload').addEventListener('change', (e) => {
 });
 
 document.getElementById('btn-clear-market').addEventListener('click', () => {
-  state.customMarket = [];
-  saveState();
-  renderAll();
-  showToast('Mercado vaciado para nuevo ciclo');
+  confirmAction(
+    'Vaciar mercado actual',
+    'Se eliminarán los jugadores cargados para iniciar un nuevo ciclo diario.',
+    () => {
+      state.customMarket = [];
+      saveState();
+      renderAll();
+      showToast('Mercado vaciado para nuevo ciclo');
+    }
+  );
 });
 
 document.getElementById('rival-ocr-upload').addEventListener('change', (e) => {
@@ -1273,39 +1516,59 @@ document.getElementById('btn-back-rivals').addEventListener('click', () => {
 
 document.getElementById('btn-delete-rival').addEventListener('click', () => {
   if (!activeRivalId) return;
-  state.rivals = getRivalsList().filter((r) => r.id !== activeRivalId);
-  activeRivalId = null;
-  saveState();
-  renderRivals();
-  showToast('Rival eliminado');
+  const rival = getRivalsList().find((r) => r.id === activeRivalId);
+  confirmAction(
+    `Eliminar a ${rival ? rival.name : 'este rival'}`,
+    'Se borrarán todos los jugadores y cláusulas guardadas de este rival.',
+    () => {
+      state.rivals = getRivalsList().filter((r) => r.id !== activeRivalId);
+      activeRivalId = null;
+      saveState();
+      renderRivals();
+      showToast('Rival eliminado');
+    }
+  );
 });
 
 document.getElementById('add-rival-player-form').addEventListener('submit', (e) => {
   e.preventDefault();
   const input = document.getElementById('rival-player-input');
-  const q = normalizeText(input.value);
+  const rawName = input.value.trim();
+  const q = normalizeText(rawName);
   if (!q || !activeRivalId) return;
   const rival = getRivalsList().find((r) => r.id === activeRivalId);
   if (!rival) return;
 
   const match = getAllSearchablePlayers().find((p) => normalizeText(p.name).includes(q));
-  if (!match) {
-    showToast('Jugador no encontrado en el catálogo de LaLiga');
-    return;
-  }
+  const targetPlayer = match || {
+    id: `man_${Date.now()}`,
+    name: rawName,
+    pos: 'MC',
+    club: 'LAL',
+    avg: 5.5,
+    startProb: 80,
+    value: 1000000,
+    trend24h: 0,
+    status: 'ok',
+  };
+
   rival.players = rival.players || [];
-  if (rival.players.some((p) => normalizeText(p.name) === normalizeText(match.name))) {
-    showToast(`${match.name} ya está en ${rival.name}`);
+  if (rival.players.some((p) => normalizeText(p.name) === normalizeText(targetPlayer.name))) {
+    showToast(`${targetPlayer.name} ya está en ${rival.name}`);
     return;
   }
   rival.players.push({
-    ...match,
-    clausePrice: Math.round((match.value || 1000000) * 1.5),
+    ...targetPlayer,
+    clausePrice: Math.round((targetPlayer.value || 1000000) * 1.5),
   });
   input.value = '';
   saveState();
   renderRivals();
-  showToast(`${match.name} añadido a ${rival.name}`);
+  showToast(
+    match
+      ? `${targetPlayer.name} añadido a ${rival.name}`
+      : `${targetPlayer.name} añadido manualmente (toca su cláusula para ajustar)`
+  );
 });
 
 // Agente IA Copiloto
@@ -1319,6 +1582,7 @@ function runCopilotQuery(question) {
     formation: state.formation,
     balance: state.balance,
     maxBidAllowed: getMaxBidAllowed(),
+    captainId: state.captainId,
   });
   answerEl.textContent = reply;
   answerEl.classList.remove('hidden');
@@ -1347,13 +1611,34 @@ function applyLivePlayerData(target, match) {
   if (typeof match.last5Avg === 'number' && match.last5Avg > 0) target.last5Avg = match.last5Avg;
   if (match.nextMatch) target.nextMatch = match.nextMatch;
   if (typeof match.isHome === 'boolean') target.isHome = match.isHome;
+  if (typeof match.fixtureDiff === 'number') target.fixtureDiff = match.fixtureDiff;
+  if (typeof match.cards === 'number') target.cards = match.cards;
   target.midweek = getClubMidweek(target.club);
   if (match.status && match.status !== 'ok') {
     target.status = match.status;
     target.startProb = match.startProb ?? target.startProb;
     if (match.note) target.note = match.note;
+  } else if (typeof match.startProb === 'number') {
+    target.startProb = match.startProb;
   }
   return target;
+}
+
+function updateKickoffCountdown(kickoffAt) {
+  const pill = document.getElementById('kickoff-countdown');
+  if (!pill || !kickoffAt) return;
+  const kickoffMs = new Date(kickoffAt).getTime();
+  if (Number.isNaN(kickoffMs)) return;
+  const hoursToMatch = Math.round((kickoffMs - Date.now()) / 3600000);
+  const hoursToClauseLock = hoursToMatch - LEAGUE_RULES.clauses.lockBeforeMatchHours;
+  if (hoursToMatch <= 0) {
+    pill.textContent = 'Jornada en juego';
+  } else if (hoursToClauseLock > 0) {
+    pill.textContent = `Cierre cláusulas: ${hoursToClauseLock} h`;
+  } else {
+    pill.textContent = `Cláusulas cerradas · Jornada en ${hoursToMatch} h`;
+  }
+  pill.classList.remove('hidden');
 }
 
 async function hydrateFromDailyJson() {
@@ -1388,6 +1673,7 @@ async function hydrateFromDailyJson() {
     const dateStr = new Date(data.updatedAt).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
     const roundLabel = data.matchday ? ` · ${data.matchday}` : '';
     state.lastUpdated = `Hoy ${dateStr} · ${data.players.length} jug.${roundLabel}`;
+    updateKickoffCountdown(data.kickoffAt);
     saveState();
     renderAll();
   } catch {
@@ -1395,7 +1681,7 @@ async function hydrateFromDailyJson() {
   }
 }
 
-// Exportar copia / Restaurar demo
+// Exportar / Importar copia / Restaurar demo
 document.getElementById('btn-export-json').addEventListener('click', () => {
   const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
@@ -1407,17 +1693,109 @@ document.getElementById('btn-export-json').addEventListener('click', () => {
   showToast('Copia JSON descargada');
 });
 
-document.getElementById('btn-reset-demo').addEventListener('click', () => {
-  state = structuredClone(INITIAL_STATE);
-  simulatedSwaps = {};
-  saveState();
-  renderAll();
-  showToast('Datos demo restaurados');
+document.getElementById('import-json-input').addEventListener('change', async (e) => {
+  const file = e.target.files?.[0];
+  e.target.value = '';
+  if (!file) return;
+  try {
+    const parsed = JSON.parse(await file.text());
+    if (!parsed || !Array.isArray(parsed.squad) || typeof parsed.balance !== 'number') {
+      showToast('El archivo JSON no tiene un formato válido de Brócolis');
+      return;
+    }
+    state = parsed;
+    simulatedSwaps = {};
+    saveState();
+    renderAll();
+    showToast(`Copia importada (${state.squad.length} jugadores)`);
+  } catch {
+    showToast('Error al leer el archivo JSON');
+  }
 });
 
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && activeSlot) closeSheet();
+document.getElementById('btn-reset-demo').addEventListener('click', () => {
+  confirmAction(
+    'Restaurar datos demo',
+    'Se perderán tu plantilla, saldo y rivales guardados en este dispositivo si no has exportado copia.',
+    () => {
+      state = structuredClone(INITIAL_STATE);
+      simulatedSwaps = {};
+      saveState();
+      renderAll();
+      showToast('Datos demo restaurados');
+    }
+  );
 });
+
+// Diálogos de confirmación y cláusula
+const confirmDialog = document.getElementById('confirm-dialog');
+document.getElementById('btn-cancel-confirm').addEventListener('click', () => {
+  pendingConfirmFn = null;
+  confirmDialog.close();
+});
+document.getElementById('confirm-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const fn = pendingConfirmFn;
+  pendingConfirmFn = null;
+  confirmDialog.close();
+  if (typeof fn === 'function') fn();
+});
+
+const clauseDialog = document.getElementById('clause-dialog');
+document.getElementById('btn-cancel-clause').addEventListener('click', () => {
+  editingClauseContext = null;
+  clauseDialog.close();
+});
+document.getElementById('clause-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (!editingClauseContext) return;
+  const rival = getRivalsList().find((r) => r.id === editingClauseContext.rivalId);
+  const player = rival?.players?.find((p) => p.id === editingClauseContext.playerId);
+  const newVal = Number(document.getElementById('clause-input').value);
+  if (player && !Number.isNaN(newVal) && newVal >= 0) {
+    player.clausePrice = newVal;
+    saveState();
+    renderRivals();
+    showToast(`Cláusula de ${player.name} actualizada a ${formatShortM(newVal)}`);
+  }
+  editingClauseContext = null;
+  clauseDialog.close();
+});
+
+// Trampa de foco, Escape y gesto deslizar para cerrar en Bottom Sheet
+const playerSheet = document.getElementById('player-sheet');
+document.addEventListener('keydown', (e) => {
+  if (!activeSlot) return;
+  if (e.key === 'Escape') {
+    closeSheet();
+    return;
+  }
+  if (e.key === 'Tab') {
+    const focusables = playerSheet.querySelectorAll('button:not([disabled]), [href], input, select, [tabindex]:not([tabindex="-1"])');
+    if (focusables.length === 0) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+});
+
+let sheetTouchStartY = null;
+playerSheet.addEventListener('touchstart', (e) => {
+  if (e.target.closest('.sheet-body') && document.getElementById('sheet-body').scrollTop > 0) return;
+  sheetTouchStartY = e.touches[0].clientY;
+}, { passive: true });
+playerSheet.addEventListener('touchend', (e) => {
+  if (sheetTouchStartY === null) return;
+  const deltaY = e.changedTouches[0].clientY - sheetTouchStartY;
+  sheetTouchStartY = null;
+  if (deltaY > 70) closeSheet();
+}, { passive: true });
 
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js').catch(() => {});

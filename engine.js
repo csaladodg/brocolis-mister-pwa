@@ -69,7 +69,8 @@ export function computePlayerAnalysis(player) {
   };
 }
 
-export function analyzeSquad(squad, formationName, maxBidAllowed, marketPlayers) {
+export function analyzeSquad(squad, formationName, maxBidAllowed, marketPlayers, captainId = null) {
+  const effectiveCaptainId = captainId ?? squad.captainId ?? null;
   const formation = FORMATIONS[formationName];
   const enriched = squad.map((p) => ({ ...p, analysis: computePlayerAnalysis(p) }));
 
@@ -109,7 +110,7 @@ export function analyzeSquad(squad, formationName, maxBidAllowed, marketPlayers)
     totalXPts: Number(
       enriched
         .filter((p) => p.starter)
-        .reduce((acc, p) => acc + p.analysis.xPts * (p.id === squad.captainId ? LEAGUE_RULES.captainMultiplier : 1), 0)
+        .reduce((acc, p) => acc + p.analysis.xPts * (p.id === effectiveCaptainId ? LEAGUE_RULES.captainMultiplier : 1), 0)
         .toFixed(1)
     ),
   };
@@ -156,13 +157,61 @@ export function rankClauseTargets(rivals, maxBidAllowed, weakestPos) {
 }
 
 /**
+ * Detecta qué jugadores propios (excepto el Capitán Leyenda blindado)
+ * están al alcance de la caja líquida estimada de algún rival.
+ */
+export function findClauseThreats(squad, rivals, captainId) {
+  const threats = [];
+  for (const p of squad || []) {
+    if (p.id === captainId) continue;
+    const myClause = p.clausePrice || Math.round((p.value || 1000000) * 1.5);
+    const buyers = (rivals || [])
+      .filter((r) => (r.estimatedCash || 0) >= myClause)
+      .sort((a, b) => (b.estimatedCash || 0) - (a.estimatedCash || 0));
+    if (buyers.length > 0) {
+      threats.push({
+        player: p,
+        clausePrice: myClause,
+        buyers,
+      });
+    }
+  }
+  return threats.sort((a, b) => (b.player.avg || 0) - (a.player.avg || 0));
+}
+
+/**
+ * Calcula cuánto falta para encajar un fichaje en el techo de deuda y qué venta lo cubre.
+ */
+export function suggestSalesForTarget(squad, targetCost, maxBidAllowed, captainId) {
+  const deficit = targetCost - maxBidAllowed;
+  if (deficit <= 0) return { deficit: 0, candidates: [] };
+  const candidates = (squad || [])
+    .filter((p) => p.id !== captainId)
+    .map((p) => {
+      const analysis = computePlayerAnalysis(p);
+      // Al vender un jugador, el saldo sube +value y el 25% de equipo baja -0.25*value -> neto +0.75*value al techo
+      const netRoofGain = Math.round((p.value || 0) * (1 - LEAGUE_RULES.debtMultiplier));
+      return { ...p, analysis, netRoofGain };
+    })
+    .sort((a, b) => {
+      if (b.analysis.sellScore !== a.analysis.sellScore) return b.analysis.sellScore - a.analysis.sellScore;
+      return (a.starter ? 1 : 0) - (b.starter ? 1 : 0) || a.analysis.xPts - b.analysis.xPts;
+    });
+  const singleCover = candidates.filter((c) => c.netRoofGain >= deficit).slice(0, 2);
+  return {
+    deficit,
+    candidates: singleCover.length > 0 ? singleCover : candidates.slice(0, 2),
+  };
+}
+
+/**
  * Agente analítico local: responde preguntas sobre cláusulas, ventas, fichajes,
  * rotaciones y deuda usando los datos reales del estado actual de la liga.
  */
-export function answerCopilotQuestion(question, { squad, rivals, market, allPlayers, formation, balance, maxBidAllowed }) {
+export function answerCopilotQuestion(question, { squad, rivals, market, allPlayers, formation, balance, maxBidAllowed, captainId }) {
   const norm = (s = '') => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const q = norm(question);
-  const report = analyzeSquad(squad, formation, maxBidAllowed, market);
+  const report = analyzeSquad(squad, formation, maxBidAllowed, market, captainId);
   const clauses = rankClauseTargets(rivals, maxBidAllowed, report.weakestLine.pos);
   const fmtM = (n) => `${(n / 1000000).toFixed(1).replace('.', ',')} M`;
 
@@ -173,7 +222,7 @@ export function answerCopilotQuestion(question, { squad, rivals, market, allPlay
     return words.some((w) => q.includes(w));
   });
 
-  if (matchedPlayer && !/clausul|vend|rotaci|fich|saldo|deuda/.test(q)) {
+  if (matchedPlayer && !/clausul|vend|rotaci|fich|saldo|deuda|peligro|robar|blind/.test(q)) {
     const st = computePlayerAnalysis(matchedPlayer);
     const inSquad = squad.some((p) => norm(p.name) === norm(matchedPlayer.name));
     const inRival = clauses.find((c) => norm(c.name) === norm(matchedPlayer.name));
@@ -189,6 +238,19 @@ export function answerCopilotQuestion(question, { squad, rivals, market, allPlay
         : inRival
           ? `• En rival ${inRival.rivalName}: cláusula ${fmtM(inRival.clausePrice)} € (${inRival.affordable ? 'viable' : 'excede tu techo'}).`
           : '• Estado: disponible en catálogo LaLiga.',
+    ].join('\n');
+  }
+
+  if (/peligro|proteg|blind|me pueden robar|robo/.test(q)) {
+    const threats = findClauseThreats(squad, rivals, captainId);
+    if (threats.length === 0) {
+      return 'Ninguno de tus jugadores no blindados está al alcance de la caja líquida actual de tus rivales.';
+    }
+    return [
+      `Jugadores tuyos a tiro de cláusula hoy (${threats.length}):`,
+      ...threats.slice(0, 4).map(
+        (t) => `• ${t.player.name} (cláusula est. ${fmtM(t.clausePrice)} €): ${t.buyers.map((b) => `${b.name} (${fmtM(b.estimatedCash)} €)`).join(', ')}`
+      ),
     ].join('\n');
   }
 
