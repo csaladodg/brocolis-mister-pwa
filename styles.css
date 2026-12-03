@@ -446,7 +446,7 @@ button:disabled {
 
 .prob-low {
   background: var(--accent-red-dim);
-  color: var(--accent-red);
+  color: #ff6b8f;
 }
 
 .captain-tag {

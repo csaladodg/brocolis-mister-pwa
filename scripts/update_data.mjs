@@ -399,12 +399,13 @@ async function run() {
     const byId = new Map();
     for (let page = 1; page <= 12; page++) {
       const html = await fetchComuniatePage(page);
+      const rawCount = (html.match(/class="ficha-player/g) || []).length;
+      if (rawCount === 0) break;
       const batch = parseComuniateCards(html);
-      if (batch.length === 0) break;
       for (const p of batch) {
         if (!byId.has(p.id)) byId.set(p.id, p);
       }
-      if (batch.length < 50) break;
+      if (rawCount < 50) break;
     }
 
     const players = Array.from(byId.values());

@@ -1473,6 +1473,8 @@ const addRivalDialog = document.getElementById('add-rival-dialog');
 function openRivalDialog(rival = null) {
   editingRivalId = rival ? rival.id : null;
   document.getElementById('add-rival-title').textContent = rival ? 'Editar rival' : 'Añadir rival';
+  const submitBtn = document.querySelector('#add-rival-form button[type="submit"]');
+  if (submitBtn) submitBtn.textContent = rival ? 'Guardar cambios' : 'Crear rival';
   document.getElementById('rival-name-input').value = rival ? rival.name : '';
   document.getElementById('rival-cash-input').value = rival ? rival.estimatedCash || 0 : 3000000;
   addRivalDialog.showModal();
