@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T13:46:08.360Z",
+  "updatedAt": "2026-12-03T15:26:23.578Z",
   "sourceStatus": "ok",
   "playerCount": 484,
   "players": [
@@ -3478,7 +3478,7 @@
       "status": "injured",
       "startProb": 0,
       "avg": 5.5,
-      "note": "Fractura de mandíbula · Baja hasta enero"
+      "note": "Fractura de mandíbula · Puede competir con máscara"
     },
     {
       "id": "com_24691",
@@ -5512,9 +5512,10 @@
       "value": 1030000,
       "trend24h": 8000,
       "photo": "https://www.comuniate.com/caras3/3244.png?v=3.97",
-      "status": "ok",
-      "startProb": 80,
-      "avg": 5.5
+      "status": "doubt",
+      "startProb": 50,
+      "avg": 5.5,
+      "note": "Molestias sin determinar · Duda para la jornada 15"
     },
     {
       "id": "com_58954",
@@ -6363,150 +6364,150 @@
       "club": "JP",
       "tag": "ÚLTIMA HORA",
       "relevant": false,
-      "time": "3/12, 14:30",
-      "title": "Actualizadas las Alineaciones Probables para la Jornada 15",
-      "impact": "La entrada Actualizadas las Alineaciones Probables para la Jornada 15 se publicó primero en Jornada Perfecta. Comienza una nueva semana y...",
-      "url": "https://www.jornadaperfecta.com/blog/alineaciones-probables-j15-laliga-26-27/"
+      "time": "3/12, 13:46",
+      "title": "Lamine Yamal: Parte médico oficial y tiempo de baja",
+      "impact": "La entrada Lamine Yamal: Parte médico oficial y tiempo de baja se publicó primero en Jornada Perfecta. Malas noticias en el FC Barcelona....",
+      "url": "https://www.jornadaperfecta.com/blog/lamine-yamal-parte-medico-barcelona/"
     },
     {
       "id": "jp_2",
       "club": "JP",
       "tag": "ÚLTIMA HORA",
       "relevant": false,
-      "time": "3/12, 14:15",
-      "title": "Quique habla de Boyé, Ángel Pérez, Koski y Denis Suárez",
-      "impact": "La entrada Quique habla de Boyé, Ángel Pérez, Koski y Denis Suárez se publicó primero en Jornada Perfecta. Quique Sánchez Flores ha compa...",
-      "url": "https://www.jornadaperfecta.com/blog/quique-previa-alaves-espanyol-j15-26-27/"
+      "time": "3/12, 13:45",
+      "title": "Fortuño rinde a nivel de portero TOP Fantasy en el RCD Espanyol",
+      "impact": "La entrada Fortuño rinde a nivel de portero TOP Fantasy en el RCD Espanyol se publicó primero en Jornada Perfecta. El RCD Espanyol tenía ...",
+      "url": "https://www.jornadaperfecta.com/blog/fortuno-portero-top-fantasy-espanyol/"
     },
     {
       "id": "jp_3",
       "club": "JP",
       "tag": "ÚLTIMA HORA",
       "relevant": false,
-      "time": "3/12, 13:48",
-      "title": "Koundé entrena con el grupo y Lamine Yamal en el gimnasio",
-      "impact": "La entrada Koundé entrena con el grupo y Lamine Yamal en el gimnasio se publicó primero en Jornada Perfecta. Buenas noticias en el entren...",
-      "url": "https://www.jornadaperfecta.com/blog/kounde-estado-barcelona-j15/"
+      "time": "3/12, 13:30",
+      "title": "Actualizadas las Alineaciones Probables para la Jornada 15",
+      "impact": "La entrada Actualizadas las Alineaciones Probables para la Jornada 15 se publicó primero en Jornada Perfecta. Comienza una nueva semana y...",
+      "url": "https://www.jornadaperfecta.com/blog/alineaciones-probables-j15-laliga-26-27/"
     },
     {
       "id": "jp_4",
       "club": "JP",
       "tag": "ÚLTIMA HORA",
       "relevant": false,
-      "time": "3/12, 13:45",
-      "title": "Iván Romero y Ratkov vuelven al grupo tras no jugar en Copa",
-      "impact": "La entrada Iván Romero y Ratkov vuelven al grupo tras no jugar en Copa se publicó primero en Jornada Perfecta. Derrota del Levante UD en ...",
-      "url": "https://www.jornadaperfecta.com/blog/ivan-romero-estado-levante-j15/"
+      "time": "3/12, 13:15",
+      "title": "Quique habla de Boyé, Ángel Pérez, Koski y Denis Suárez",
+      "impact": "La entrada Quique habla de Boyé, Ángel Pérez, Koski y Denis Suárez se publicó primero en Jornada Perfecta. Quique Sánchez Flores ha compa...",
+      "url": "https://www.jornadaperfecta.com/blog/quique-previa-alaves-espanyol-j15-26-27/"
     },
     {
       "id": "jp_5",
       "club": "JP",
       "tag": "ÚLTIMA HORA",
       "relevant": false,
-      "time": "3/12, 13:27",
-      "title": "Ander Guevara pasará por quirófano por una fractura facial",
-      "impact": "La entrada Ander Guevara pasará por quirófano por una fractura facial se publicó primero en Jornada Perfecta. El Deportivo Alavés ha hech...",
-      "url": "https://www.jornadaperfecta.com/blog/ander-guevara-fractura-facial-alaves/"
+      "time": "3/12, 12:48",
+      "title": "Koundé entrena con el grupo tras pedir el cambio ante el Atleti",
+      "impact": "La entrada Koundé entrena con el grupo tras pedir el cambio ante el Atleti se publicó primero en Jornada Perfecta. Buenas noticias en el ...",
+      "url": "https://www.jornadaperfecta.com/blog/kounde-estado-barcelona-j15/"
     },
     {
       "id": "jp_6",
       "club": "JP",
       "tag": "ÚLTIMA HORA",
       "relevant": false,
-      "time": "3/12, 13:25",
-      "title": "El «Plan» para la rotación de Lamine Yamal en LaLiga",
-      "impact": "La entrada El «Plan» para la rotación de Lamine Yamal en LaLiga se publicó primero en Jornada Perfecta. El FC Barcelona tiene un plan par...",
-      "url": "https://www.jornadaperfecta.com/blog/plan-rotacion-lamine-yamal/"
+      "time": "3/12, 12:45",
+      "title": "Iván Romero y Ratkov vuelven al grupo tras no jugar en Copa",
+      "impact": "La entrada Iván Romero y Ratkov vuelven al grupo tras no jugar en Copa se publicó primero en Jornada Perfecta. Derrota del Levante UD en ...",
+      "url": "https://www.jornadaperfecta.com/blog/ivan-romero-estado-levante-j15/"
     },
     {
       "id": "jp_7",
       "club": "JP",
       "tag": "ÚLTIMA HORA",
       "relevant": false,
-      "time": "3/12, 12:44",
-      "title": "Yuri ya entrena con el grupo; Dani Vivian sigue al margen",
-      "impact": "La entrada Yuri ya entrena con el grupo; Dani Vivian sigue al margen se publicó primero en Jornada Perfecta. Buenas noticias en el entren...",
-      "url": "https://www.jornadaperfecta.com/blog/yuri-estado-athletic-j15/"
+      "time": "3/12, 12:27",
+      "title": "Ander Guevara pasará por quirófano por una fractura facial",
+      "impact": "La entrada Ander Guevara pasará por quirófano por una fractura facial se publicó primero en Jornada Perfecta. El Deportivo Alavés ha hech...",
+      "url": "https://www.jornadaperfecta.com/blog/ander-guevara-fractura-facial-alaves/"
     },
     {
       "id": "jp_8",
       "club": "JP",
       "tag": "ÚLTIMA HORA",
       "relevant": false,
-      "time": "3/12, 12:30",
-      "title": "Mario Martín entra en la convocatoria de Copa del Rey",
-      "impact": "La entrada Mario Martín entra en la convocatoria de Copa del Rey se publicó primero en Jornada Perfecta. Contratiempo en el Getafe CF. Ma...",
-      "url": "https://www.jornadaperfecta.com/blog/mario-martin-lesion-getafe-cf-2/"
+      "time": "3/12, 12:25",
+      "title": "El «Plan» para la rotación de Lamine Yamal en LaLiga",
+      "impact": "La entrada El «Plan» para la rotación de Lamine Yamal en LaLiga se publicó primero en Jornada Perfecta. El FC Barcelona tiene un plan par...",
+      "url": "https://www.jornadaperfecta.com/blog/plan-rotacion-lamine-yamal/"
     },
     {
       "id": "jp_9",
       "club": "JP",
       "tag": "ÚLTIMA HORA",
       "relevant": false,
-      "time": "3/12, 12:23",
-      "title": "Matarazzo espera contar con Óskarsson y Héctor Fort para la J15",
-      "impact": "La entrada Matarazzo espera contar con Óskarsson y Héctor Fort para la J15 se publicó primero en Jornada Perfecta. Derrota de la Real Soc...",
-      "url": "https://www.jornadaperfecta.com/blog/oskarsson-estado-real-sociedad-j15/"
+      "time": "3/12, 11:44",
+      "title": "Yuri ya entrena con el grupo; Dani Vivian sigue al margen",
+      "impact": "La entrada Yuri ya entrena con el grupo; Dani Vivian sigue al margen se publicó primero en Jornada Perfecta. Buenas noticias en el entren...",
+      "url": "https://www.jornadaperfecta.com/blog/yuri-estado-athletic-j15/"
     },
     {
       "id": "jp_10",
       "club": "JP",
       "tag": "ÚLTIMA HORA",
       "relevant": false,
-      "time": "3/12, 11:58",
-      "title": "Antony y Ez Abde no entrenan con el grupo, ¿preocupa?",
-      "impact": "La entrada Antony y Ez Abde no entrenan con el grupo, ¿preocupa? se publicó primero en Jornada Perfecta. El Real Betis comienza a prepara...",
-      "url": "https://www.jornadaperfecta.com/blog/antony-ez-abde-estado-betis-j15/"
+      "time": "3/12, 11:30",
+      "title": "Mario Martín entra en la convocatoria de Copa del Rey",
+      "impact": "La entrada Mario Martín entra en la convocatoria de Copa del Rey se publicó primero en Jornada Perfecta. Contratiempo en el Getafe CF. Ma...",
+      "url": "https://www.jornadaperfecta.com/blog/mario-martin-lesion-getafe-cf-2/"
     },
     {
       "id": "jp_11",
       "club": "JP",
       "tag": "ÚLTIMA HORA",
       "relevant": false,
-      "time": "3/12, 11:36",
-      "title": "Zabiri vuelve a entrenar con normalidad tras dar el susto",
-      "impact": "La entrada Zabiri vuelve a entrenar con normalidad tras dar el susto se publicó primero en Jornada Perfecta. El Racing de Santander vivió...",
-      "url": "https://www.jornadaperfecta.com/blog/zabiri-golpe-tobillo/"
+      "time": "3/12, 11:23",
+      "title": "Matarazzo espera contar con Óskarsson y Héctor Fort para la J15",
+      "impact": "La entrada Matarazzo espera contar con Óskarsson y Héctor Fort para la J15 se publicó primero en Jornada Perfecta. Derrota de la Real Soc...",
+      "url": "https://www.jornadaperfecta.com/blog/oskarsson-estado-real-sociedad-j15/"
     },
     {
       "id": "jp_12",
       "club": "JP",
       "tag": "ÚLTIMA HORA",
       "relevant": false,
-      "time": "3/12, 11:35",
-      "title": "Junior Firpo, al margen en el entrenamiento del Real Betis",
-      "impact": "La entrada Junior Firpo, al margen en el entrenamiento del Real Betis se publicó primero en Jornada Perfecta. Novedades en el entrenamien...",
-      "url": "https://www.jornadaperfecta.com/blog/junior-firpo-estado-betis-j15/"
+      "time": "3/12, 10:58",
+      "title": "Antony y Ez Abde no entrenan con el grupo, ¿preocupa?",
+      "impact": "La entrada Antony y Ez Abde no entrenan con el grupo, ¿preocupa? se publicó primero en Jornada Perfecta. El Real Betis comienza a prepara...",
+      "url": "https://www.jornadaperfecta.com/blog/antony-ez-abde-estado-betis-j15/"
     },
     {
       "id": "jp_13",
       "club": "JP",
       "tag": "ÚLTIMA HORA",
       "relevant": false,
-      "time": "3/12, 10:41",
-      "title": "Borja Iglesias y Aspas no jugaron en Copa del Rey por molestias",
-      "impact": "La entrada Borja Iglesias y Aspas no jugaron en Copa del Rey por molestias se publicó primero en Jornada Perfecta. El RC Celta de Vigo vi...",
-      "url": "https://www.jornadaperfecta.com/blog/borja-iglesias-aspas-estado-celta-j15/"
+      "time": "3/12, 10:36",
+      "title": "Zabiri vuelve a entrenar con normalidad tras dar el susto",
+      "impact": "La entrada Zabiri vuelve a entrenar con normalidad tras dar el susto se publicó primero en Jornada Perfecta. El Racing de Santander vivió...",
+      "url": "https://www.jornadaperfecta.com/blog/zabiri-golpe-tobillo/"
     },
     {
       "id": "jp_14",
       "club": "JP",
       "tag": "ÚLTIMA HORA",
       "relevant": false,
-      "time": "3/12, 10:06",
-      "title": "Los Mejores Capitanes Fantasy para la jornada 15 de LaLiga",
-      "impact": "La entrada Los Mejores Capitanes Fantasy para la jornada 15 de LaLiga se publicó primero en Jornada Perfecta. Los Capitanes en Fantasy ll...",
-      "url": "https://www.jornadaperfecta.com/blog/capitanes-fantasy-j15-laliga-26-27/"
+      "time": "3/12, 10:35",
+      "title": "Junior Firpo, al margen en el entrenamiento del Real Betis",
+      "impact": "La entrada Junior Firpo, al margen en el entrenamiento del Real Betis se publicó primero en Jornada Perfecta. Novedades en el entrenamien...",
+      "url": "https://www.jornadaperfecta.com/blog/junior-firpo-estado-betis-j15/"
     },
     {
       "id": "jp_15",
       "club": "JP",
       "tag": "ÚLTIMA HORA",
       "relevant": false,
-      "time": "3/12, 09:00",
-      "title": "Podcast Fantasy Jornada 15 de LaLiga: alineaciones, dudas y chollos para Biwenger y LaLiga Fantasy",
-      "impact": "La entrada Podcast Fantasy Jornada 15 de LaLiga: alineaciones, dudas y chollos para Biwenger y LaLiga Fantasy se publicó primero en Jorna...",
-      "url": "https://www.jornadaperfecta.com/blog/podcast-fantasy-jornada-15-2026-27/"
+      "time": "3/12, 09:41",
+      "title": "Borja Iglesias y Aspas no jugaron en Copa del Rey por molestias",
+      "impact": "La entrada Borja Iglesias y Aspas no jugaron en Copa del Rey por molestias se publicó primero en Jornada Perfecta. El RC Celta de Vigo vi...",
+      "url": "https://www.jornadaperfecta.com/blog/borja-iglesias-aspas-estado-celta-j15/"
     },
     {
       "id": "ff_1",
@@ -6523,8 +6524,8 @@
       "tag": "LESIÓN",
       "relevant": false,
       "time": "Actualizado hoy",
-      "title": "Ander Guevara: Fractura de mandíbula",
-      "impact": "Baja hasta enero"
+      "title": "Hugo Novoa: Lesión en los isquiotibiales",
+      "impact": "Baja hasta mediados de diciembre"
     },
     {
       "id": "ff_3",
@@ -6532,8 +6533,8 @@
       "tag": "LESIÓN",
       "relevant": false,
       "time": "Actualizado hoy",
-      "title": "Hugo Novoa: Lesión en los isquiotibiales",
-      "impact": "Baja hasta mediados de diciembre"
+      "title": "Mikel Rodriguez: Rotura de lig. cruzado anterior",
+      "impact": "Baja hasta abril"
     },
     {
       "id": "ff_4",
@@ -6541,8 +6542,8 @@
       "tag": "LESIÓN",
       "relevant": false,
       "time": "Actualizado hoy",
-      "title": "Mikel Rodriguez: Rotura de lig. cruzado anterior",
-      "impact": "Baja hasta abril"
+      "title": "Ander Guevara: Fractura de mandíbula",
+      "impact": "Puede competir con máscara"
     },
     {
       "id": "ff_5",
@@ -6658,7 +6659,7 @@
       "tag": "LESIÓN",
       "relevant": false,
       "time": "Actualizado hoy",
-      "title": "Marc Bernal: Molestias sin determinar",
+      "title": "Andreas Christensen: Molestias sin determinar",
       "impact": "Duda para la jornada 15"
     },
     {
@@ -6667,7 +6668,7 @@
       "tag": "LESIÓN",
       "relevant": false,
       "time": "Actualizado hoy",
-      "title": "Hamza Abdelkarim: Sobrecarga muscular",
+      "title": "Marc Bernal: Molestias sin determinar",
       "impact": "Duda para la jornada 15"
     },
     {
@@ -6676,11 +6677,20 @@
       "tag": "LESIÓN",
       "relevant": false,
       "time": "Actualizado hoy",
+      "title": "Hamza Abdelkarim: Sobrecarga muscular",
+      "impact": "Duda para la jornada 15"
+    },
+    {
+      "id": "ff_20",
+      "club": "LESIÓN",
+      "tag": "LESIÓN",
+      "relevant": false,
+      "time": "Actualizado hoy",
       "title": "Jules Koundé: Molestias en el tobillo",
       "impact": "Disponible para la jornada 15"
     },
     {
-      "id": "ff_20",
+      "id": "ff_21",
       "club": "LESIÓN",
       "tag": "LESIÓN",
       "relevant": false,
@@ -6689,7 +6699,7 @@
       "impact": "Baja hasta enero"
     },
     {
-      "id": "ff_21",
+      "id": "ff_22",
       "club": "LESIÓN",
       "tag": "LESIÓN",
       "relevant": false,
@@ -6698,7 +6708,7 @@
       "impact": "Disponible para la jornada 15"
     },
     {
-      "id": "ff_22",
+      "id": "ff_23",
       "club": "LESIÓN",
       "tag": "LESIÓN",
       "relevant": false,
@@ -6707,7 +6717,7 @@
       "impact": "Disponible para la jornada 15"
     },
     {
-      "id": "ff_23",
+      "id": "ff_24",
       "club": "LESIÓN",
       "tag": "LESIÓN",
       "relevant": false,
@@ -6716,21 +6726,12 @@
       "impact": "Disponible para la jornada 15"
     },
     {
-      "id": "ff_24",
-      "club": "LESIÓN",
-      "tag": "LESIÓN",
-      "relevant": false,
-      "time": "Actualizado hoy",
-      "title": "Miguel Román: Sometido a artroscopia en la rodilla",
-      "impact": "Duda para la jornada 15"
-    },
-    {
       "id": "ff_25",
       "club": "LESIÓN",
       "tag": "LESIÓN",
       "relevant": false,
       "time": "Actualizado hoy",
-      "title": "Hugo González: Elongación en el recto anterior",
+      "title": "Miguel Román: Sometido a artroscopia en la rodilla",
       "impact": "Duda para la jornada 15"
     }
   ]
