@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=17" />
+  <link rel="stylesheet" href="./styles.css?v=18" />
 </head>
 <body>
   <div class="app-shell" id="app-shell">
@@ -33,10 +33,10 @@
           <span class="pill-label">Saldo</span>
           <span class="pill-value" id="header-balance">€ 256.201</span>
         </button>
-        <div class="debt-pill" title="Techo máximo permitido: Saldo + 25 % del valor de equipo">
+        <button type="button" class="debt-pill" id="btn-edit-max-bid" title="Editar techo máximo de puja">
           <span class="pill-label">Techo puja</span>
           <span class="pill-value" id="header-max-bid">€ 20,7 M</span>
-        </div>
+        </button>
       </div>
     </header>
 
@@ -369,11 +369,28 @@
     </form>
   </dialog>
 
+  <!-- DIÁLOGO PARA EDITAR TECHO DE PUJA -->
+  <dialog class="balance-dialog" id="max-bid-dialog" aria-labelledby="max-bid-dialog-title">
+    <form method="dialog" id="max-bid-form">
+      <h2 id="max-bid-dialog-title">Ajustar techo de puja</h2>
+      <p class="muted-copy">Fija manualmente tu máximo permitido en Mister (€) o vuelve al cálculo automático (Saldo + 25 % del equipo).</p>
+      <label class="input-field">
+        <span>Techo máximo en euros</span>
+        <input type="number" id="max-bid-input" step="10000" required />
+      </label>
+      <div class="dialog-actions">
+        <button type="button" class="btn-secondary" id="btn-auto-max-bid">Automático</button>
+        <button type="button" class="btn-secondary" id="btn-cancel-max-bid">Cancelar</button>
+        <button type="submit" class="btn-primary-action">Guardar techo</button>
+      </div>
+    </form>
+  </dialog>
+
   <div class="toast hidden" id="toast" role="status" aria-live="polite">
     <span id="toast-msg"></span>
     <button type="button" class="toast-undo hidden" id="toast-undo">Deshacer</button>
   </div>
 
-  <script type="module" src="./app.js?v=17"></script>
+  <script type="module" src="./app.js?v=18"></script>
 </body>
 </html>

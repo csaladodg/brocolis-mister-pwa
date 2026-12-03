@@ -184,6 +184,9 @@ function getTeamValue() {
 }
 
 function getMaxBidAllowed() {
+  if (typeof state.customMaxBid === 'number' && !Number.isNaN(state.customMaxBid)) {
+    return state.customMaxBid;
+  }
   const teamVal = getTeamValue();
   return state.balance + Math.round(teamVal * LEAGUE_RULES.debtMultiplier);
 }
@@ -1185,6 +1188,32 @@ document.getElementById('balance-form').addEventListener('submit', (e) => {
     showToast('Saldo actualizado');
   }
   balanceDialog.close();
+});
+
+// Editar techo máximo de puja manualmente
+const maxBidDialog = document.getElementById('max-bid-dialog');
+document.getElementById('btn-edit-max-bid').addEventListener('click', () => {
+  document.getElementById('max-bid-input').value = getMaxBidAllowed();
+  maxBidDialog.showModal();
+});
+document.getElementById('btn-cancel-max-bid').addEventListener('click', () => maxBidDialog.close());
+document.getElementById('btn-auto-max-bid').addEventListener('click', () => {
+  state.customMaxBid = null;
+  saveState();
+  renderAll();
+  maxBidDialog.close();
+  showToast('Techo de puja en modo automático (Saldo + 25 %)');
+});
+document.getElementById('max-bid-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const val = Number(document.getElementById('max-bid-input').value);
+  if (!Number.isNaN(val)) {
+    state.customMaxBid = val;
+    saveState();
+    renderAll();
+    showToast('Techo de puja manual guardado');
+  }
+  maxBidDialog.close();
 });
 
 // Buscador de jugadores de LaLiga

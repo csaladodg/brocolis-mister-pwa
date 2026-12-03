@@ -187,11 +187,13 @@ button:disabled {
   border: 1px solid var(--border-subtle);
 }
 
-.cash-pill {
+.cash-pill,
+.debt-pill {
   transition: border-color 150ms var(--ease-out);
 }
 
-.cash-pill:hover {
+.cash-pill:hover,
+.debt-pill:hover {
   border-color: var(--accent-cyan);
 }
 
