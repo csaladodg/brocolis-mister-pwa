@@ -239,15 +239,29 @@ async function fetchNextFixtures() {
   }
 }
 
-async function fetchStandingsDifficulty() {
+async function fetchStandingsAndTeams() {
   const diffByClub = new Map();
+  const teamUrls = [];
   try {
     const res = await fetch('https://www.futbolfantasy.com/laliga/clasificacion', {
       headers: { 'User-Agent': UA },
       signal: AbortSignal.timeout(15000),
     });
-    if (!res.ok) return diffByClub;
+    if (!res.ok) return { diffByClub, teamUrls };
     const html = await res.text();
+
+    // Extraer enlaces oficiales de los 20 equipos de Primera
+    const linkMatches = [...html.matchAll(/href="(https:\/\/www\.futbolfantasy\.com\/laliga\/equipos\/[^"]+)"\s+title="([^"]+)"/gi)];
+    const seenUrls = new Set();
+    for (const m of linkMatches) {
+      const code = toClubCode(m[2]);
+      if (code && !seenUrls.has(m[1])) {
+        seenUrls.add(m[1]);
+        teamUrls.push({ url: m[1], club: code, clubFull: m[2].trim() });
+      }
+      if (teamUrls.length >= 20) break;
+    }
+
     const rows = html.split('<tr').slice(1);
     let rank = 0;
     for (const row of rows) {
@@ -256,7 +270,6 @@ async function fetchStandingsDifficulty() {
       const code = toClubCode(teamMatch[1]);
       if (!code || diffByClub.has(code)) continue;
       rank++;
-      // Top 4 -> 5, 5-8 -> 4, 9-12 -> 3, 13-16 -> 2, 17-20 -> 1
       const diff = rank <= 4 ? 5 : rank <= 8 ? 4 : rank <= 12 ? 3 : rank <= 16 ? 2 : 1;
       diffByClub.set(code, diff);
       if (rank >= 20) break;
@@ -264,7 +277,56 @@ async function fetchStandingsDifficulty() {
   } catch {
     // Usar dificultad neutra si falla
   }
-  return diffByClub;
+  return { diffByClub, teamUrls };
+}
+
+function mapFFPosition(raw = '') {
+  const r = raw.toUpperCase();
+  if (r.includes('POR')) return 'PT';
+  if (r.includes('DEF')) return 'DF';
+  if (r.includes('MED')) return 'MC';
+  if (r.includes('DEL')) return 'DL';
+  return 'MC';
+}
+
+async function fetchMissingPlayersFromTeams(teamUrls) {
+  const extraPlayers = [];
+  await Promise.all(
+    teamUrls.map(async ({ url, club, clubFull }) => {
+      try {
+        const res = await fetch(url, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(15000) });
+        if (!res.ok) return;
+        const html = await res.text();
+        const cards = html.split('class="camiseta').slice(1);
+        for (const c of cards) {
+          const nameMatch = c.match(/alt="([^"]{2,45})"/);
+          const posMatch = c.match(/icon-(POR|DEF|MED|DEL)/i);
+          const photoMatch = c.match(/data-src="(https:\/\/media\.futbolfantasy\.com\/[^"]+)"/);
+          const misterValMatch = c.match(/alineacion-valor-mister"[\s\S]{0,180}?>([\d.]+)</);
+          if (!nameMatch) continue;
+          const name = nameMatch[1].trim();
+          const val = misterValMatch ? Number(misterValMatch[1].replace(/\./g, '')) : 0;
+          extraPlayers.push({
+            id: `ff_${club}_${normalizeText(name).replace(/\W+/g, '_')}`,
+            name,
+            pos: posMatch ? mapFFPosition(posMatch[1]) : 'MC',
+            club,
+            clubFull,
+            midweek: CLUB_EUROPE_2026_27[club] || null,
+            value: val >= 150000 ? val : 500000,
+            trend24h: 0,
+            photo: photoMatch ? photoMatch[1] : null,
+            status: 'ok',
+            startProb: 65,
+            avg: 5.0,
+          });
+        }
+      } catch {
+        // Ignorar fallo puntual de un equipo
+      }
+    })
+  );
+  return extraPlayers;
 }
 
 async function fetchProbableLineups() {
@@ -413,14 +475,25 @@ async function run() {
       throw new Error(`Extracción insuficiente (${players.length} jugadores). Se conserva el último JSON válido.`);
     }
 
-    const [sofascoreMap, { fixturesByClub, matchdayLabel, kickoffAt }, diffByClub, probsByName, { alerts, news: medicalNews }, jpNews] = await Promise.all([
+    const [sofascoreMap, { fixturesByClub, matchdayLabel, kickoffAt }, { diffByClub, teamUrls }, probsByName, { alerts, news: medicalNews }, jpNews] = await Promise.all([
       fetchSofascoreStats(),
       fetchNextFixtures(),
-      fetchStandingsDifficulty(),
+      fetchStandingsAndTeams(),
       fetchProbableLineups(),
       fetchInjuriesAndSanctions(),
       fetchJornadaPerfectaRSS(),
     ]);
+
+    // Completar con todos los jugadores de las 20 plantillas de Primera (ej. Diego López, Jon Martín)
+    const teamPlayers = await fetchMissingPlayersFromTeams(teamUrls);
+    const existingKeys = new Set(players.map((p) => `${normalizeText(p.name)}_${p.club}`));
+    for (const tp of teamPlayers) {
+      const key = `${normalizeText(tp.name)}_${tp.club}`;
+      if (!existingKeys.has(key)) {
+        existingKeys.add(key);
+        players.push(tp);
+      }
+    }
 
     const statsList = Array.from(sofascoreMap.values());
     let statsMatched = 0;

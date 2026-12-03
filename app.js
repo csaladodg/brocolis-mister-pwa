@@ -1297,19 +1297,41 @@ function enrichToMarketPlayer(rawPlayer) {
   };
 }
 
+function escapeRegex(str) {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
 function matchPlayersFromOcrText(rawText) {
   const textNorm = normalizeText(rawText);
   const catalog = getAllSearchablePlayers();
   const found = new Map();
 
+  // Contar frecuencia de apellidos para evitar falsos positivos (ej. Jon Martín vs Gerard Martín)
+  const surnameCount = new Map();
+  for (const p of catalog) {
+    const parts = normalizeText(p.name).split(/\s+/).filter((w) => w.length >= 2);
+    const surname = parts[parts.length - 1];
+    if (surname) surnameCount.set(surname, (surnameCount.get(surname) || 0) + 1);
+  }
+
   for (const p of catalog) {
     const pNorm = normalizeText(p.name);
-    const parts = pNorm.split(/\s+/).filter((w) => w.length >= 4);
-    const fullMatch = pNorm.length >= 4 && textNorm.includes(pNorm);
+    const parts = pNorm.split(/\s+/).filter((w) => w.length >= 2);
     const surname = parts[parts.length - 1];
-    const surnameMatch = surname && surname.length >= 5 && new RegExp(`\\b${surname}\\b`).test(textNorm);
+    const first = parts[0];
 
-    if (fullMatch || surnameMatch) {
+    const fullMatch = pNorm.length >= 4 && new RegExp(`\\b${escapeRegex(pNorm)}\\b`).test(textNorm);
+    const initialSurnameMatch =
+      parts.length >= 2 &&
+      surname.length >= 4 &&
+      new RegExp(`\\b${escapeRegex(first[0])}\\.?\\s+${escapeRegex(surname)}\\b`).test(textNorm);
+    const uniqueSurnameMatch =
+      surname &&
+      surname.length >= 5 &&
+      (parts.length === 1 || surnameCount.get(surname) === 1) &&
+      new RegExp(`\\b${escapeRegex(surname)}\\b`).test(textNorm);
+
+    if (fullMatch || initialSurnameMatch || uniqueSurnameMatch) {
       const key = `${pNorm}_${p.club}`;
       if (!found.has(key)) found.set(key, enrichToMarketPlayer(p));
     }
