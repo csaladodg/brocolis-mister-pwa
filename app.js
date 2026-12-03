@@ -245,12 +245,28 @@ function renderBench() {
         </div>
       </div>
       <div class="row-right">
+        <button type="button" class="btn-small danger" data-remove-bench="${p.id}" aria-label="Eliminar a ${p.name}">Eliminar</button>
         <button type="button" class="btn-small primary" data-put-starter="${p.id}">Al 11</button>
       </div>
     `;
+    row.querySelector('[data-remove-bench]').addEventListener('click', () => removePlayerFromSquad(p.id));
     row.querySelector('[data-put-starter]').addEventListener('click', () => promoteBenchPlayer(p.id));
     list.appendChild(row);
   });
+}
+
+function removePlayerFromSquad(playerId) {
+  const idx = state.squad.findIndex((p) => p.id === playerId);
+  if (idx === -1) return;
+  const removed = state.squad[idx];
+  state.squad.splice(idx, 1);
+  if (state.captainId === playerId) {
+    const nextStarter = state.squad.find((p) => p.starter) || state.squad[0];
+    state.captainId = nextStarter ? nextStarter.id : null;
+  }
+  saveState();
+  renderAll();
+  showToast(`${removed.name} eliminado de tu equipo`);
 }
 
 function promoteBenchPlayer(playerId) {
@@ -330,6 +346,16 @@ function openSlotSheet(pos, playerId, slotKey, isSimulated = false) {
       });
       topActions.appendChild(capBtn);
     }
+
+    const delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.className = 'btn-small danger';
+    delBtn.textContent = 'Eliminar del equipo';
+    delBtn.addEventListener('click', () => {
+      closeSheet();
+      removePlayerFromSquad(player.id);
+    });
+    topActions.appendChild(delBtn);
   } else if (isSimulated) {
     const clearOneBtn = document.createElement('button');
     clearOneBtn.type = 'button';

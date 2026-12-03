@@ -720,6 +720,12 @@ button:disabled {
   color: var(--accent-green);
 }
 
+.btn-small.danger {
+  background: var(--accent-red-dim);
+  border-color: rgba(255, 51, 102, 0.45);
+  color: var(--accent-red);
+}
+
 /* MERCADO */
 .market-row {
   display: flex;
