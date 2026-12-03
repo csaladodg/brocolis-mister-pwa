@@ -149,7 +149,7 @@ button:disabled {
 .app-title {
   margin: 0;
   font-family: var(--font-num);
-  font-size: 0.98rem;
+  font-size: 1.1rem;
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.15;
@@ -910,10 +910,16 @@ button:disabled {
   margin-bottom: 8px;
 }
 
-.copilot-head h2 {
+.copilot-head h2,
+.section-head h2,
+.rival-detail-title h2,
+.scanner-card h2,
+.rules-card h2,
+.analysis-card h2 {
   margin: 0;
   font-family: var(--font-num);
-  font-size: 0.96rem;
+  font-size: 1.12rem;
+  font-weight: 700;
 }
 
 .copilot-chips {
@@ -1293,7 +1299,7 @@ button:disabled {
 .balance-dialog h2 {
   margin: 0 0 6px;
   font-family: var(--font-num);
-  font-size: 1.05rem;
+  font-size: 1.15rem;
 }
 
 .input-field {
