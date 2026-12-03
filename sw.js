@@ -1,5 +1,5 @@
-const CACHE_NAME = 'brocolis-mister-v20';
-const ASSETS = ['./', './index.html', './styles.css?v=20', './data.js', './engine.js', './app.js?v=20', './manifest.json'];
+const CACHE_NAME = 'brocolis-mister-v21';
+const ASSETS = ['./', './index.html', './styles.css?v=21', './data.js', './engine.js', './app.js?v=21', './manifest.json'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)));

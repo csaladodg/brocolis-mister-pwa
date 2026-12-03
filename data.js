@@ -101,6 +101,28 @@ export const RIVALS = [
       { id: 'r3_simon', name: 'Unai Simón', pos: 'PT', club: 'ATH', avg: 6.4, last5Avg: 6.8, startProb: 95, value: 6200000, clausePrice: 8500000, midweek: null, coachRotation: 0 },
     ],
   },
+  {
+    id: 'riv_hermosilla',
+    name: 'Hermosilla',
+    estimatedCash: 3000000,
+    lastMatchPts: 0,
+    players: [
+      { id: 'h_fortuno', name: 'Á. Fortuño', pos: 'PT', club: 'ESP', avg: 8.6, startProb: 90, value: 5536000, clausePrice: 22144000 },
+      { id: 'h_huijsen', name: 'D. Huijsen', pos: 'DF', club: 'RMA', avg: 5.6, startProb: 85, value: 12257000, clausePrice: 30642500 },
+      { id: 'h_rincon', name: 'H. Rincón', pos: 'DF', club: 'ATH', avg: 4.9, startProb: 75, value: 2535000, clausePrice: 6337500 },
+      { id: 'h_sarr', name: 'M. Sarr', pos: 'DF', club: 'RSO', avg: 4.1, startProb: 70, value: 3873000, clausePrice: 5809500 },
+      { id: 'h_rosier', name: 'V. Rosier', pos: 'DF', club: 'OSA', avg: 4.4, startProb: 75, value: 2467000, clausePrice: 7401000 },
+      { id: 'h_vicente', name: 'I. Vicente', pos: 'MC', club: 'RAC', avg: 6.5, startProb: 90, value: 13108000, clausePrice: 19662000 },
+      { id: 'h_sucic', name: 'L. Sučić', pos: 'MC', club: 'RSO', avg: 6.6, startProb: 85, value: 13028000, clausePrice: 26056000 },
+      { id: 'h_casado', name: 'M. Casadó', pos: 'MC', club: 'DEP', avg: 3.7, startProb: 70, value: 1553000, clausePrice: 3106000 },
+      { id: 'h_gomez', name: 'M. Gómez', pos: 'MC', club: 'OSA', avg: 5.0, startProb: 80, value: 3667000, clausePrice: 11001000 },
+      { id: 'h_rodri', name: 'R. Hernández', pos: 'MC', club: 'BAR', avg: 7.8, startProb: 90, value: 21160000, clausePrice: 42320000 },
+      { id: 'h_mikautadze', name: 'G. Mikautadze', pos: 'DL', club: 'VIL', avg: 5.4, startProb: 80, value: 13145000, clausePrice: 19717500 },
+      { id: 'h_nico', name: 'N. Williams', pos: 'DL', club: 'ATH', avg: 6.4, startProb: 90, value: 13182000, clausePrice: 26364000 },
+      { id: 'h_vini', name: 'V. Júnior', pos: 'DL', club: 'RMA', avg: 5.5, startProb: 90, value: 20213000, clausePrice: 30319500 },
+      { id: 'h_zabiri', name: 'Y. Zabiri', pos: 'DL', club: 'RAC', avg: 7.8, startProb: 90, value: 21892500, clausePrice: 32838750 },
+    ],
+  },
 ];
 
 export const PLAYER_CATALOG = [
