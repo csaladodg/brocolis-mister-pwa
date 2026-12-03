@@ -1,0 +1,37 @@
+name: Actualizar Mercado Mister Diario
+
+on:
+  schedule:
+    # Ejecuta todos los días a las 05:30 UTC (06:30 CET / 07:30 CEST)
+    - cron: '30 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-market:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Ejecutar scraper de datos públicos
+        run: node scripts/update_data.mjs
+
+      - name: Guardar cambios si datos_liga.json cambió
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add datos_liga.json
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: actualizar datos_liga.json diario"
+            git push
+          else
+            echo "Sin cambios en datos_liga.json"
+          fi

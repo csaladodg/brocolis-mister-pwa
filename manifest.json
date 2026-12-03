@@ -1,0 +1,17 @@
+{
+  "name": "Brócolis Mister Copilot",
+  "short_name": "Brócolis",
+  "description": "Copiloto táctico y de mercado para Mister Fantasy — Brócolis La Liga",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0a0e17",
+  "theme_color": "#0a0e17",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230a0e17'/%3E%3Ccircle cx='96' cy='96' r='58' fill='none' stroke='%2300ff88' stroke-width='12'/%3E%3Cpath d='M96 52v88M52 96h88' stroke='%2300e5ff' stroke-width='10' stroke-linecap='round'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}
