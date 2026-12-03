@@ -1,5 +1,5 @@
 import { FORMATIONS, INITIAL_STATE, LEAGUE_RULES, MARKET_PLAYERS, NEWS_FEED, PLAYER_CATALOG, RIVALS } from './data.js';
-import { analyzeSquad, answerCopilotQuestion, computePlayerAnalysis, rankClauseTargets, rankMarketPlayers } from './engine.js';
+import { analyzeSquad, answerCopilotQuestion, computePlayerAnalysis, getClubMidweek, rankClauseTargets, rankMarketPlayers } from './engine.js';
 
 const STORAGE_KEY = 'brocolis_mister_state_v1';
 
@@ -40,7 +40,17 @@ function loadState() {
     if (raw) {
       const parsed = JSON.parse(raw);
       const defaultsById = new Map(INITIAL_STATE.squad.map((p) => [p.id, p]));
-      parsed.squad = (parsed.squad || []).map((p) => ({ ...(defaultsById.get(p.id) || {}), ...p }));
+      parsed.squad = (parsed.squad || []).map((p) => {
+        const merged = { ...(defaultsById.get(p.id) || {}), ...p };
+        merged.midweek = getClubMidweek(merged.club);
+        return merged;
+      });
+      if (Array.isArray(parsed.rivals)) {
+        parsed.rivals = parsed.rivals.map((r) => ({
+          ...r,
+          players: (r.players || []).map((p) => ({ ...p, midweek: getClubMidweek(p.club) })),
+        }));
+      }
       return parsed;
     }
   } catch {
@@ -307,7 +317,7 @@ function openSlotSheet(pos, playerId, slotKey, isSimulated = false) {
   if (player) {
     const stats = computePlayerAnalysis(player);
     const formLabel = stats.formDelta >= 0.4 ? 'Buena racha' : stats.formDelta <= -0.4 ? 'Mala racha' : 'Estable';
-    const midweekLabel = player.midweek ? `${player.midweek} (-${stats.midweekPenalty}% rot.)` : 'Sin torneo';
+    const midweekLabel = stats.realMidweek ? `${stats.realMidweek} (-${stats.midweekPenalty}% rot.)` : 'Sin torneo';
     const strip = document.createElement('div');
     strip.className = 'stat-strip';
     strip.innerHTML = `
@@ -698,27 +708,35 @@ function renderRivals() {
   list.innerHTML = '';
 
   rivals.forEach((r, idx) => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'rival-item';
+    const row = document.createElement('div');
+    row.className = 'rival-item';
     const playerCount = (r.players || []).length;
-    btn.innerHTML = `
-      <div class="row-left">
+    row.innerHTML = `
+      <button type="button" class="row-left" data-open-rival="${r.id}" style="flex:1; text-align:left;">
         <span class="rival-rank">${idx + 1}</span>
         <div class="row-info">
           <div class="row-name">${r.name}</div>
-          <div class="row-meta">${playerCount} jugadores · Últ. jornada ${r.lastMatchPts || 0} pts</div>
+          <div class="row-meta">${playerCount} jug. · Caja € ${formatShortM(r.estimatedCash || 0)}</div>
         </div>
-      </div>
+      </button>
       <div class="row-right">
-        <span class="pill-value trend-up">€ ${formatShortM(r.estimatedCash || 0)}</span>
+        <button type="button" class="btn-small" data-edit-rival="${r.id}" aria-label="Editar ${r.name}">Editar</button>
+        <button type="button" class="btn-small danger" data-del-rival="${r.id}" aria-label="Eliminar ${r.name}">×</button>
       </div>
     `;
-    btn.addEventListener('click', () => {
+    row.querySelector('[data-open-rival]').addEventListener('click', () => {
       activeRivalId = r.id;
       renderRivals();
     });
-    list.appendChild(btn);
+    row.querySelector('[data-edit-rival]').addEventListener('click', () => openRivalDialog(r));
+    row.querySelector('[data-del-rival]').addEventListener('click', () => {
+      state.rivals = getRivalsList().filter((x) => x.id !== r.id);
+      if (activeRivalId === r.id) activeRivalId = null;
+      saveState();
+      renderRivals();
+      showToast(`Rival ${r.name} eliminado`);
+    });
+    list.appendChild(row);
   });
 }
 
@@ -1205,11 +1223,22 @@ document.getElementById('rival-ocr-upload').addEventListener('change', (e) => {
   e.target.value = '';
 });
 
-// Rivales: añadir, volver, añadir jugador manual y eliminar
+// Rivales: añadir, editar nombre/saldo, volver, añadir jugador manual y eliminar
+let editingRivalId = null;
 const addRivalDialog = document.getElementById('add-rival-dialog');
-document.getElementById('btn-add-rival').addEventListener('click', () => {
-  document.getElementById('rival-name-input').value = '';
+
+function openRivalDialog(rival = null) {
+  editingRivalId = rival ? rival.id : null;
+  document.getElementById('add-rival-title').textContent = rival ? 'Editar rival' : 'Añadir rival';
+  document.getElementById('rival-name-input').value = rival ? rival.name : '';
+  document.getElementById('rival-cash-input').value = rival ? rival.estimatedCash || 0 : 3000000;
   addRivalDialog.showModal();
+}
+
+document.getElementById('btn-add-rival').addEventListener('click', () => openRivalDialog(null));
+document.getElementById('btn-edit-rival').addEventListener('click', () => {
+  const rival = getRivalsList().find((r) => r.id === activeRivalId);
+  if (rival) openRivalDialog(rival);
 });
 document.getElementById('btn-cancel-rival').addEventListener('click', () => addRivalDialog.close());
 document.getElementById('add-rival-form').addEventListener('submit', (e) => {
@@ -1217,13 +1246,24 @@ document.getElementById('add-rival-form').addEventListener('submit', (e) => {
   const name = document.getElementById('rival-name-input').value.trim();
   const cash = Number(document.getElementById('rival-cash-input').value) || 0;
   if (!name) return;
-  const newRival = { id: `riv_${Date.now()}`, name, estimatedCash: cash, lastMatchPts: 0, players: [] };
-  getRivalsList().push(newRival);
-  activeRivalId = newRival.id;
+
+  if (editingRivalId) {
+    const rival = getRivalsList().find((r) => r.id === editingRivalId);
+    if (rival) {
+      rival.name = name;
+      rival.estimatedCash = cash;
+      showToast(`Rival actualizado: ${name}`);
+    }
+  } else {
+    const newRival = { id: `riv_${Date.now()}`, name, estimatedCash: cash, lastMatchPts: 0, players: [] };
+    getRivalsList().push(newRival);
+    activeRivalId = newRival.id;
+    showToast(`Rival ${name} añadido`);
+  }
+
   saveState();
   renderRivals();
   addRivalDialog.close();
-  showToast(`Rival ${name} añadido`);
 });
 
 document.getElementById('btn-back-rivals').addEventListener('click', () => {
@@ -1275,6 +1315,7 @@ function runCopilotQuery(question) {
     squad: state.squad,
     rivals: getRivalsList(),
     market: getActiveMarket(),
+    allPlayers: getAllSearchablePlayers(),
     formation: state.formation,
     balance: state.balance,
     maxBidAllowed: getMaxBidAllowed(),

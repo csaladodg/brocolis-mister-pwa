@@ -1,13 +1,30 @@
 import { FORMATIONS, LEAGUE_RULES } from './data.js';
 
+// Competiciones europeas reales de LaLiga temporada 2026/2027
+export const CLUB_EUROPE_2026_27 = {
+  BAR: 'UCL',
+  RMA: 'UCL',
+  ATM: 'UCL',
+  VIL: 'UCL',
+  BET: 'UCL',
+  CEL: 'UEL',
+  RSO: 'UEL',
+  GET: 'UECL',
+};
+
+export function getClubMidweek(club) {
+  return CLUB_EUROPE_2026_27[club] || null;
+}
+
 /**
  * Calcula la probabilidad efectiva de titularidad descontando riesgo de rotación
  * por partido intersemanal (Champions, Europa League, Conference, Copa) y perfil del entrenador.
  */
 export function computePlayerAnalysis(player) {
+  const realMidweek = CLUB_EUROPE_2026_27[player.club] ?? player.midweek ?? null;
   const last5 = player.last5Avg ?? player.avg;
   const formDelta = Number((last5 - player.avg).toFixed(2));
-  const midweekPenalty = player.midweek ? (player.coachRotation ?? 10) : 0;
+  const midweekPenalty = realMidweek ? (player.coachRotation ?? 10) : 0;
   const effectiveProb = Math.max(0, Math.min(98, player.startProb - (player.status === 'ok' ? midweekPenalty : 0)));
 
   const homeMod = player.isHome ? 0.35 : -0.15;
@@ -44,6 +61,7 @@ export function computePlayerAnalysis(player) {
     formDelta,
     effectiveProb,
     midweekPenalty,
+    realMidweek,
     xPts,
     sellScore,
     sellReasons,
@@ -141,11 +159,38 @@ export function rankClauseTargets(rivals, maxBidAllowed, weakestPos) {
  * Agente analítico local: responde preguntas sobre cláusulas, ventas, fichajes,
  * rotaciones y deuda usando los datos reales del estado actual de la liga.
  */
-export function answerCopilotQuestion(question, { squad, rivals, market, formation, balance, maxBidAllowed }) {
-  const q = question.toLowerCase();
+export function answerCopilotQuestion(question, { squad, rivals, market, allPlayers, formation, balance, maxBidAllowed }) {
+  const norm = (s = '') => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const q = norm(question);
   const report = analyzeSquad(squad, formation, maxBidAllowed, market);
   const clauses = rankClauseTargets(rivals, maxBidAllowed, report.weakestLine.pos);
   const fmtM = (n) => `${(n / 1000000).toFixed(1).replace('.', ',')} M`;
+
+  // 1. Consulta específica sobre un jugador concreto (ej. "¿Qué opinas de Moleiro?" / "Gueye")
+  const pool = [...squad, ...market, ...clauses, ...(allPlayers || [])];
+  const matchedPlayer = pool.find((p) => {
+    const words = norm(p.name).split(/\s+/).filter((w) => w.length >= 4);
+    return words.some((w) => q.includes(w));
+  });
+
+  if (matchedPlayer && !/clausul|vend|rotaci|fich|saldo|deuda/.test(q)) {
+    const st = computePlayerAnalysis(matchedPlayer);
+    const inSquad = squad.some((p) => norm(p.name) === norm(matchedPlayer.name));
+    const inRival = clauses.find((c) => norm(c.name) === norm(matchedPlayer.name));
+    const trendK = Math.round((matchedPlayer.trend24h || 0) / 1000);
+    return [
+      `Análisis de ${matchedPlayer.name} (${matchedPlayer.pos} · ${matchedPlayer.club}):`,
+      `• Precio Mister: ${fmtM(matchedPlayer.value || 0)} € (${trendK >= 0 ? '+' : ''}${trendK}k/día)`,
+      `• Rendimiento: media ${matchedPlayer.avg.toFixed(1).replace('.', ',')} · racha últ. 5: ${st.last5.toFixed(1).replace('.', ',')} · ${st.xPts.toFixed(1).replace('.', ',')} xPts`,
+      `• Torneo europeo 26/27: ${st.realMidweek || 'Sin torneo europeo'} · Titularidad efectiva: ${st.effectiveProb}%`,
+      matchedPlayer.nextMatch ? `• Próximo partido: ${matchedPlayer.nextMatch}` : '• Próximo partido: pendiente de cruce semanal',
+      inSquad
+        ? `• Estado: en tu equipo${st.sellReasons.length ? ` (alerta: ${st.sellReasons.join(', ')})` : ' (en orden)'}.`
+        : inRival
+          ? `• En rival ${inRival.rivalName}: cláusula ${fmtM(inRival.clausePrice)} € (${inRival.affordable ? 'viable' : 'excede tu techo'}).`
+          : '• Estado: disponible en catálogo LaLiga.',
+    ].join('\n');
+  }
 
   if (/clausul|robar|rival/.test(q)) {
     const viable = clauses.filter((c) => c.affordable);
@@ -171,12 +216,12 @@ export function answerCopilotQuestion(question, { squad, rivals, market, formati
   if (/rotaci|champions|europa|copa|entresemana|duda/.test(q)) {
     const atRisk = squad
       .map((p) => ({ ...p, analysis: computePlayerAnalysis(p) }))
-      .filter((p) => p.midweek || p.analysis.effectiveProb < 80)
+      .filter((p) => p.analysis.realMidweek || p.analysis.effectiveProb < 85)
       .sort((a, b) => a.analysis.effectiveProb - b.analysis.effectiveProb)
-      .slice(0, 4);
+      .slice(0, 6);
     if (atRisk.length === 0) return 'Tu plantilla no tiene alertas graves de rotación esta semana.';
     return atRisk
-      .map((p) => `• ${p.name} (${p.club}): ${p.analysis.effectiveProb}% titular efectivo${p.midweek ? ` · juega ${p.midweek}` : ''}.`)
+      .map((p) => `• ${p.name} (${p.club}): ${p.analysis.effectiveProb}% titular efectivo${p.analysis.realMidweek ? ` · juega ${p.analysis.realMidweek}` : ''}.`)
       .join('\n');
   }
 

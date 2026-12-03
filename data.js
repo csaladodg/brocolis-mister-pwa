@@ -38,24 +38,24 @@ export const INITIAL_STATE = {
     { id: 'hancko', name: 'D. Hancko', pos: 'DF', club: 'ATM', avg: 5.5, last5Avg: 5.8, nextMatch: 'vs CEL (C)', isHome: true, fixtureDiff: 3, midweek: 'UCL', coachRotation: 10, startProb: 90, value: 5900000, trend24h: 30000, status: 'ok', cards: 1, form: 'steady', starter: true },
     { id: 'grimaldo', name: 'A. Grimaldo', pos: 'DF', club: 'ATM', avg: 7.2, last5Avg: 7.5, nextMatch: 'vs CEL (C)', isHome: true, fixtureDiff: 3, midweek: 'UCL', coachRotation: 8, startProb: 90, value: 11400000, trend24h: 110000, status: 'ok', cards: 3, form: 'steady', starter: true },
     { id: 'simeone', name: 'G. Simeone', pos: 'MC', club: 'ATM', avg: 6.2, last5Avg: 5.5, nextMatch: 'vs CEL (C)', isHome: true, fixtureDiff: 3, midweek: 'UCL', coachRotation: 12, startProb: 80, value: 6800000, trend24h: 140000, status: 'ok', cards: 2, form: 'down', starter: true },
-    { id: 'moleiro', name: 'A. Moleiro', pos: 'MC', club: 'VIL', avg: 5.1, last5Avg: 4.4, nextMatch: 'vs GET (F)', isHome: false, fixtureDiff: 3, midweek: 'UEL', coachRotation: 15, startProb: 85, value: 7200000, trend24h: -30000, status: 'ok', cards: 1, form: 'steady', starter: true },
+    { id: 'moleiro', name: 'A. Moleiro', pos: 'MC', club: 'VIL', avg: 5.1, last5Avg: 4.4, nextMatch: 'vs GET (F)', isHome: false, fixtureDiff: 3, midweek: 'UCL', coachRotation: 15, startProb: 85, value: 7200000, trend24h: -30000, status: 'ok', cards: 1, form: 'steady', starter: true },
     { id: 'correia', name: 'F. Correia', pos: 'MC', club: 'SEV', avg: 6.3, last5Avg: 6.8, nextMatch: 'vs OSA (C)', isHome: true, fixtureDiff: 2, midweek: null, coachRotation: 5, startProb: 90, value: 4950000, trend24h: 95000, status: 'ok', cards: 2, form: 'steady', starter: true },
-    { id: 'gueye', name: 'P. Gueye', pos: 'MC', club: 'VIL', avg: 6.0, last5Avg: 6.5, nextMatch: 'vs GET (F)', isHome: false, fixtureDiff: 3, midweek: 'UEL', coachRotation: 10, startProb: 85, value: 4300000, trend24h: 25000, status: 'ok', cards: 3, form: 'up', starter: true },
+    { id: 'gueye', name: 'P. Gueye', pos: 'MC', club: 'VIL', avg: 6.0, last5Avg: 6.5, nextMatch: 'vs GET (F)', isHome: false, fixtureDiff: 3, midweek: 'UCL', coachRotation: 10, startProb: 85, value: 4300000, trend24h: 25000, status: 'ok', cards: 3, form: 'up', starter: true },
     { id: 'budimir', name: 'A. Budimir', pos: 'DL', club: 'OSA', avg: 7.3, last5Avg: 8.1, nextMatch: 'vs SEV (F)', isHome: false, fixtureDiff: 3, midweek: null, coachRotation: 0, startProb: 95, value: 12100000, trend24h: 160000, status: 'ok', cards: 1, form: 'steady', starter: true },
-    { id: 'abde', name: 'A. Ezzalzouli', pos: 'DL', club: 'BET', avg: 6.4, last5Avg: 5.9, nextMatch: 'vs RSO (C)', isHome: true, fixtureDiff: 4, midweek: 'UECL', coachRotation: 15, startProb: 80, value: 6400000, trend24h: 70000, status: 'doubt', cards: 2, form: 'down', note: 'Entrenó parcialmente con el grupo; llega justo al viernes.', starter: true },
+    { id: 'abde', name: 'A. Ezzalzouli', pos: 'DL', club: 'BET', avg: 6.4, last5Avg: 5.9, nextMatch: 'vs RSO (C)', isHome: true, fixtureDiff: 4, midweek: 'UCL', coachRotation: 15, startProb: 80, value: 6400000, trend24h: 70000, status: 'doubt', cards: 2, form: 'down', note: 'Entrenó parcialmente con el grupo; llega justo al viernes.', starter: true },
     { id: 'nino', name: 'A. Niño', pos: 'DL', club: 'MAL', avg: 7.1, last5Avg: 7.6, nextMatch: 'vs VAL (C)', isHome: true, fixtureDiff: 2, midweek: null, coachRotation: 5, startProb: 90, value: 5200000, trend24h: 120000, status: 'ok', cards: 0, form: 'up', starter: true },
     // Banquillo
     { id: 'guler', name: 'A. Güler', pos: 'MC', club: 'RMA', avg: 6.6, last5Avg: 7.4, nextMatch: 'vs GIR (F)', isHome: false, fixtureDiff: 3, midweek: 'UCL', coachRotation: 18, startProb: 70, value: 7800000, trend24h: 185000, status: 'ok', cards: 1, form: 'up', starter: false },
     { id: 'diomande', name: 'Y. Diomande', pos: 'DL', club: 'RMA', avg: 5.9, last5Avg: 6.2, nextMatch: 'vs GIR (F)', isHome: false, fixtureDiff: 3, midweek: 'UCL', coachRotation: 20, startProb: 50, value: 3900000, trend24h: 65000, status: 'ok', cards: 0, form: 'up', starter: false },
     { id: 'konate', name: 'I. Konaté', pos: 'DF', club: 'RMA', avg: 5.4, last5Avg: 4.6, nextMatch: 'vs GIR (F)', isHome: false, fixtureDiff: 3, midweek: 'UCL', coachRotation: 10, startProb: 0, value: 4100000, trend24h: -190000, status: 'injured', cards: 4, form: 'down', note: 'Lesión muscular + 4 amarillas (apercibido). Baja 2 semanas.', starter: false },
-    { id: 'navarro', name: 'R. Navarro', pos: 'DF', club: 'ATH', avg: 5.6, last5Avg: 6.0, nextMatch: 'vs ESP (C)', isHome: true, fixtureDiff: 2, midweek: 'UEL', coachRotation: 12, startProb: 85, value: 2650000, trend24h: 55000, status: 'ok', cards: 2, form: 'steady', starter: false },
+    { id: 'navarro', name: 'R. Navarro', pos: 'DF', club: 'ATH', avg: 5.6, last5Avg: 6.0, nextMatch: 'vs ESP (C)', isHome: true, fixtureDiff: 2, midweek: null, coachRotation: 5, startProb: 85, value: 2650000, trend24h: 55000, status: 'ok', cards: 2, form: 'steady', starter: false },
   ],
 };
 
 export const MARKET_PLAYERS = [
   { id: 'mkt_kub', name: 'T. Kubo', pos: 'MC', club: 'RSO', avg: 6.9, last5Avg: 7.7, nextMatch: 'vs BET (F)', isHome: false, fixtureDiff: 3, midweek: 'UEL', coachRotation: 8, startProb: 95, value: 9800000, trend24h: 240000, status: 'ok', suggestedBid: 10350000, reason: '+240k/d · Racha 7,7 (últ. 5) · 95 % titular' },
-  { id: 'mkt_yuri', name: 'Yuri B.', pos: 'DF', club: 'ATH', avg: 6.1, last5Avg: 6.7, nextMatch: 'vs ESP (C)', isHome: true, fixtureDiff: 2, midweek: 'UEL', coachRotation: 12, startProb: 85, value: 4150000, trend24h: 175000, status: 'ok', suggestedBid: 4520000, reason: 'Entrena con el grupo · En casa vs Espanyol · +175k/d' },
-  { id: 'mkt_sancet', name: 'O. Sancet', pos: 'MC', club: 'ATH', avg: 7.4, last5Avg: 8.2, nextMatch: 'vs ESP (C)', isHome: true, fixtureDiff: 2, midweek: 'UEL', coachRotation: 10, startProb: 90, value: 11200000, trend24h: 210000, status: 'ok', suggestedBid: 11850000, reason: 'Lanza penaltis · Racha 8,2 · +80k por gol en Brócolis' },
+  { id: 'mkt_yuri', name: 'Yuri B.', pos: 'DF', club: 'ATH', avg: 6.1, last5Avg: 6.7, nextMatch: 'vs ESP (C)', isHome: true, fixtureDiff: 2, midweek: null, coachRotation: 5, startProb: 85, value: 4150000, trend24h: 175000, status: 'ok', suggestedBid: 4520000, reason: 'Entrena con el grupo · En casa vs Espanyol · +175k/d' },
+  { id: 'mkt_sancet', name: 'O. Sancet', pos: 'MC', club: 'ATH', avg: 7.4, last5Avg: 8.2, nextMatch: 'vs ESP (C)', isHome: true, fixtureDiff: 2, midweek: null, coachRotation: 5, startProb: 90, value: 11200000, trend24h: 210000, status: 'ok', suggestedBid: 11850000, reason: 'Lanza penaltis · Racha 8,2 · +80k por gol en Brócolis' },
   { id: 'mkt_asencio', name: 'R. Asencio', pos: 'DF', club: 'RMA', avg: 6.3, last5Avg: 6.9, nextMatch: 'vs GIR (F)', isHome: false, fixtureDiff: 3, midweek: 'UCL', coachRotation: 5, startProb: 90, value: 3400000, trend24h: 260000, status: 'ok', suggestedBid: 3950000, reason: 'Mayor subida (+260k/d) · Titular fijo por baja de Konaté' },
   { id: 'mkt_muriqi', name: 'V. Muriqi', pos: 'DL', club: 'MLL', avg: 6.5, last5Avg: 6.9, nextMatch: 'vs ALA (C)', isHome: true, fixtureDiff: 2, midweek: null, coachRotation: 0, startProb: 95, value: 6900000, trend24h: 110000, status: 'ok', suggestedBid: 7250000, reason: 'Sin partido entresemana · En casa · 95 % titular' },
   { id: 'mkt_guevara', name: 'A. Guevara', pos: 'MC', club: 'ALA', avg: 4.8, last5Avg: 4.1, nextMatch: 'vs MLL (F)', isHome: false, fixtureDiff: 3, midweek: null, coachRotation: 0, startProb: 0, value: 1850000, trend24h: -160000, status: 'injured', suggestedBid: 0, reason: 'Descartado: pasará por quirófano por fractura facial' },
@@ -78,7 +78,7 @@ export const RIVALS = [
     players: [
       { id: 'r1_yamal', name: 'L. Yamal', pos: 'DL', club: 'BAR', avg: 8.1, last5Avg: 8.4, startProb: 95, value: 21500000, clausePrice: 24500000, midweek: 'UCL', coachRotation: 5 },
       { id: 'r1_valverde', name: 'F. Valverde', pos: 'MC', club: 'RMA', avg: 7.2, last5Avg: 7.5, startProb: 95, value: 14900000, clausePrice: 18200000, midweek: 'UCL', coachRotation: 5 },
-      { id: 'r1_mingueza', name: 'Ó. Mingueza', pos: 'DF', club: 'CEL', avg: 6.5, last5Avg: 7.0, startProb: 95, value: 7100000, clausePrice: 9400000, midweek: null, coachRotation: 0 },
+      { id: 'r1_mingueza', name: 'Ó. Mingueza', pos: 'DF', club: 'CEL', avg: 6.5, last5Avg: 7.0, startProb: 95, value: 7100000, clausePrice: 9400000, midweek: 'UEL', coachRotation: 8 },
     ],
   },
   {
@@ -88,7 +88,7 @@ export const RIVALS = [
     lastMatchPts: 61,
     players: [
       { id: 'r2_pedri', name: 'Pedri', pos: 'MC', club: 'BAR', avg: 7.6, last5Avg: 7.9, startProb: 95, value: 16400000, clausePrice: 19200000, midweek: 'UCL', coachRotation: 8 },
-      { id: 'r2_ayoze', name: 'Ayoze P.', pos: 'DL', club: 'VIL', avg: 7.1, last5Avg: 7.3, startProb: 85, value: 10900000, clausePrice: 14100000, midweek: 'UEL', coachRotation: 10 },
+      { id: 'r2_ayoze', name: 'Ayoze P.', pos: 'DL', club: 'VIL', avg: 7.1, last5Avg: 7.3, startProb: 85, value: 10900000, clausePrice: 14100000, midweek: 'UCL', coachRotation: 10 },
     ],
   },
   {
@@ -97,8 +97,8 @@ export const RIVALS = [
     estimatedCash: 1680000,
     lastMatchPts: 53,
     players: [
-      { id: 'r3_baena', name: 'Á. Baena', pos: 'MC', club: 'VIL', avg: 7.5, last5Avg: 7.8, startProb: 95, value: 13400000, clausePrice: 15800000, midweek: 'UEL', coachRotation: 5 },
-      { id: 'r3_simon', name: 'Unai Simón', pos: 'PT', club: 'ATH', avg: 6.4, last5Avg: 6.8, startProb: 95, value: 6200000, clausePrice: 8500000, midweek: 'UEL', coachRotation: 0 },
+      { id: 'r3_baena', name: 'Á. Baena', pos: 'MC', club: 'VIL', avg: 7.5, last5Avg: 7.8, startProb: 95, value: 13400000, clausePrice: 15800000, midweek: 'UCL', coachRotation: 5 },
+      { id: 'r3_simon', name: 'Unai Simón', pos: 'PT', club: 'ATH', avg: 6.4, last5Avg: 6.8, startProb: 95, value: 6200000, clausePrice: 8500000, midweek: null, coachRotation: 0 },
     ],
   },
 ];

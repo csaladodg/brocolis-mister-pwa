@@ -36,6 +36,17 @@ const CLUB_CODES = {
   'Villarreal': 'VIL',
 };
 
+const CLUB_EUROPE_2026_27 = {
+  BAR: 'UCL',
+  RMA: 'UCL',
+  ATM: 'UCL',
+  VIL: 'UCL',
+  BET: 'UCL',
+  CEL: 'UEL',
+  RSO: 'UEL',
+  GET: 'UECL',
+};
+
 function toClubCode(clubName = '') {
   for (const [k, code] of Object.entries(CLUB_CODES)) {
     if (clubName.toLowerCase().includes(k.toLowerCase())) return code;
@@ -94,12 +105,14 @@ function parseComuniateCards(html) {
       trend24h = diffMatch[1] === 'down' && num > 0 ? -num : num;
     }
 
+    const clubCode = teamMatch ? toClubCode(teamMatch[1]) : 'LAL';
     players.push({
       id: idMatch ? `com_${idMatch[1]}` : `com_${name.toLowerCase().replace(/\W+/g, '_')}`,
       name,
       pos: posMatch ? normalizePos(posMatch[1]) : 'MC',
-      club: teamMatch ? toClubCode(teamMatch[1]) : 'LAL',
+      club: clubCode,
       clubFull: teamMatch ? teamMatch[1].trim() : 'LaLiga',
+      midweek: CLUB_EUROPE_2026_27[clubCode] || null,
       value,
       trend24h,
       photo: faceMatch ? faceMatch[1] : null,
