@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=11" />
+  <link rel="stylesheet" href="./styles.css?v=12" />
 </head>
 <body>
   <div class="app-shell">
@@ -125,12 +125,15 @@
         <div class="market-upload-bar">
           <div>
             <h2>Mercado Muy Intenso</h2>
-            <span class="hint-text">Ciclo actual · Sube captura para actualizar</span>
+            <span class="hint-text" id="market-count-label">Ciclo actual · Sube capturas</span>
           </div>
-          <label class="btn-small primary" style="cursor:pointer;">
-            <input type="file" id="market-ocr-upload" accept="image/png,image/jpeg,image/webp" multiple hidden />
-            Subir capturas
-          </label>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn-small hidden" id="btn-clear-market">Limpiar</button>
+            <label class="btn-small primary" style="cursor:pointer;">
+              <input type="file" id="market-ocr-upload" accept="image/png,image/jpeg,image/webp" multiple hidden />
+              Subir capturas
+            </label>
+          </div>
         </div>
         <div class="market-list" id="market-list"></div>
       </section>
@@ -322,6 +325,6 @@
 
   <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./app.js?v=11"></script>
+  <script type="module" src="./app.js?v=12"></script>
 </body>
 </html>

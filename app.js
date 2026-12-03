@@ -482,18 +482,50 @@ function autoSelectLineup() {
 }
 
 function getActiveMarket() {
-  if (Array.isArray(state.customMarket) && state.customMarket.length > 0) {
+  if (Array.isArray(state.customMarket)) {
     return state.customMarket;
   }
   return MARKET_PLAYERS;
+}
+
+function mergeUniquePlayers(existingList, incomingList) {
+  const byKey = new Map();
+  for (const p of existingList || []) {
+    byKey.set(`${normalizeText(p.name)}_${p.club || ''}`, p);
+  }
+  let added = 0;
+  for (const p of incomingList || []) {
+    const key = `${normalizeText(p.name)}_${p.club || ''}`;
+    if (!byKey.has(key)) {
+      byKey.set(key, p);
+      added++;
+    }
+  }
+  return { merged: Array.from(byKey.values()), added };
 }
 
 function renderMarket() {
   const list = document.getElementById('market-list');
   list.innerHTML = '';
   const maxBid = getMaxBidAllowed();
+  const activeMarket = getActiveMarket();
 
-  rankMarketPlayers(getActiveMarket()).forEach((m) => {
+  const isCustom = Array.isArray(state.customMarket);
+  const clearBtn = document.getElementById('btn-clear-market');
+  if (clearBtn) clearBtn.classList.toggle('hidden', !isCustom);
+  const countLabel = document.getElementById('market-count-label');
+  if (countLabel) {
+    countLabel.textContent = isCustom
+      ? `${activeMarket.length} jugadores cargados · Sube más capturas`
+      : 'Ejemplo · Sube capturas para tu mercado';
+  }
+
+  if (activeMarket.length === 0) {
+    list.innerHTML = '<p class="muted-copy">Mercado vacío. Pulsa "Subir capturas" para ir añadiendo jugadores de tus pantallazos.</p>';
+    return;
+  }
+
+  rankMarketPlayers(activeMarket).forEach((m) => {
     const card = document.createElement('div');
     card.className = 'market-row';
     const trendSign = m.trend24h >= 0 ? '+' : '';
@@ -510,7 +542,10 @@ function renderMarket() {
             <div class="row-meta">Valor ${formatShortM(m.value)} · Media ${formatAvg(m.avg)}</div>
           </div>
         </div>
-        <span class="prob-badge ${m.startProb >= 85 ? 'prob-high' : m.startProb >= 50 ? 'prob-mid' : 'prob-low'}">${m.startProb}%</span>
+        <div class="row-right">
+          <span class="prob-badge ${m.startProb >= 85 ? 'prob-high' : m.startProb >= 50 ? 'prob-mid' : 'prob-low'}">${m.startProb}%</span>
+          <button type="button" class="btn-small danger" data-remove-mkt="${m.id}" aria-label="Quitar ${m.name}">×</button>
+        </div>
       </div>
       <div class="market-metrics">
         <div class="metric-box">
@@ -554,6 +589,17 @@ function renderMarket() {
     const buyBtn = card.querySelector('[data-buy]');
     if (buyBtn) {
       buyBtn.addEventListener('click', () => buyMarketPlayer(m));
+    }
+
+    const delMktBtn = card.querySelector('[data-remove-mkt]');
+    if (delMktBtn) {
+      delMktBtn.addEventListener('click', () => {
+        const base = Array.isArray(state.customMarket) ? state.customMarket : [...MARKET_PLAYERS];
+        state.customMarket = base.filter((x) => x.id !== m.id);
+        saveState();
+        renderAll();
+        showToast(`${m.name} quitado del mercado`);
+      });
     }
 
     list.appendChild(card);
@@ -1083,10 +1129,22 @@ async function processScreenshots(files, mode) {
         items.forEach((item) => detectedAll.push(enrichToMarketPlayer(item)));
       }
       if (mode === 'market' && detectedAll.length > 0) {
-        state.customMarket = detectedAll;
+        const existing = Array.isArray(state.customMarket) ? state.customMarket : [];
+        const { merged, added } = mergeUniquePlayers(existing, detectedAll);
+        state.customMarket = merged;
         saveState();
         renderAll();
-        showToast(`Mercado actualizado con ${detectedAll.length} jugadores`);
+        showToast(`+${added} nuevos · Total ${merged.length} en mercado`);
+      } else if (mode === 'rivals' && activeRivalId && detectedAll.length > 0) {
+        const rival = getRivalsList().find((r) => r.id === activeRivalId);
+        if (rival) {
+          const incoming = detectedAll.map((d) => ({ ...d, clausePrice: Math.round((d.value || 1000000) * 1.5) }));
+          const { merged, added } = mergeUniquePlayers(rival.players || [], incoming);
+          rival.players = merged;
+          saveState();
+          renderRivals();
+          showToast(`+${added} en ${rival.name} · Total ${merged.length} jug.`);
+        }
       } else {
         showToast(`OCR completado: ${detectedAll.length} elementos detectados`);
       }
@@ -1106,17 +1164,21 @@ async function processScreenshots(files, mode) {
       return;
     }
     if (mode === 'market') {
-      state.customMarket = detected;
+      const existing = Array.isArray(state.customMarket) ? state.customMarket : [];
+      const { merged, added } = mergeUniquePlayers(existing, detected);
+      state.customMarket = merged;
       saveState();
       renderAll();
-      showToast(`Mercado actualizado: ${detected.length} jugadores detectados`);
+      showToast(`+${added} nuevos · Total ${merged.length} en mercado`);
     } else if (mode === 'rivals' && activeRivalId) {
       const rival = getRivalsList().find((r) => r.id === activeRivalId);
       if (rival) {
-        rival.players = detected.map((d) => ({ ...d, clausePrice: Math.round((d.value || 1000000) * 1.5) }));
+        const incoming = detected.map((d) => ({ ...d, clausePrice: Math.round((d.value || 1000000) * 1.5) }));
+        const { merged, added } = mergeUniquePlayers(rival.players || [], incoming);
+        rival.players = merged;
         saveState();
         renderRivals();
-        showToast(`${rival.name} actualizado con ${detected.length} jugadores`);
+        showToast(`+${added} en ${rival.name} · Total ${merged.length} jug.`);
       }
     } else {
       showToast(`Detectados ${detected.length} jugadores en la captura`);
@@ -1129,6 +1191,13 @@ async function processScreenshots(files, mode) {
 document.getElementById('market-ocr-upload').addEventListener('change', (e) => {
   processScreenshots(e.target.files, 'market');
   e.target.value = '';
+});
+
+document.getElementById('btn-clear-market').addEventListener('click', () => {
+  state.customMarket = [];
+  saveState();
+  renderAll();
+  showToast('Mercado vaciado para nuevo ciclo');
 });
 
 document.getElementById('rival-ocr-upload').addEventListener('change', (e) => {
