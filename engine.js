@@ -102,3 +102,105 @@ export function rankMarketPlayers(marketPlayers) {
     .map((m) => ({ ...m, analysis: computePlayerAnalysis(m) }))
     .sort((a, b) => b.analysis.buyScore - a.analysis.buyScore);
 }
+
+/**
+ * Evalúa la rentabilidad de clausurar a cada jugador de los rivales:
+ * cruza xPts esperados frente al precio de cláusula y el techo de deuda en Brócolis.
+ */
+export function rankClauseTargets(rivals, maxBidAllowed, weakestPos) {
+  const targets = [];
+  for (const rival of rivals || []) {
+    for (const p of rival.players || []) {
+      const analysis = computePlayerAnalysis(p);
+      const clause = p.clausePrice || Math.round((p.value || 1000000) * 1.5);
+      const millions = Math.max(1, clause / 1000000);
+      const xPtsPerMillion = Number((analysis.xPts / millions).toFixed(2));
+      const affordable = clause <= maxBidAllowed;
+      const lineBonus = p.pos === weakestPos ? 0.25 : 0;
+      const profitabilityScore = Number((xPtsPerMillion + analysis.xPts * 0.15 + lineBonus).toFixed(2));
+
+      targets.push({
+        ...p,
+        rivalId: rival.id,
+        rivalName: rival.name,
+        clausePrice: clause,
+        affordable,
+        xPtsPerMillion,
+        profitabilityScore,
+        analysis,
+      });
+    }
+  }
+  return targets.sort((a, b) => {
+    if (a.affordable !== b.affordable) return a.affordable ? -1 : 1;
+    return b.profitabilityScore - a.profitabilityScore;
+  });
+}
+
+/**
+ * Agente analítico local: responde preguntas sobre cláusulas, ventas, fichajes,
+ * rotaciones y deuda usando los datos reales del estado actual de la liga.
+ */
+export function answerCopilotQuestion(question, { squad, rivals, market, formation, balance, maxBidAllowed }) {
+  const q = question.toLowerCase();
+  const report = analyzeSquad(squad, formation, maxBidAllowed, market);
+  const clauses = rankClauseTargets(rivals, maxBidAllowed, report.weakestLine.pos);
+  const fmtM = (n) => `${(n / 1000000).toFixed(1).replace('.', ',')} M`;
+
+  if (/clausul|robar|rival/.test(q)) {
+    const viable = clauses.filter((c) => c.affordable);
+    if (viable.length === 0) {
+      return `Con tu techo actual (${fmtM(maxBidAllowed)} €) no te llega para ninguna cláusula registrada de tus rivales. La más cercana es ${clauses[0] ? `${clauses[0].name} (${fmtM(clauses[0].clausePrice)} € en ${clauses[0].rivalName})` : 'ninguna cargada'}.`;
+    }
+    const top = viable.slice(0, 3);
+    const lines = top.map(
+      (c, i) => `${i + 1}. ${c.name} (${c.rivalName}): cláusula ${fmtM(c.clausePrice)} € · ${c.analysis.xPts.toFixed(1).replace('.', ',')} xPts (${c.xPtsPerMillion} xPts/M€)`
+    );
+    return `Mejores cláusulas viables hoy (techo ${fmtM(maxBidAllowed)} €):\n${lines.join('\n')}`;
+  }
+
+  if (/vend|sobra|quitar|baja|lesi/.test(q)) {
+    if (report.sellCandidates.length === 0) {
+      return 'No tienes ventas urgentes ahora mismo. Tu peor línea es ' + `${report.weakestLine.pos} (${report.weakestLine.avgX.toFixed(1).replace('.', ',')} xPts de media).`;
+    }
+    return report.sellCandidates
+      .map((p) => `• Vender a ${p.name} (+${fmtM(p.value)} €): ${p.analysis.sellReasons.join(', ')}.`)
+      .join('\n');
+  }
+
+  if (/rotaci|champions|europa|copa|entresemana|duda/.test(q)) {
+    const atRisk = squad
+      .map((p) => ({ ...p, analysis: computePlayerAnalysis(p) }))
+      .filter((p) => p.midweek || p.analysis.effectiveProb < 80)
+      .sort((a, b) => a.analysis.effectiveProb - b.analysis.effectiveProb)
+      .slice(0, 4);
+    if (atRisk.length === 0) return 'Tu plantilla no tiene alertas graves de rotación esta semana.';
+    return atRisk
+      .map((p) => `• ${p.name} (${p.club}): ${p.analysis.effectiveProb}% titular efectivo${p.midweek ? ` · juega ${p.midweek}` : ''}.`)
+      .join('\n');
+  }
+
+  if (/fich|comprar|mercado|puja|chollo/.test(q)) {
+    if (report.buyCandidates.length === 0) {
+      return `Ningún jugador del mercado actual entra en tu techo de puja (${fmtM(maxBidAllowed)} €).`;
+    }
+    return report.buyCandidates
+      .map((m) => `• Fichar a ${m.name} (${m.pos}): puja sugerida ${fmtM(m.suggestedBid)} € · ${m.analysis.xPts.toFixed(1).replace('.', ',')} xPts · ${m.reason}`)
+      .join('\n');
+  }
+
+  if (/saldo|deuda|dinero|techo/.test(q)) {
+    return `Tu saldo es ${balance.toLocaleString('es-ES')} € y tu techo máximo permitido en Brócolis (saldo + 25 % del equipo) es ${fmtM(maxBidAllowed)} €.`;
+  }
+
+  // Resumen general inteligente
+  const bestClause = clauses.find((c) => c.affordable);
+  const bestBuy = report.buyCandidates[0];
+  const bestSell = report.sellCandidates[0];
+  return [
+    `Resumen actual (${report.totalXPts} xPts proyectados, línea más floja: ${report.weakestLine.pos}):`,
+    bestSell ? `• Venta prioritaria: ${bestSell.name} (${bestSell.analysis.sellReasons.join(', ')}).` : '• Sin ventas urgentes.',
+    bestBuy ? `• Mejor fichaje de mercado: ${bestBuy.name} por ${fmtM(bestBuy.suggestedBid)} €.` : '• Sin fichajes de mercado dentro de tu techo.',
+    bestClause ? `• Mejor cláusula viable: ${bestClause.name} (${bestClause.rivalName}) por ${fmtM(bestClause.clausePrice)} €.` : '• Ninguna cláusula rival entra en tu techo actual.',
+  ].join('\n');
+}

@@ -70,9 +70,37 @@ export const NEWS_FEED = [
 ];
 
 export const RIVALS = [
-  { id: 'r1', name: 'FC Brócoli Supremo', estimatedCash: 8450000, teamValue: 82400000, lastMatchPts: 74, clauseTarget: 'L. Yamal (Cláusula 24,5 M)', status: 'Amenaza alta en pujas' },
-  { id: 'r2', name: 'Rayo Verde', estimatedCash: 4120000, teamValue: 74100000, lastMatchPts: 61, clauseTarget: 'Pedri (Cláusula 19,2 M)', status: 'Busca delantero' },
-  { id: 'r3', name: 'Atlético Lechuga', estimatedCash: 1680000, teamValue: 69500000, lastMatchPts: 53, clauseTarget: 'Baena (Cláusula 15,8 M)', status: 'Caja justa' },
+  {
+    id: 'r1',
+    name: 'FC Brócoli Supremo',
+    estimatedCash: 8450000,
+    lastMatchPts: 74,
+    players: [
+      { id: 'r1_yamal', name: 'L. Yamal', pos: 'DL', club: 'BAR', avg: 8.1, last5Avg: 8.4, startProb: 95, value: 21500000, clausePrice: 24500000, midweek: 'UCL', coachRotation: 5 },
+      { id: 'r1_valverde', name: 'F. Valverde', pos: 'MC', club: 'RMA', avg: 7.2, last5Avg: 7.5, startProb: 95, value: 14900000, clausePrice: 18200000, midweek: 'UCL', coachRotation: 5 },
+      { id: 'r1_mingueza', name: 'Ó. Mingueza', pos: 'DF', club: 'CEL', avg: 6.5, last5Avg: 7.0, startProb: 95, value: 7100000, clausePrice: 9400000, midweek: null, coachRotation: 0 },
+    ],
+  },
+  {
+    id: 'r2',
+    name: 'Rayo Verde',
+    estimatedCash: 4120000,
+    lastMatchPts: 61,
+    players: [
+      { id: 'r2_pedri', name: 'Pedri', pos: 'MC', club: 'BAR', avg: 7.6, last5Avg: 7.9, startProb: 95, value: 16400000, clausePrice: 19200000, midweek: 'UCL', coachRotation: 8 },
+      { id: 'r2_ayoze', name: 'Ayoze P.', pos: 'DL', club: 'VIL', avg: 7.1, last5Avg: 7.3, startProb: 85, value: 10900000, clausePrice: 14100000, midweek: 'UEL', coachRotation: 10 },
+    ],
+  },
+  {
+    id: 'r3',
+    name: 'Atlético Lechuga',
+    estimatedCash: 1680000,
+    lastMatchPts: 53,
+    players: [
+      { id: 'r3_baena', name: 'Á. Baena', pos: 'MC', club: 'VIL', avg: 7.5, last5Avg: 7.8, startProb: 95, value: 13400000, clausePrice: 15800000, midweek: 'UEL', coachRotation: 5 },
+      { id: 'r3_simon', name: 'Unai Simón', pos: 'PT', club: 'ATH', avg: 6.4, last5Avg: 6.8, startProb: 95, value: 6200000, clausePrice: 8500000, midweek: 'UEL', coachRotation: 0 },
+    ],
+  },
 ];
 
 export const PLAYER_CATALOG = [

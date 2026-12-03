@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=10" />
+  <link rel="stylesheet" href="./styles.css?v=11" />
 </head>
 <body>
   <div class="app-shell">
@@ -144,32 +144,71 @@
         <div class="news-list" id="news-list"></div>
       </section>
 
-      <!-- VISTA 4: LIGA Y RIVALES -->
-      <section class="view" id="view-liga" aria-label="Rivales y reglas de liga">
-        <div class="scanner-card">
-          <div>
-            <h2>Escáner de Capturas (OCR)</h2>
-            <p class="muted-copy">Sube pantallazos del tablón de fichajes o de una plantilla rival para actualizar saldos sin teclear.</p>
+      <!-- VISTA 4: LIGA, RIVALES Y AGENTE IA -->
+      <section class="view" id="view-liga" aria-label="Rivales, cláusulas y agente IA">
+        <!-- AGENTE IA COPILOTO -->
+        <div class="copilot-card">
+          <div class="copilot-head">
+            <h2>Copiloto IA de Liga</h2>
+            <span class="hint-text">Basado en tus datos y reglas</span>
           </div>
-          <label class="input-field" style="margin:0;">
-            <span>URL del Worker OCR (opcional)</span>
-            <input type="url" id="ocr-worker-url" placeholder="https://brocolis-ocr-proxy.tu-cuenta.workers.dev" />
-          </label>
-          <label class="btn-primary-action">
-            <input type="file" id="ocr-upload" accept="image/png,image/jpeg,image/webp" multiple hidden />
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
-              <circle cx="12" cy="13" r="4" />
-            </svg>
-            <span>Subir capturas de rivales</span>
-          </label>
+          <div class="copilot-chips">
+            <button type="button" class="chip" data-ask="¿Qué jugador de todos mis rivales debería clausular?">¿A quién clausuro?</button>
+            <button type="button" class="chip" data-ask="¿A quién vendo de mi equipo?">¿A quién vendo?</button>
+            <button type="button" class="chip" data-ask="¿Quién tiene riesgo de rotación esta semana?">Rotaciones</button>
+          </div>
+          <form class="copilot-form" id="copilot-form">
+            <input type="text" id="copilot-input" placeholder="Pregunta sobre cláusulas, fichajes o ventas..." autocomplete="off" />
+            <button type="submit" class="btn-small primary">Preguntar</button>
+          </form>
+          <pre class="copilot-answer hidden" id="copilot-answer"></pre>
         </div>
 
-        <div class="section-head">
-          <h2>Rivales (Caja estimada)</h2>
-          <span class="hint-text">Primas: 20k/pt · 80k/gol</span>
+        <!-- LISTA DE RIVALES ESTILO MISTER -->
+        <div id="rivals-master">
+          <div class="section-head">
+            <h2>Rivales de la Liga</h2>
+            <button type="button" class="btn-small primary" id="btn-add-rival">+ Añadir rival</button>
+          </div>
+          <div class="rivals-list" id="rivals-list"></div>
         </div>
-        <div class="rivals-list" id="rivals-list"></div>
+
+        <!-- DETALLE DE UN RIVAL -->
+        <div id="rival-detail" class="hidden">
+          <div class="rival-detail-head">
+            <button type="button" class="btn-small" id="btn-back-rivals">← Volver</button>
+            <div class="rival-detail-title">
+              <h2 id="rival-detail-name">Rival</h2>
+              <span class="hint-text" id="rival-detail-meta"></span>
+            </div>
+            <label class="btn-small primary" style="cursor:pointer;">
+              <input type="file" id="rival-ocr-upload" accept="image/png,image/jpeg,image/webp" multiple hidden />
+              Subir capturas
+            </label>
+          </div>
+
+          <form class="copilot-form" id="add-rival-player-form" style="margin-bottom:10px;">
+            <input type="text" id="rival-player-input" placeholder="Añadir jugador al rival (ej. Yamal, Pedri...)" autocomplete="off" />
+            <button type="submit" class="btn-small">+ Añadir</button>
+          </form>
+
+          <div class="bench-list" id="rival-players-list"></div>
+
+          <div style="margin-top:10px; display:flex; justify-content:flex-end;">
+            <button type="button" class="btn-small danger" id="btn-delete-rival">Eliminar rival</button>
+          </div>
+        </div>
+
+        <div class="scanner-card" style="margin-top:14px;">
+          <div>
+            <h2>Worker OCR Avanzado (Opcional)</h2>
+            <p class="muted-copy">Sin URL usa el lector OCR integrado en tu móvil. Si despliegas tu Worker, pégalo aquí.</p>
+          </div>
+          <label class="input-field" style="margin:0;">
+            <span>URL del Worker OCR</span>
+            <input type="url" id="ocr-worker-url" placeholder="https://brocolis-ocr-proxy.tu-cuenta.workers.dev" />
+          </label>
+        </div>
 
         <div class="rules-card">
           <h2>Reglas activas: Brócolis La Liga</h2>
@@ -261,8 +300,28 @@
     </form>
   </dialog>
 
+  <!-- DIÁLOGO PARA AÑADIR RIVAL -->
+  <dialog class="balance-dialog" id="add-rival-dialog" aria-labelledby="add-rival-title">
+    <form method="dialog" id="add-rival-form">
+      <h2 id="add-rival-title">Añadir rival</h2>
+      <p class="muted-copy">Crea un rival de tu liga para seguir sus jugadores y calcular cláusulas rentables.</p>
+      <label class="input-field">
+        <span>Nombre del mánager o equipo</span>
+        <input type="text" id="rival-name-input" placeholder="Ej. Real Brócoli" required />
+      </label>
+      <label class="input-field">
+        <span>Saldo estimado (€)</span>
+        <input type="number" id="rival-cash-input" value="3000000" step="100000" required />
+      </label>
+      <div class="dialog-actions">
+        <button type="button" class="btn-secondary" id="btn-cancel-rival">Cancelar</button>
+        <button type="submit" class="btn-primary-action">Crear rival</button>
+      </div>
+    </form>
+  </dialog>
+
   <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./app.js?v=10"></script>
+  <script type="module" src="./app.js?v=11"></script>
 </body>
 </html>

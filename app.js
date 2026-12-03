@@ -1,5 +1,5 @@
 import { FORMATIONS, INITIAL_STATE, LEAGUE_RULES, MARKET_PLAYERS, NEWS_FEED, PLAYER_CATALOG, RIVALS } from './data.js';
-import { analyzeSquad, computePlayerAnalysis, rankMarketPlayers } from './engine.js';
+import { analyzeSquad, answerCopilotQuestion, computePlayerAnalysis, rankClauseTargets, rankMarketPlayers } from './engine.js';
 
 const STORAGE_KEY = 'brocolis_mister_state_v1';
 
@@ -11,6 +11,7 @@ let activeSheetTab = 'bench';
 let simulatedSwaps = {}; // { [slotKey]: marketPlayer }
 let liveCatalog = [];
 let liveNews = [];
+let activeRivalId = null;
 
 function normalizeText(str = '') {
   return str
@@ -621,24 +622,111 @@ function renderNews() {
   });
 }
 
+function getRivalsList() {
+  if (!Array.isArray(state.rivals) || state.rivals.length === 0) {
+    state.rivals = structuredClone(RIVALS);
+  }
+  return state.rivals;
+}
+
 function renderRivals() {
+  const master = document.getElementById('rivals-master');
+  const detail = document.getElementById('rival-detail');
+  const rivals = getRivalsList();
+
+  if (activeRivalId) {
+    const rival = rivals.find((r) => r.id === activeRivalId);
+    if (rival) {
+      master.classList.add('hidden');
+      detail.classList.remove('hidden');
+      renderRivalDetail(rival);
+      return;
+    }
+    activeRivalId = null;
+  }
+
+  master.classList.remove('hidden');
+  detail.classList.add('hidden');
+
   const list = document.getElementById('rivals-list');
   list.innerHTML = '';
 
-  RIVALS.forEach((r) => {
-    const card = document.createElement('div');
-    card.className = 'rival-card';
-    card.innerHTML = `
-      <div class="market-top">
+  rivals.forEach((r, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'rival-item';
+    const playerCount = (r.players || []).length;
+    btn.innerHTML = `
+      <div class="row-left">
+        <span class="rival-rank">${idx + 1}</span>
         <div class="row-info">
           <div class="row-name">${r.name}</div>
-          <div class="row-meta">${r.status} · Última jornada ${r.lastMatchPts} pts</div>
+          <div class="row-meta">${playerCount} jugadores · Últ. jornada ${r.lastMatchPts || 0} pts</div>
         </div>
-        <span class="pill-value trend-up">€ ${formatShortM(r.estimatedCash)}</span>
       </div>
-      <p class="market-reason" style="margin-top:6px;">Objetivo clausulable: ${r.clauseTarget}</p>
+      <div class="row-right">
+        <span class="pill-value trend-up">€ ${formatShortM(r.estimatedCash || 0)}</span>
+      </div>
     `;
-    list.appendChild(card);
+    btn.addEventListener('click', () => {
+      activeRivalId = r.id;
+      renderRivals();
+    });
+    list.appendChild(btn);
+  });
+}
+
+function renderRivalDetail(rival) {
+  document.getElementById('rival-detail-name').textContent = rival.name;
+  document.getElementById('rival-detail-meta').textContent = `Caja est. € ${formatShortM(rival.estimatedCash || 0)} · ${(rival.players || []).length} jugadores`;
+
+  const list = document.getElementById('rival-players-list');
+  list.innerHTML = '';
+  const maxBid = getMaxBidAllowed();
+  const report = analyzeSquad(state.squad, state.formation, maxBid, getActiveMarket());
+  const ranked = rankClauseTargets([rival], maxBid, report.weakestLine.pos);
+
+  if (ranked.length === 0) {
+    list.innerHTML = '<p class="muted-copy">Sin jugadores cargados aún. Sube una captura de su equipo o añádelos arriba.</p>';
+    return;
+  }
+
+  ranked.forEach((p) => {
+    const row = document.createElement('div');
+    row.className = 'player-row';
+    const matchLive = findMatchingLivePlayer(p, getAllSearchablePlayers());
+    const avatarPlayer = matchLive ? { ...p, photo: matchLive.photo || p.photo } : p;
+
+    row.innerHTML = `
+      <div class="row-left">
+        ${renderPlayerAvatar(avatarPlayer, 'sm')}
+        <div class="row-info">
+          <div class="row-name">${p.name} · ${p.pos} · ${p.club}</div>
+          <div class="row-meta">
+            Cláusula <strong class="${p.affordable ? 'trend-up' : 'trend-down'}">${formatShortM(p.clausePrice)}</strong> · ${formatAvg(p.analysis.xPts)} xPts (${p.xPtsPerMillion}/M€)
+          </div>
+        </div>
+      </div>
+      <div class="row-right">
+        <button type="button" class="btn-small primary" data-sim-clause="${p.id}">Simular</button>
+        <button type="button" class="btn-small danger" data-del-rp="${p.id}" aria-label="Quitar ${p.name}">×</button>
+      </div>
+    `;
+
+    row.querySelector('[data-sim-clause]').addEventListener('click', () => {
+      simulatedSwaps[`${p.pos}_0`] = { ...avatarPlayer, suggestedBid: p.clausePrice };
+      switchView('equipo');
+      renderAll();
+      showToast(`Simulando clausulazo de ${p.name} (${formatShortM(p.clausePrice)})`);
+    });
+
+    row.querySelector('[data-del-rp]').addEventListener('click', () => {
+      rival.players = (rival.players || []).filter((x) => x.id !== p.id);
+      saveState();
+      renderRivals();
+    });
+
+    list.appendChild(row);
   });
 }
 
@@ -1022,8 +1110,16 @@ async function processScreenshots(files, mode) {
       saveState();
       renderAll();
       showToast(`Mercado actualizado: ${detected.length} jugadores detectados`);
+    } else if (mode === 'rivals' && activeRivalId) {
+      const rival = getRivalsList().find((r) => r.id === activeRivalId);
+      if (rival) {
+        rival.players = detected.map((d) => ({ ...d, clausePrice: Math.round((d.value || 1000000) * 1.5) }));
+        saveState();
+        renderRivals();
+        showToast(`${rival.name} actualizado con ${detected.length} jugadores`);
+      }
     } else {
-      showToast(`Detectados ${detected.length} jugadores en la captura de rivales`);
+      showToast(`Detectados ${detected.length} jugadores en la captura`);
     }
   } catch {
     showToast('No se pudo cargar el lector OCR local (revisa tu conexión)');
@@ -1035,9 +1131,101 @@ document.getElementById('market-ocr-upload').addEventListener('change', (e) => {
   e.target.value = '';
 });
 
-document.getElementById('ocr-upload').addEventListener('change', (e) => {
+document.getElementById('rival-ocr-upload').addEventListener('change', (e) => {
   processScreenshots(e.target.files, 'rivals');
   e.target.value = '';
+});
+
+// Rivales: añadir, volver, añadir jugador manual y eliminar
+const addRivalDialog = document.getElementById('add-rival-dialog');
+document.getElementById('btn-add-rival').addEventListener('click', () => {
+  document.getElementById('rival-name-input').value = '';
+  addRivalDialog.showModal();
+});
+document.getElementById('btn-cancel-rival').addEventListener('click', () => addRivalDialog.close());
+document.getElementById('add-rival-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const name = document.getElementById('rival-name-input').value.trim();
+  const cash = Number(document.getElementById('rival-cash-input').value) || 0;
+  if (!name) return;
+  const newRival = { id: `riv_${Date.now()}`, name, estimatedCash: cash, lastMatchPts: 0, players: [] };
+  getRivalsList().push(newRival);
+  activeRivalId = newRival.id;
+  saveState();
+  renderRivals();
+  addRivalDialog.close();
+  showToast(`Rival ${name} añadido`);
+});
+
+document.getElementById('btn-back-rivals').addEventListener('click', () => {
+  activeRivalId = null;
+  renderRivals();
+});
+
+document.getElementById('btn-delete-rival').addEventListener('click', () => {
+  if (!activeRivalId) return;
+  state.rivals = getRivalsList().filter((r) => r.id !== activeRivalId);
+  activeRivalId = null;
+  saveState();
+  renderRivals();
+  showToast('Rival eliminado');
+});
+
+document.getElementById('add-rival-player-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const input = document.getElementById('rival-player-input');
+  const q = normalizeText(input.value);
+  if (!q || !activeRivalId) return;
+  const rival = getRivalsList().find((r) => r.id === activeRivalId);
+  if (!rival) return;
+
+  const match = getAllSearchablePlayers().find((p) => normalizeText(p.name).includes(q));
+  if (!match) {
+    showToast('Jugador no encontrado en el catálogo de LaLiga');
+    return;
+  }
+  rival.players = rival.players || [];
+  if (rival.players.some((p) => normalizeText(p.name) === normalizeText(match.name))) {
+    showToast(`${match.name} ya está en ${rival.name}`);
+    return;
+  }
+  rival.players.push({
+    ...match,
+    clausePrice: Math.round((match.value || 1000000) * 1.5),
+  });
+  input.value = '';
+  saveState();
+  renderRivals();
+  showToast(`${match.name} añadido a ${rival.name}`);
+});
+
+// Agente IA Copiloto
+function runCopilotQuery(question) {
+  const answerEl = document.getElementById('copilot-answer');
+  const reply = answerCopilotQuestion(question, {
+    squad: state.squad,
+    rivals: getRivalsList(),
+    market: getActiveMarket(),
+    formation: state.formation,
+    balance: state.balance,
+    maxBidAllowed: getMaxBidAllowed(),
+  });
+  answerEl.textContent = reply;
+  answerEl.classList.remove('hidden');
+}
+
+document.getElementById('copilot-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const input = document.getElementById('copilot-input');
+  if (!input.value.trim()) return;
+  runCopilotQuery(input.value.trim());
+});
+
+document.querySelectorAll('[data-ask]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    document.getElementById('copilot-input').value = btn.dataset.ask;
+    runCopilotQuery(btn.dataset.ask);
+  });
 });
 
 async function hydrateFromDailyJson() {

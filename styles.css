@@ -893,6 +893,118 @@ button:disabled {
   font-variant-numeric: tabular-nums;
 }
 
+/* AGENTE IA Y RIVALES ESTILO MISTER */
+.copilot-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 14px;
+}
+
+.copilot-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.copilot-head h2 {
+  margin: 0;
+  font-family: var(--font-num);
+  font-size: 0.96rem;
+}
+
+.copilot-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.copilot-form {
+  display: flex;
+  gap: 8px;
+}
+
+.copilot-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border-strong);
+  font-size: 0.86rem;
+}
+
+.copilot-answer {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  color: var(--text-primary);
+}
+
+.rival-item {
+  width: 100%;
+  text-align: left;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 11px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  transition: border-color 150ms var(--ease-out);
+}
+
+.rival-item:hover {
+  border-color: var(--accent-green);
+}
+
+.rival-rank {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--bg-surface-alt);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-num);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--accent-cyan);
+  flex-shrink: 0;
+}
+
+.rival-detail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 10px 0 12px;
+}
+
+.rival-detail-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.rival-detail-title h2 {
+  margin: 0;
+  font-family: var(--font-num);
+  font-size: 1rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 /* NOTICIAS */
 .news-filter-bar {
   display: flex;
