@@ -480,12 +480,19 @@ function autoSelectLineup() {
   showToast('11 optimizado por xPts, racha y rotación intersemanal');
 }
 
+function getActiveMarket() {
+  if (Array.isArray(state.customMarket) && state.customMarket.length > 0) {
+    return state.customMarket;
+  }
+  return MARKET_PLAYERS;
+}
+
 function renderMarket() {
   const list = document.getElementById('market-list');
   list.innerHTML = '';
   const maxBid = getMaxBidAllowed();
 
-  rankMarketPlayers(MARKET_PLAYERS).forEach((m) => {
+  rankMarketPlayers(getActiveMarket()).forEach((m) => {
     const card = document.createElement('div');
     card.className = 'market-row';
     const trendSign = m.trend24h >= 0 ? '+' : '';
@@ -648,7 +655,8 @@ function switchView(viewName) {
 function renderSquadAnalysis() {
   const card = document.getElementById('squad-analysis');
   if (!card) return;
-  const report = analyzeSquad(state.squad, state.formation, getMaxBidAllowed(), MARKET_PLAYERS);
+  const activeMarket = getActiveMarket();
+  const report = analyzeSquad(state.squad, state.formation, getMaxBidAllowed(), activeMarket);
 
   const sellsHtml = report.sellCandidates.length
     ? report.sellCandidates
@@ -705,7 +713,7 @@ function renderSquadAnalysis() {
 
   card.querySelectorAll('[data-sim-rec]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const m = MARKET_PLAYERS.find((x) => x.id === btn.dataset.simRec);
+      const m = getActiveMarket().find((x) => x.id === btn.dataset.simRec);
       if (!m) return;
       simulatedSwaps[`${m.pos}_0`] = m;
       renderAll();
@@ -900,26 +908,125 @@ if (workerInput) {
   });
 }
 
+function enrichToMarketPlayer(rawPlayer) {
+  const base = findMatchingLivePlayer(rawPlayer, getAllSearchablePlayers()) || rawPlayer;
+  const value = base.value || rawPlayer.value || 1000000;
+  const trend24h = base.trend24h ?? 0;
+  const avg = base.avg ?? 5.5;
+  const startProb = base.startProb ?? 80;
+  const suggestedBid = base.status === 'injured' ? 0 : Math.round(value * (trend24h > 100000 ? 1.07 : 1.03));
+  const trendK = Math.round(trend24h / 1000);
+  return {
+    id: base.id || `ocr_${normalizeText(base.name).replace(/\W+/g, '_')}`,
+    name: base.name,
+    pos: base.pos || 'MC',
+    club: base.club || 'LAL',
+    avg,
+    last5Avg: base.last5Avg ?? avg,
+    nextMatch: base.nextMatch || 'Próxima jornada',
+    isHome: base.isHome ?? true,
+    fixtureDiff: base.fixtureDiff ?? 3,
+    midweek: base.midweek ?? null,
+    coachRotation: base.coachRotation ?? 5,
+    startProb,
+    value,
+    trend24h,
+    photo: base.photo || null,
+    status: base.status || 'ok',
+    suggestedBid,
+    reason: base.note || `${trendK >= 0 ? '+' : ''}${trendK}k/d en Mister · ${startProb}% titularidad`,
+  };
+}
+
+function matchPlayersFromOcrText(rawText) {
+  const textNorm = normalizeText(rawText);
+  const catalog = getAllSearchablePlayers();
+  const found = new Map();
+
+  for (const p of catalog) {
+    const pNorm = normalizeText(p.name);
+    const parts = pNorm.split(/\s+/).filter((w) => w.length >= 4);
+    const fullMatch = pNorm.length >= 4 && textNorm.includes(pNorm);
+    const surname = parts[parts.length - 1];
+    const surnameMatch = surname && surname.length >= 5 && new RegExp(`\\b${surname}\\b`).test(textNorm);
+
+    if (fullMatch || surnameMatch) {
+      const key = `${pNorm}_${p.club}`;
+      if (!found.has(key)) found.set(key, enrichToMarketPlayer(p));
+    }
+  }
+  return Array.from(found.values());
+}
+
+async function runLocalTesseractOcr(files) {
+  if (!window.Tesseract) {
+    await new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+      s.onload = resolve;
+      s.onerror = reject;
+      document.head.appendChild(s);
+    });
+  }
+  let combinedText = '';
+  for (const file of files) {
+    const result = await window.Tesseract.recognize(file, 'spa+eng');
+    combinedText += `\n${result?.data?.text || ''}`;
+  }
+  return combinedText;
+}
+
 async function processScreenshots(files, mode) {
   if (!files || files.length === 0) return;
   const workerUrl = localStorage.getItem(WORKER_URL_KEY);
-  if (!workerUrl) {
-    showToast(`${files.length} captura(s) seleccionada(s). Configura tu URL del Worker OCR en Liga para leerlas.`);
-    return;
+
+  if (workerUrl) {
+    showToast(`Analizando ${files.length} captura(s) en Worker OCR...`);
+    try {
+      const detectedAll = [];
+      for (const file of files) {
+        const form = new FormData();
+        form.append('image', file);
+        form.append('mode', mode);
+        const res = await fetch(workerUrl, { method: 'POST', body: form });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const items = data.players || data.items || [];
+        items.forEach((item) => detectedAll.push(enrichToMarketPlayer(item)));
+      }
+      if (mode === 'market' && detectedAll.length > 0) {
+        state.customMarket = detectedAll;
+        saveState();
+        renderAll();
+        showToast(`Mercado actualizado con ${detectedAll.length} jugadores`);
+      } else {
+        showToast(`OCR completado: ${detectedAll.length} elementos detectados`);
+      }
+      return;
+    } catch {
+      showToast('Fallo en Worker OCR; probando lectura local en el navegador...');
+    }
   }
 
-  showToast(`Analizando ${files.length} captura(s) en la nube...`);
+  // Lectura OCR local gratuita (Tesseract.js en tu móvil, sin servidores)
+  showToast(`Leyendo ${files.length} captura(s) en el navegador...`);
   try {
-    const form = new FormData();
-    form.append('image', files[0]);
-    form.append('mode', mode);
-    const res = await fetch(workerUrl, { method: 'POST', body: form });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    const count = (data.players || data.items || []).length;
-    showToast(`OCR completado: ${count} elementos detectados.`);
+    const text = await runLocalTesseractOcr(files);
+    const detected = matchPlayersFromOcrText(text);
+    if (detected.length === 0) {
+      showToast('No se reconocieron nombres claros en la captura. Prueba acercando la lista.');
+      return;
+    }
+    if (mode === 'market') {
+      state.customMarket = detected;
+      saveState();
+      renderAll();
+      showToast(`Mercado actualizado: ${detected.length} jugadores detectados`);
+    } else {
+      showToast(`Detectados ${detected.length} jugadores en la captura de rivales`);
+    }
   } catch {
-    showToast('No se pudo conectar con el Worker OCR. Revisa la URL en Liga.');
+    showToast('No se pudo cargar el lector OCR local (revisa tu conexión)');
   }
 }
 
