@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=19" />
+  <link rel="stylesheet" href="./styles.css?v=20" />
 </head>
 <body>
   <div class="app-shell" id="app-shell">
@@ -313,7 +313,7 @@
       <p class="muted-copy">Introduce tu saldo actual en Mister (€). El techo de puja se calcula sumando el 25 % del valor de tu equipo.</p>
       <label class="input-field">
         <span>Saldo en euros</span>
-        <input type="number" id="balance-input" step="1000" required />
+        <input type="number" id="balance-input" step="1" required />
       </label>
       <div class="dialog-actions">
         <button type="button" class="btn-secondary" id="btn-cancel-balance">Cancelar</button>
@@ -333,7 +333,7 @@
       </label>
       <label class="input-field">
         <span>Saldo estimado (€)</span>
-        <input type="number" id="rival-cash-input" value="3000000" step="100000" required />
+        <input type="number" id="rival-cash-input" value="3000000" step="1" required />
       </label>
       <div class="dialog-actions">
         <button type="button" class="btn-secondary" id="btn-cancel-rival">Cancelar</button>
@@ -369,7 +369,7 @@
       </div>
       <label class="input-field">
         <span>Cláusula exacta (€)</span>
-        <input type="number" id="clause-input" step="100000" min="0" required />
+        <input type="number" id="clause-input" step="1" min="0" required />
       </label>
       <div class="dialog-actions">
         <button type="button" class="btn-secondary" id="btn-cancel-clause">Cancelar</button>
@@ -385,7 +385,7 @@
       <p class="muted-copy">Fija manualmente tu máximo permitido en Mister (€) o vuelve al cálculo automático (Saldo + 25 % del equipo).</p>
       <label class="input-field">
         <span>Techo máximo en euros</span>
-        <input type="number" id="max-bid-input" step="10000" required />
+        <input type="number" id="max-bid-input" step="1" required />
       </label>
       <div class="dialog-actions">
         <button type="button" class="btn-secondary" id="btn-auto-max-bid">Automático</button>
@@ -400,6 +400,6 @@
     <button type="button" class="toast-undo hidden" id="toast-undo">Deshacer</button>
   </div>
 
-  <script type="module" src="./app.js?v=19"></script>
+  <script type="module" src="./app.js?v=20"></script>
 </body>
 </html>
