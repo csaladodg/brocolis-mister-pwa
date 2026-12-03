@@ -1,8 +1,9 @@
 /**
  * Script de actualización diaria (Zero-Ops) para Brócolis Mister Copilot.
- * 1. Extrae los ~480 jugadores reales de Mister Fantasy desde Comuniate (precio, subida/bajada 24h, posición, club y foto).
- * 2. Extrae lesionados y sancionados en vivo desde FútbolFantasy.
- * 3. Valida el esquema mínimo y solo sobrescribe datos_liga.json si la extracción es íntegra.
+ * 1. Precios, tendencias 24h, posiciones, clubes y fotos reales desde Comuniate (Mister).
+ * 2. Medias reales de Mister SofaScore (total, casa y fuera) desde FútbolFantasy Analytics (col 40).
+ * 3. Calendario real de la próxima jornada de LaLiga desde FútbolFantasy Calendario.
+ * 4. Lesionados, sancionados y noticias en vivo desde FútbolFantasy + Jornada Perfecta RSS.
  */
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -47,11 +48,20 @@ const CLUB_EUROPE_2026_27 = {
   GET: 'UECL',
 };
 
+function normalizeText(str = '') {
+  return str
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim();
+}
+
 function toClubCode(clubName = '') {
+  const norm = normalizeText(clubName);
   for (const [k, code] of Object.entries(CLUB_CODES)) {
-    if (clubName.toLowerCase().includes(k.toLowerCase())) return code;
+    if (norm.includes(normalizeText(k))) return code;
   }
-  return clubName.slice(0, 3).toUpperCase() || 'LAL';
+  return null;
 }
 
 function normalizePos(rawPos) {
@@ -105,7 +115,7 @@ function parseComuniateCards(html) {
       trend24h = diffMatch[1] === 'down' && num > 0 ? -num : num;
     }
 
-    const clubCode = teamMatch ? toClubCode(teamMatch[1]) : 'LAL';
+    const clubCode = (teamMatch && toClubCode(teamMatch[1])) || 'LAL';
     players.push({
       id: idMatch ? `com_${idMatch[1]}` : `com_${name.toLowerCase().replace(/\W+/g, '_')}`,
       name,
@@ -118,10 +128,106 @@ function parseComuniateCards(html) {
       photo: faceMatch ? faceMatch[1] : null,
       status: 'ok',
       startProb: 80,
-      avg: 5.5,
+      avg: 5.0,
     });
   }
   return players;
+}
+
+/**
+ * Extrae las medias reales de Mister SofaScore (total, casa y fuera) desde FútbolFantasy.
+ */
+async function fetchSofascoreStats() {
+  const statsByKey = new Map();
+  try {
+    const res = await fetch('https://www.futbolfantasy.com/analytics/estadisticas-puntos', {
+      headers: { 'User-Agent': UA },
+      signal: AbortSignal.timeout(25000),
+    });
+    if (!res.ok) return statsByKey;
+    const html = await res.text();
+    const rows = html.split('<tr').slice(1);
+
+    for (const row of rows) {
+      const nameMatch = row.match(/class="player-name"[^>]*>(?:<span[^>]*>([^<]+)<\/span>)?/);
+      const teamMatch = row.match(/class="player-equipo"[\s\S]*?<span>([^<]+)<\/span>/);
+      const matchesMatch = row.match(/data-value="partidos"[^>]*data-total="(\d+)"/);
+      const avgMatch = row.match(/data-value="40-totalPorPartido"[^>]*data-total="([^"]*)"[^>]*data-casa="([^"]*)"[^>]*data-fuera="([^"]*)"/);
+
+      if (!nameMatch || !avgMatch) continue;
+      const fullName = (nameMatch[1] || '').trim();
+      const clubCode = teamMatch ? toClubCode(teamMatch[1]) : null;
+      const avg = Number(avgMatch[1]);
+      const homeAvg = Number(avgMatch[2]);
+      const awayAvg = Number(avgMatch[3]);
+      const matches = matchesMatch ? Number(matchesMatch[1]) : 0;
+
+      if (!fullName || Number.isNaN(avg)) continue;
+
+      const entry = {
+        fullName,
+        club: clubCode,
+        avg: Number(avg.toFixed(1)),
+        homeAvg: Number.isNaN(homeAvg) ? avg : Number(homeAvg.toFixed(1)),
+        awayAvg: Number.isNaN(awayAvg) ? avg : Number(awayAvg.toFixed(1)),
+        matches,
+      };
+      statsByKey.set(`${normalizeText(fullName)}_${clubCode || ''}`, entry);
+    }
+  } catch {
+    // Si falla estadísticas, se conserva el valor base
+  }
+  return statsByKey;
+}
+
+/**
+ * Extrae los próximos partidos de LaLiga desde FútbolFantasy Calendario.
+ */
+async function fetchNextFixtures() {
+  const fixturesByClub = new Map();
+  try {
+    const res = await fetch('https://www.futbolfantasy.com/laliga/calendario', {
+      headers: { 'User-Agent': UA },
+      signal: AbortSignal.timeout(20000),
+    });
+    if (!res.ok) return { fixturesByClub, matchdayLabel: null };
+    const html = await res.text();
+
+    // Buscar partidos con fecha próxima (<div class="date">) donde ambos equipos sean de LaLiga
+    const cards = html.split('class="partido').slice(1);
+    let currentRound = null;
+
+    for (const card of cards) {
+      const hasDate = card.includes('class="date"');
+      if (!hasDate) continue;
+
+      const tooltipMatch = card.match(/data-tooltip="([^"]+)"/);
+      const roundMatch = card.match(/class="fase">\s*([^<]+?)\s*</);
+      const localMatch = card.match(/class="equipo local"[\s\S]*?alt="([^"]+)"/);
+      const awayMatch = card.match(/class="equipo visitante"[\s\S]*?alt="([^"]+)"/);
+
+      if (!localMatch || !awayMatch) continue;
+      const homeCode = toClubCode(localMatch[1]);
+      const awayCode = toClubCode(awayMatch[1]);
+      if (!homeCode || !awayCode) continue;
+
+      const roundText = roundMatch ? roundMatch[1].trim() : null;
+      if (!currentRound && roundText) currentRound = roundText;
+      if (currentRound && roundText && roundText !== currentRound) continue;
+
+      if (!fixturesByClub.has(homeCode)) {
+        fixturesByClub.set(homeCode, { nextMatch: `vs ${awayCode} (C)`, isHome: true });
+      }
+      if (!fixturesByClub.has(awayCode)) {
+        fixturesByClub.set(awayCode, { nextMatch: `vs ${homeCode} (F)`, isHome: false });
+      }
+      if (fixturesByClub.size >= 20) break;
+    }
+
+    return { fixturesByClub, matchdayLabel: currentRound };
+  } catch {
+    return { fixturesByClub, matchdayLabel: null };
+  }
 }
 
 async function fetchInjuriesAndSanctions() {
@@ -147,9 +253,9 @@ async function fetchInjuriesAndSanctions() {
         const name = nameMatch[1].trim();
         const reason = reasonMatch ? reasonMatch[1].trim() : type;
         const statusText = statusMatch ? statusMatch[1].trim() : '';
-        const isDoubt = /duda|apercibido/i.test(statusText + ' ' + reason);
+        const isDoubt = /duda|apercibido/i.test(`${statusText} ${reason}`);
 
-        alerts.set(name.toLowerCase(), {
+        alerts.set(normalizeText(name), {
           status: isDoubt ? 'doubt' : 'injured',
           startProb: isDoubt ? 50 : 0,
           note: `${reason}${statusText ? ` · ${statusText}` : ''}`,
@@ -168,7 +274,7 @@ async function fetchInjuriesAndSanctions() {
         }
       }
     } catch {
-      // Si falla una fuente secundaria, continuamos con los datos de mercado
+      // Continuar si falla una fuente
     }
   }
 
@@ -212,7 +318,7 @@ async function fetchJornadaPerfectaRSS() {
       });
     }
   } catch {
-    // Si falla el RSS, continuamos con los partes médicos
+    // Continuar sin RSS si hay fallo puntual
   }
   return articles;
 }
@@ -242,33 +348,63 @@ async function run() {
       throw new Error(`Extracción insuficiente (${players.length} jugadores). Se conserva el último JSON válido.`);
     }
 
-    const [{ alerts, news: medicalNews }, jpNews] = await Promise.all([
+    const [sofascoreMap, { fixturesByClub, matchdayLabel }, { alerts, news: medicalNews }, jpNews] = await Promise.all([
+      fetchSofascoreStats(),
+      fetchNextFixtures(),
       fetchInjuriesAndSanctions(),
       fetchJornadaPerfectaRSS(),
     ]);
-    const news = [...jpNews, ...medicalNews];
 
-    // Cruzar lesionados/sancionados por coincidencia de nombre o apellido
+    const statsList = Array.from(sofascoreMap.values());
+    let statsMatched = 0;
+
     for (const p of players) {
-      const pLower = p.name.toLowerCase();
-      const hit = alerts.get(pLower);
-      if (hit) {
-        p.status = hit.status;
-        p.startProb = hit.startProb;
-        p.note = hit.note;
+      const pNorm = normalizeText(p.name);
+      const lastWord = pNorm.split(/\s+/).pop();
+
+      // 1. Cruzar calendario real de la jornada
+      const fix = fixturesByClub.get(p.club);
+      if (fix) {
+        p.nextMatch = fix.nextMatch;
+        p.isHome = fix.isHome;
+      }
+
+      // 2. Cruzar medias reales de Mister SofaScore (total y casa/fuera)
+      const statHit =
+        sofascoreMap.get(`${pNorm}_${p.club}`) ||
+        statsList.find((s) => s.club === p.club && lastWord && lastWord.length >= 4 && normalizeText(s.fullName).includes(lastWord));
+
+      if (statHit) {
+        p.avg = statHit.avg;
+        p.last5Avg = p.isHome ? statHit.homeAvg : statHit.awayAvg;
+        p.matchesPlayed = statHit.matches;
+        statsMatched++;
+      }
+
+      // 3. Cruzar lesionados/sancionados
+      const alertHit = alerts.get(pNorm);
+      if (alertHit) {
+        p.status = alertHit.status;
+        p.startProb = alertHit.startProb;
+        p.note = alertHit.note;
       }
     }
 
     const payload = {
       updatedAt: new Date().toISOString(),
       sourceStatus: 'ok',
+      matchday: matchdayLabel,
       playerCount: players.length,
+      statsMatched,
+      fixturesCount: fixturesByClub.size,
       players,
-      news,
+      news: [...jpNews, ...medicalNews],
     };
 
     await fs.writeFile(OUTPUT_PATH, JSON.stringify(payload, null, 2), 'utf8');
-    console.log(`OK: ${players.length} jugadores reales de Mister y ${news.length} partes médicos guardados.`);
+    console.log(
+      `OK: ${players.length} jugadores Mister, ${statsMatched} con media SofaScore real, ${fixturesByClub.size} clubes con cruce (${matchdayLabel || 'próxima jornada'}) y ${payload.news.length} noticias.`
+    );
   } catch (err) {
     console.warn(`Aviso: ${err.message}`);
     if (existing) {

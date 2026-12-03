@@ -1338,6 +1338,24 @@ document.querySelectorAll('[data-ask]').forEach((btn) => {
   });
 });
 
+function applyLivePlayerData(target, match) {
+  if (!match) return target;
+  target.value = match.value || target.value;
+  target.trend24h = match.trend24h ?? target.trend24h;
+  if (match.photo) target.photo = match.photo;
+  if (typeof match.avg === 'number' && match.avg > 0) target.avg = match.avg;
+  if (typeof match.last5Avg === 'number' && match.last5Avg > 0) target.last5Avg = match.last5Avg;
+  if (match.nextMatch) target.nextMatch = match.nextMatch;
+  if (typeof match.isHome === 'boolean') target.isHome = match.isHome;
+  target.midweek = getClubMidweek(target.club);
+  if (match.status && match.status !== 'ok') {
+    target.status = match.status;
+    target.startProb = match.startProb ?? target.startProb;
+    if (match.note) target.note = match.note;
+  }
+  return target;
+}
+
 async function hydrateFromDailyJson() {
   try {
     const res = await fetch('./datos_liga.json', { cache: 'no-store' });
@@ -1350,15 +1368,26 @@ async function hydrateFromDailyJson() {
 
     state.squad.forEach((p) => {
       const match = findMatchingLivePlayer(p, liveCatalog);
-      if (match) {
-        p.value = match.value || p.value;
-        p.trend24h = match.trend24h ?? p.trend24h;
-        if (match.photo) p.photo = match.photo;
-      }
+      applyLivePlayerData(p, match);
     });
 
+    getRivalsList().forEach((r) => {
+      (r.players || []).forEach((p) => {
+        const match = findMatchingLivePlayer(p, liveCatalog);
+        applyLivePlayerData(p, match);
+      });
+    });
+
+    if (Array.isArray(state.customMarket)) {
+      state.customMarket.forEach((p) => {
+        const match = findMatchingLivePlayer(p, liveCatalog);
+        applyLivePlayerData(p, match);
+      });
+    }
+
     const dateStr = new Date(data.updatedAt).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
-    state.lastUpdated = `Hoy ${dateStr} · ${data.players.length} jug. reales`;
+    const roundLabel = data.matchday ? ` · ${data.matchday}` : '';
+    state.lastUpdated = `Hoy ${dateStr} · ${data.players.length} jug.${roundLabel}`;
     saveState();
     renderAll();
   } catch {

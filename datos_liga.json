@@ -1,7 +1,10 @@
 {
-  "updatedAt": "2026-12-03T15:54:18.847Z",
+  "updatedAt": "2026-12-03T16:14:52.130Z",
   "sourceStatus": "ok",
+  "matchday": "Jornada 15",
   "playerCount": 484,
+  "statsMatched": 383,
+  "fixturesCount": 16,
   "players": [
     {
       "id": "com_68606",
@@ -15,7 +18,11 @@
       "photo": "https://www.comuniate.com/caras3/3979.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5.7,
+      "nextMatch": "vs ESP (C)",
+      "isHome": true,
+      "last5Avg": 6.4,
+      "matchesPlayed": 13
     },
     {
       "id": "com_4836173",
@@ -29,13 +36,15 @@
       "photo": "https://www.comuniate.com/caras3/4154.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 6.3,
+      "last5Avg": 5.8,
+      "matchesPlayed": 10
     },
     {
       "id": "com_71616",
       "name": "Yassir Zabiri",
       "pos": "DL",
-      "club": "RAC",
+      "club": "LAL",
       "clubFull": "Racing",
       "midweek": null,
       "value": 14919000,
@@ -43,7 +52,7 @@
       "photo": "https://www.comuniate.com/caras3/4100.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_4947927",
@@ -58,13 +67,15 @@
       "status": "injured",
       "startProb": 0,
       "avg": 5.5,
+      "last5Avg": 5,
+      "matchesPlayed": 11,
       "note": "Trabajo al margen · Disponible para la jornada 15"
     },
     {
       "id": "com_60927",
       "name": "Adrián Niño",
       "pos": "DL",
-      "club": "MÁL",
+      "club": "LAL",
       "clubFull": "Málaga",
       "midweek": null,
       "value": 7363000,
@@ -72,7 +83,7 @@
       "photo": "https://www.comuniate.com/caras3/3537.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_17989",
@@ -86,7 +97,11 @@
       "photo": "https://www.comuniate.com/caras3/2806.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.6,
+      "nextMatch": "vs LEV (C)",
+      "isHome": true,
+      "last5Avg": 4.3,
+      "matchesPlayed": 12
     },
     {
       "id": "com_3060",
@@ -100,7 +115,11 @@
       "photo": "https://www.comuniate.com/caras3/2304.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5.3,
+      "nextMatch": "vs ESP (C)",
+      "isHome": true,
+      "last5Avg": 5.9,
+      "matchesPlayed": 14
     },
     {
       "id": "com_40147",
@@ -114,7 +133,11 @@
       "photo": "https://www.comuniate.com/caras3/3243.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 9.2,
+      "nextMatch": "vs ATH (F)",
+      "isHome": false,
+      "last5Avg": 13,
+      "matchesPlayed": 5
     },
     {
       "id": "com_29167",
@@ -128,7 +151,11 @@
       "photo": "https://www.comuniate.com/caras3/3795.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 8.6,
+      "nextMatch": "vs ALA (F)",
+      "isHome": false,
+      "last5Avg": 8.8,
+      "matchesPlayed": 7
     },
     {
       "id": "com_59415",
@@ -142,7 +169,11 @@
       "photo": "https://www.comuniate.com/caras3/3679.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 6.8,
+      "nextMatch": "vs CEL (C)",
+      "isHome": true,
+      "last5Avg": 6.3,
+      "matchesPlayed": 12
     },
     {
       "id": "com_59476",
@@ -156,7 +187,11 @@
       "photo": "https://www.comuniate.com/caras3/3680.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 6.5,
+      "nextMatch": "vs BET (C)",
+      "isHome": true,
+      "last5Avg": 6.3,
+      "matchesPlayed": 11
     },
     {
       "id": "com_29163",
@@ -170,7 +205,11 @@
       "photo": "https://www.comuniate.com/caras3/3347.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5.5,
+      "nextMatch": "vs ALA (F)",
+      "isHome": false,
+      "last5Avg": 6.4,
+      "matchesPlayed": 13
     },
     {
       "id": "com_55738",
@@ -184,7 +223,11 @@
       "photo": "https://www.comuniate.com/caras3/3515.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.9,
+      "nextMatch": "vs GET (F)",
+      "isHome": false,
+      "last5Avg": 4.5,
+      "matchesPlayed": 11
     },
     {
       "id": "com_24789",
@@ -198,7 +241,11 @@
       "photo": "https://www.comuniate.com/caras3/3084.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 6.4,
+      "nextMatch": "vs RMA (C)",
+      "isHome": true,
+      "last5Avg": 7.1,
+      "matchesPlayed": 12
     },
     {
       "id": "com_29403",
@@ -212,7 +259,11 @@
       "photo": "https://www.comuniate.com/caras3/3136.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.1,
+      "nextMatch": "vs LEV (C)",
+      "isHome": true,
+      "last5Avg": 4,
+      "matchesPlayed": 13
     },
     {
       "id": "com_27852",
@@ -226,13 +277,17 @@
       "photo": "https://www.comuniate.com/caras3/2968.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 7.7,
+      "nextMatch": "vs RMA (C)",
+      "isHome": true,
+      "last5Avg": 7,
+      "matchesPlayed": 3
     },
     {
       "id": "com_36410",
       "name": "Pierre-Emerick Aubameyang",
       "pos": "DL",
-      "club": "DEP",
+      "club": "LAL",
       "clubFull": "Deportivo",
       "midweek": null,
       "value": 11694000,
@@ -240,7 +295,7 @@
       "photo": "https://www.comuniate.com/caras3/3231.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_1713",
@@ -254,7 +309,11 @@
       "photo": "https://www.comuniate.com/caras3/1470.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.6,
+      "nextMatch": "vs LEV (C)",
+      "isHome": true,
+      "last5Avg": 3.9,
+      "matchesPlayed": 14
     },
     {
       "id": "com_54817",
@@ -268,7 +327,11 @@
       "photo": "https://www.comuniate.com/caras3/3457.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 9.3,
+      "nextMatch": "vs ATH (F)",
+      "isHome": false,
+      "last5Avg": 9.3,
+      "matchesPlayed": 15
     },
     {
       "id": "com_208",
@@ -282,7 +345,11 @@
       "photo": "https://www.comuniate.com/caras3/1462.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5,
+      "nextMatch": "vs ELC (C)",
+      "isHome": true,
+      "last5Avg": 5.2,
+      "matchesPlayed": 11
     },
     {
       "id": "com_27517",
@@ -296,7 +363,11 @@
       "photo": "https://www.comuniate.com/caras3/3108.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2.9,
+      "nextMatch": "vs LEV (C)",
+      "isHome": true,
+      "last5Avg": 2.3,
+      "matchesPlayed": 8
     },
     {
       "id": "com_31484",
@@ -310,7 +381,11 @@
       "photo": "https://www.comuniate.com/caras3/3163.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5.2,
+      "nextMatch": "vs ATH (F)",
+      "isHome": false,
+      "last5Avg": 6,
+      "matchesPlayed": 13
     },
     {
       "id": "com_20141",
@@ -324,7 +399,11 @@
       "photo": "https://www.comuniate.com/caras3/2891.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.6,
+      "nextMatch": "vs OSA (F)",
+      "isHome": false,
+      "last5Avg": 5.9,
+      "matchesPlayed": 14
     },
     {
       "id": "com_60872",
@@ -338,7 +417,9 @@
       "photo": "https://www.comuniate.com/caras3/3766.png?v=3.97",
       "status": "injured",
       "startProb": 0,
-      "avg": 5.5,
+      "avg": 3.7,
+      "last5Avg": 4.3,
+      "matchesPlayed": 7,
       "note": "Trabajo al margen · Disponible para la jornada 15"
     },
     {
@@ -353,7 +434,11 @@
       "photo": "https://www.comuniate.com/caras3/4011.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.9,
+      "nextMatch": "vs OSA (F)",
+      "isHome": false,
+      "last5Avg": 4.1,
+      "matchesPlayed": 12
     },
     {
       "id": "com_56925",
@@ -367,7 +452,11 @@
       "photo": "https://www.comuniate.com/caras3/3577.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2.8,
+      "nextMatch": "vs VIL (F)",
+      "isHome": false,
+      "last5Avg": 2.3,
+      "matchesPlayed": 12
     },
     {
       "id": "com_19727",
@@ -381,13 +470,17 @@
       "photo": "https://www.comuniate.com/caras3/2859.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.5,
+      "nextMatch": "vs ATM (F)",
+      "isHome": false,
+      "last5Avg": 4.5,
+      "matchesPlayed": 12
     },
     {
       "id": "com_54900",
       "name": "Carlos Dotor",
       "pos": "MC",
-      "club": "MÁL",
+      "club": "LAL",
       "clubFull": "Málaga",
       "midweek": null,
       "value": 4273000,
@@ -395,7 +488,7 @@
       "photo": "https://www.comuniate.com/caras3/3465.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_65347",
@@ -409,7 +502,11 @@
       "photo": "https://www.comuniate.com/caras3/3918.png?v=3.97",
       "status": "doubt",
       "startProb": 50,
-      "avg": 5.5,
+      "avg": 4.7,
+      "nextMatch": "vs RSO (C)",
+      "isHome": true,
+      "last5Avg": 7.4,
+      "matchesPlayed": 13,
       "note": "Esguince de rodilla · Duda para la jornada 15"
     },
     {
@@ -424,7 +521,11 @@
       "photo": "https://www.comuniate.com/caras3/2369.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.1,
+      "nextMatch": "vs VIL (F)",
+      "isHome": false,
+      "last5Avg": 5.2,
+      "matchesPlayed": 14
     },
     {
       "id": "com_59382",
@@ -438,7 +539,11 @@
       "photo": "https://www.comuniate.com/caras3/3673.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5.2,
+      "nextMatch": "vs RSO (C)",
+      "isHome": true,
+      "last5Avg": 5,
+      "matchesPlayed": 9
     },
     {
       "id": "com_27520",
@@ -452,7 +557,11 @@
       "photo": "https://www.comuniate.com/caras3/3116.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.7,
+      "nextMatch": "vs ATM (F)",
+      "isHome": false,
+      "last5Avg": 3.8,
+      "matchesPlayed": 12
     },
     {
       "id": "com_24778",
@@ -466,13 +575,17 @@
       "photo": "https://www.comuniate.com/caras3/3048.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.9,
+      "nextMatch": "vs RMA (C)",
+      "isHome": true,
+      "last5Avg": 5.2,
+      "matchesPlayed": 12
     },
     {
       "id": "com_70996",
       "name": "David Larrubia",
       "pos": "MC",
-      "club": "MÁL",
+      "club": "LAL",
       "clubFull": "Málaga",
       "midweek": null,
       "value": 6654000,
@@ -480,7 +593,7 @@
       "photo": "https://www.comuniate.com/caras3/4078.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_63705",
@@ -494,7 +607,11 @@
       "photo": "https://www.comuniate.com/caras3/3849.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.9,
+      "nextMatch": "vs BAR (F)",
+      "isHome": false,
+      "last5Avg": 5.2,
+      "matchesPlayed": 14
     },
     {
       "id": "com_31226",
@@ -508,7 +625,11 @@
       "photo": "https://www.comuniate.com/caras3/3150.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.4,
+      "nextMatch": "vs GET (F)",
+      "isHome": false,
+      "last5Avg": 4.4,
+      "matchesPlayed": 13
     },
     {
       "id": "com_59484",
@@ -522,7 +643,11 @@
       "photo": "https://www.comuniate.com/caras3/3689.png?v=3.97",
       "status": "doubt",
       "startProb": 50,
-      "avg": 5.5,
+      "avg": 3.8,
+      "nextMatch": "vs CEL (C)",
+      "isHome": true,
+      "last5Avg": 3.7,
+      "matchesPlayed": 11,
       "note": "Molestias sin determinar · Duda para la jornada 15"
     },
     {
@@ -537,7 +662,11 @@
       "photo": "https://www.comuniate.com/caras3/4150.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.9,
+      "nextMatch": "vs CEL (C)",
+      "isHome": true,
+      "last5Avg": 5.8,
+      "matchesPlayed": 8
     },
     {
       "id": "com_70922",
@@ -551,7 +680,11 @@
       "photo": "https://www.comuniate.com/caras3/4063.png?v=3.97",
       "status": "injured",
       "startProb": 0,
-      "avg": 5.5,
+      "avg": 5.2,
+      "nextMatch": "vs ATH (F)",
+      "isHome": false,
+      "last5Avg": 5.7,
+      "matchesPlayed": 13,
       "note": "Lesión en el sóleo · Baja confirmada para la jornada 15"
     },
     {
@@ -566,7 +699,11 @@
       "photo": "https://www.comuniate.com/caras3/3831.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5.3,
+      "nextMatch": "vs RAY (F)",
+      "isHome": false,
+      "last5Avg": 2.3,
+      "matchesPlayed": 13
     },
     {
       "id": "com_15342",
@@ -580,7 +717,11 @@
       "photo": "https://www.comuniate.com/caras3/2695.png?v=3.97",
       "status": "injured",
       "startProb": 0,
-      "avg": 5.5,
+      "avg": 4.8,
+      "nextMatch": "vs VIL (F)",
+      "isHome": false,
+      "last5Avg": 4,
+      "matchesPlayed": 11,
       "note": "Rotura en los isquiotibiales · Baja hasta mayo"
     },
     {
@@ -595,13 +736,17 @@
       "photo": "https://www.comuniate.com/caras3/4137.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2.6,
+      "nextMatch": "vs ATM (F)",
+      "isHome": false,
+      "last5Avg": 1.8,
+      "matchesPlayed": 11
     },
     {
       "id": "com_34",
       "name": "José Giménez",
       "pos": "DF",
-      "club": "DEP",
+      "club": "LAL",
       "clubFull": "Deportivo",
       "midweek": null,
       "value": 7366000,
@@ -609,7 +754,7 @@
       "photo": "https://www.comuniate.com/caras3/1676.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_53095",
@@ -623,7 +768,11 @@
       "photo": "https://www.comuniate.com/caras3/3426.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.7,
+      "nextMatch": "vs ALA (F)",
+      "isHome": false,
+      "last5Avg": 5.8,
+      "matchesPlayed": 10
     },
     {
       "id": "com_328",
@@ -637,7 +786,7 @@
       "photo": "https://www.comuniate.com/caras3/0.png?v=1",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_35434",
@@ -651,7 +800,11 @@
       "photo": "https://www.comuniate.com/caras3/3190.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5.2,
+      "nextMatch": "vs BET (C)",
+      "isHome": true,
+      "last5Avg": 6.4,
+      "matchesPlayed": 11
     },
     {
       "id": "com_66706",
@@ -665,13 +818,17 @@
       "photo": "https://www.comuniate.com/caras3/3851.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2.4,
+      "nextMatch": "vs ALA (F)",
+      "isHome": false,
+      "last5Avg": 2.6,
+      "matchesPlayed": 14
     },
     {
       "id": "com_28780",
       "name": "Luismi Cruz",
       "pos": "MC",
-      "club": "DEP",
+      "club": "LAL",
       "clubFull": "Deportivo",
       "midweek": null,
       "value": 3017000,
@@ -679,7 +836,7 @@
       "photo": "https://www.comuniate.com/caras3/3223.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_28395",
@@ -693,7 +850,11 @@
       "photo": "https://www.comuniate.com/caras3/3123.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4,
+      "nextMatch": "vs OSA (F)",
+      "isHome": false,
+      "last5Avg": 5.1,
+      "matchesPlayed": 14
     },
     {
       "id": "com_68676",
@@ -707,14 +868,18 @@
       "photo": "https://www.comuniate.com/caras3/3986.png?v=3.97",
       "status": "injured",
       "startProb": 0,
-      "avg": 5.5,
+      "avg": 2.9,
+      "nextMatch": "vs BET (C)",
+      "isHome": true,
+      "last5Avg": 3,
+      "matchesPlayed": 11,
       "note": "Esguince de rodilla · Baja hasta mediados de enero"
     },
     {
       "id": "com_22604",
       "name": "Iñigo Vicente",
       "pos": "MC",
-      "club": "RAC",
+      "club": "LAL",
       "clubFull": "Racing",
       "midweek": null,
       "value": 13108000,
@@ -722,7 +887,7 @@
       "photo": "https://www.comuniate.com/caras3/3010.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_59371",
@@ -736,7 +901,11 @@
       "photo": "https://www.comuniate.com/caras3/3671.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 6.6,
+      "nextMatch": "vs VIL (F)",
+      "isHome": false,
+      "last5Avg": 9,
+      "matchesPlayed": 14
     },
     {
       "id": "com_4947929",
@@ -750,7 +919,11 @@
       "photo": "https://www.comuniate.com/caras3/4164.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.3,
+      "nextMatch": "vs LEV (C)",
+      "isHome": true,
+      "last5Avg": 4,
+      "matchesPlayed": 10
     },
     {
       "id": "com_56632",
@@ -764,13 +937,15 @@
       "photo": "https://www.comuniate.com/caras3/3563.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.7,
+      "last5Avg": 6.4,
+      "matchesPlayed": 12
     },
     {
       "id": "com_27874",
       "name": "Iván Martín",
       "pos": "MC",
-      "club": "RAC",
+      "club": "LAL",
       "clubFull": "Racing",
       "midweek": null,
       "value": 3548000,
@@ -778,7 +953,7 @@
       "photo": "https://www.comuniate.com/caras3/3125.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_25621",
@@ -792,7 +967,11 @@
       "photo": "https://www.comuniate.com/caras3/3498.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.4,
+      "nextMatch": "vs LEV (C)",
+      "isHome": true,
+      "last5Avg": 5.8,
+      "matchesPlayed": 10
     },
     {
       "id": "com_3849388",
@@ -806,7 +985,11 @@
       "photo": "https://www.comuniate.com/caras3/4148.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4,
+      "nextMatch": "vs VIL (F)",
+      "isHome": false,
+      "last5Avg": 6.3,
+      "matchesPlayed": 9
     },
     {
       "id": "com_49424",
@@ -820,7 +1003,9 @@
       "photo": "https://www.comuniate.com/caras3/3349.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5.8,
+      "last5Avg": 5.5,
+      "matchesPlayed": 12
     },
     {
       "id": "com_65179",
@@ -834,7 +1019,9 @@
       "photo": "https://www.comuniate.com/caras3/3910.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.4,
+      "last5Avg": 2.3,
+      "matchesPlayed": 13
     },
     {
       "id": "com_22956",
@@ -848,7 +1035,11 @@
       "photo": "https://www.comuniate.com/caras3/2990.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.7,
+      "nextMatch": "vs VIL (F)",
+      "isHome": false,
+      "last5Avg": 4,
+      "matchesPlayed": 15
     },
     {
       "id": "com_68652",
@@ -862,7 +1053,11 @@
       "photo": "https://www.comuniate.com/caras3/3983.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.7,
+      "nextMatch": "vs ESP (C)",
+      "isHome": true,
+      "last5Avg": 3.4,
+      "matchesPlayed": 14
     },
     {
       "id": "com_11472",
@@ -876,7 +1071,11 @@
       "photo": "https://www.comuniate.com/caras3/1019.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5,
+      "nextMatch": "vs ALA (F)",
+      "isHome": false,
+      "last5Avg": 5.2,
+      "matchesPlayed": 11
     },
     {
       "id": "com_58980",
@@ -890,7 +1089,11 @@
       "photo": "https://www.comuniate.com/caras3/3649.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.4,
+      "nextMatch": "vs ELC (C)",
+      "isHome": true,
+      "last5Avg": 6.3,
+      "matchesPlayed": 7
     },
     {
       "id": "com_213",
@@ -904,7 +1107,11 @@
       "photo": "https://www.comuniate.com/caras3/1946.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.4,
+      "nextMatch": "vs GET (F)",
+      "isHome": false,
+      "last5Avg": 5.8,
+      "matchesPlayed": 14
     },
     {
       "id": "com_25630",
@@ -918,7 +1125,11 @@
       "photo": "https://www.comuniate.com/caras3/3079.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.6,
+      "nextMatch": "vs OSA (F)",
+      "isHome": false,
+      "last5Avg": 4.7,
+      "matchesPlayed": 14
     },
     {
       "id": "com_59533",
@@ -932,7 +1143,11 @@
       "photo": "https://www.comuniate.com/caras3/3690.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 6.1,
+      "nextMatch": "vs CEL (C)",
+      "isHome": true,
+      "last5Avg": 6.9,
+      "matchesPlayed": 14
     },
     {
       "id": "com_59641",
@@ -946,7 +1161,11 @@
       "photo": "https://www.comuniate.com/caras3/3704.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.2,
+      "nextMatch": "vs ESP (C)",
+      "isHome": true,
+      "last5Avg": 3.3,
+      "matchesPlayed": 13
     },
     {
       "id": "com_48486",
@@ -960,7 +1179,11 @@
       "photo": "https://www.comuniate.com/caras3/3285.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 10.5,
+      "nextMatch": "vs GET (F)",
+      "isHome": false,
+      "last5Avg": 15,
+      "matchesPlayed": 2
     },
     {
       "id": "com_63788",
@@ -974,13 +1197,17 @@
       "photo": "https://www.comuniate.com/caras3/3816.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5.6,
+      "nextMatch": "vs ATH (F)",
+      "isHome": false,
+      "last5Avg": 5.1,
+      "matchesPlayed": 13
     },
     {
       "id": "com_4836184",
       "name": "Jeanuël Belocian",
       "pos": "DF",
-      "club": "RAC",
+      "club": "LAL",
       "clubFull": "Racing",
       "midweek": null,
       "value": 1919000,
@@ -988,7 +1215,7 @@
       "photo": "https://www.comuniate.com/caras3/4155.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_7893",
@@ -1002,7 +1229,11 @@
       "photo": "https://www.comuniate.com/caras3/2444.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5,
+      "nextMatch": "vs ESP (C)",
+      "isHome": true,
+      "last5Avg": 5,
+      "matchesPlayed": 14
     },
     {
       "id": "com_51135",
@@ -1016,7 +1247,11 @@
       "photo": "https://www.comuniate.com/caras3/3357.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5.3,
+      "nextMatch": "vs BET (C)",
+      "isHome": true,
+      "last5Avg": 4.8,
+      "matchesPlayed": 12
     },
     {
       "id": "com_64031",
@@ -1030,7 +1265,11 @@
       "photo": "https://www.comuniate.com/caras3/3576.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.9,
+      "nextMatch": "vs RMA (C)",
+      "isHome": true,
+      "last5Avg": 4.3,
+      "matchesPlayed": 9
     },
     {
       "id": "com_61092",
@@ -1044,7 +1283,11 @@
       "photo": "https://www.comuniate.com/caras3/3783.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.3,
+      "nextMatch": "vs RSO (C)",
+      "isHome": true,
+      "last5Avg": 4.2,
+      "matchesPlayed": 12
     },
     {
       "id": "com_22601",
@@ -1058,7 +1301,11 @@
       "photo": "https://www.comuniate.com/caras3/3096.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.6,
+      "nextMatch": "vs GET (F)",
+      "isHome": false,
+      "last5Avg": 5.3,
+      "matchesPlayed": 14
     },
     {
       "id": "com_31355",
@@ -1072,7 +1319,9 @@
       "photo": "https://www.comuniate.com/caras3/3159.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5,
+      "nextMatch": "vs BET (C)",
+      "isHome": true
     },
     {
       "id": "com_10",
@@ -1086,7 +1335,11 @@
       "photo": "https://www.comuniate.com/caras3/1613.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.8,
+      "nextMatch": "vs RMA (C)",
+      "isHome": true,
+      "last5Avg": 5.7,
+      "matchesPlayed": 12
     },
     {
       "id": "com_29169",
@@ -1100,7 +1353,11 @@
       "photo": "https://www.comuniate.com/caras3/3311.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.1,
+      "nextMatch": "vs ESP (C)",
+      "isHome": true,
+      "last5Avg": 4.1,
+      "matchesPlayed": 14
     },
     {
       "id": "com_17453",
@@ -1114,7 +1371,11 @@
       "photo": "https://www.comuniate.com/caras3/2761.png?v=3.97",
       "status": "injured",
       "startProb": 0,
-      "avg": 5.5,
+      "avg": 5,
+      "nextMatch": "vs CEL (C)",
+      "isHome": true,
+      "last5Avg": 5,
+      "matchesPlayed": 5,
       "note": "Lesión de gemelo · Baja hasta principios de enero"
     },
     {
@@ -1129,7 +1390,11 @@
       "photo": "https://www.comuniate.com/caras3/3389.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.5,
+      "nextMatch": "vs RSO (C)",
+      "isHome": true,
+      "last5Avg": 4.5,
+      "matchesPlayed": 14
     },
     {
       "id": "com_53098",
@@ -1143,13 +1408,17 @@
       "photo": "https://www.comuniate.com/caras3/3438.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5.1,
+      "nextMatch": "vs RSO (C)",
+      "isHome": true,
+      "last5Avg": 5.8,
+      "matchesPlayed": 14
     },
     {
       "id": "com_70939",
       "name": "Yeremay Hernández",
       "pos": "DL",
-      "club": "DEP",
+      "club": "LAL",
       "clubFull": "Deportivo",
       "midweek": null,
       "value": 9726000,
@@ -1157,7 +1426,7 @@
       "photo": "https://www.comuniate.com/caras3/4055.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_60919",
@@ -1171,7 +1440,11 @@
       "photo": "https://www.comuniate.com/caras3/3619.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.3,
+      "nextMatch": "vs BAR (F)",
+      "isHome": false,
+      "last5Avg": 4,
+      "matchesPlayed": 12
     },
     {
       "id": "com_65111",
@@ -1185,13 +1458,15 @@
       "photo": "https://www.comuniate.com/caras3/3899.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.4,
+      "last5Avg": 4,
+      "matchesPlayed": 14
     },
     {
       "id": "com_70999",
       "name": "Dani Lorenzo",
       "pos": "MC",
-      "club": "MÁL",
+      "club": "LAL",
       "clubFull": "Málaga",
       "midweek": null,
       "value": 2363000,
@@ -1199,13 +1474,13 @@
       "photo": "https://www.comuniate.com/caras3/4075.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_71011",
       "name": "Alfonso Herrero",
       "pos": "PT",
-      "club": "MÁL",
+      "club": "LAL",
       "clubFull": "Málaga",
       "midweek": null,
       "value": 5648000,
@@ -1213,7 +1488,7 @@
       "photo": "https://www.comuniate.com/caras3/4065.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_3845074",
@@ -1227,7 +1502,11 @@
       "photo": "https://www.comuniate.com/caras3/4145.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.9,
+      "nextMatch": "vs RSO (C)",
+      "isHome": true,
+      "last5Avg": 4.2,
+      "matchesPlayed": 7
     },
     {
       "id": "com_15756",
@@ -1241,7 +1520,11 @@
       "photo": "https://www.comuniate.com/caras3/2743.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.3,
+      "nextMatch": "vs ELC (C)",
+      "isHome": true,
+      "last5Avg": 5.9,
+      "matchesPlayed": 12
     },
     {
       "id": "com_64491",
@@ -1255,7 +1538,11 @@
       "photo": "https://www.comuniate.com/caras3/3886.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 7,
+      "nextMatch": "vs ATM (F)",
+      "isHome": false,
+      "last5Avg": 6,
+      "matchesPlayed": 5
     },
     {
       "id": "com_68495",
@@ -1269,7 +1556,11 @@
       "photo": "https://www.comuniate.com/caras3/3970.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4,
+      "nextMatch": "vs VAL (C)",
+      "isHome": true,
+      "last5Avg": 6.7,
+      "matchesPlayed": 14
     },
     {
       "id": "com_68593",
@@ -1283,7 +1574,11 @@
       "photo": "https://www.comuniate.com/caras3/3977.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.8,
+      "nextMatch": "vs OSA (F)",
+      "isHome": false,
+      "last5Avg": 3.1,
+      "matchesPlayed": 14
     },
     {
       "id": "com_28612",
@@ -1297,13 +1592,17 @@
       "photo": "https://www.comuniate.com/caras3/2108.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.9,
+      "nextMatch": "vs RAY (F)",
+      "isHome": false,
+      "last5Avg": 6.4,
+      "matchesPlayed": 14
     },
     {
       "id": "com_71154",
       "name": "Lorenzo Amatucci",
       "pos": "MC",
-      "club": "DEP",
+      "club": "LAL",
       "clubFull": "Deportivo",
       "midweek": null,
       "value": 5876000,
@@ -1311,7 +1610,7 @@
       "photo": "https://www.comuniate.com/caras3/4092.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_59789",
@@ -1325,7 +1624,11 @@
       "photo": "https://www.comuniate.com/caras3/3714.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.8,
+      "nextMatch": "vs VIL (F)",
+      "isHome": false,
+      "last5Avg": 1.3,
+      "matchesPlayed": 12
     },
     {
       "id": "com_18531",
@@ -1339,7 +1642,11 @@
       "photo": "https://www.comuniate.com/caras3/2829.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2.9,
+      "nextMatch": "vs BAR (F)",
+      "isHome": false,
+      "last5Avg": 3,
+      "matchesPlayed": 7
     },
     {
       "id": "com_71176",
@@ -1353,7 +1660,11 @@
       "photo": "https://www.comuniate.com/caras3/4094.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.6,
+      "nextMatch": "vs BET (C)",
+      "isHome": true,
+      "last5Avg": 3.3,
+      "matchesPlayed": 12
     },
     {
       "id": "com_476",
@@ -1367,7 +1678,11 @@
       "photo": "https://www.comuniate.com/caras3/1927.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.6,
+      "nextMatch": "vs RSO (C)",
+      "isHome": true,
+      "last5Avg": 5.6,
+      "matchesPlayed": 11
     },
     {
       "id": "com_64160",
@@ -1381,7 +1696,11 @@
       "photo": "https://www.comuniate.com/caras3/3620.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2.7,
+      "nextMatch": "vs BAR (F)",
+      "isHome": false,
+      "last5Avg": 2.8,
+      "matchesPlayed": 14
     },
     {
       "id": "com_31496",
@@ -1395,7 +1714,11 @@
       "photo": "https://www.comuniate.com/caras3/3164.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2.9,
+      "nextMatch": "vs ATM (F)",
+      "isHome": false,
+      "last5Avg": 3.2,
+      "matchesPlayed": 13
     },
     {
       "id": "com_1385821",
@@ -1409,7 +1732,11 @@
       "photo": "https://www.comuniate.com/caras3/4125.png?v=3.97",
       "status": "doubt",
       "startProb": 50,
-      "avg": 5.5,
+      "avg": 8.3,
+      "nextMatch": "vs BET (C)",
+      "isHome": true,
+      "last5Avg": 7.5,
+      "matchesPlayed": 6,
       "note": "Lesión indeterminada · Duda para la jornada 15"
     },
     {
@@ -1424,7 +1751,11 @@
       "photo": "https://www.comuniate.com/caras3/3081.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.1,
+      "nextMatch": "vs ESP (C)",
+      "isHome": true,
+      "last5Avg": 4.6,
+      "matchesPlayed": 13
     },
     {
       "id": "com_52117",
@@ -1438,7 +1769,11 @@
       "photo": "https://www.comuniate.com/caras3/3380.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.9,
+      "nextMatch": "vs RAY (F)",
+      "isHome": false,
+      "last5Avg": 3.6,
+      "matchesPlayed": 14
     },
     {
       "id": "com_24",
@@ -1452,7 +1787,11 @@
       "photo": "https://www.comuniate.com/caras3/1969.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5.4,
+      "nextMatch": "vs LEV (C)",
+      "isHome": true,
+      "last5Avg": 6.1,
+      "matchesPlayed": 14
     },
     {
       "id": "com_27333",
@@ -1466,7 +1805,11 @@
       "photo": "https://www.comuniate.com/caras3/3100.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.9,
+      "nextMatch": "vs CEL (C)",
+      "isHome": true,
+      "last5Avg": 5,
+      "matchesPlayed": 12
     },
     {
       "id": "com_616",
@@ -1480,7 +1823,11 @@
       "photo": "https://www.comuniate.com/caras3/2212.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 7.8,
+      "nextMatch": "vs CEL (C)",
+      "isHome": true,
+      "last5Avg": 6.6,
+      "matchesPlayed": 12
     },
     {
       "id": "com_12915",
@@ -1494,7 +1841,11 @@
       "photo": "https://www.comuniate.com/caras3/2585.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.9,
+      "nextMatch": "vs ATM (F)",
+      "isHome": false,
+      "last5Avg": 5.3,
+      "matchesPlayed": 10
     },
     {
       "id": "com_23664",
@@ -1508,7 +1859,11 @@
       "photo": "https://www.comuniate.com/caras3/3029.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.8,
+      "nextMatch": "vs BAR (F)",
+      "isHome": false,
+      "last5Avg": 4,
+      "matchesPlayed": 13
     },
     {
       "id": "com_14789",
@@ -1522,7 +1877,11 @@
       "photo": "https://www.comuniate.com/caras3/2662.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.9,
+      "nextMatch": "vs RMA (C)",
+      "isHome": true,
+      "last5Avg": 4.3,
+      "matchesPlayed": 10
     },
     {
       "id": "com_55009",
@@ -1536,7 +1895,11 @@
       "photo": "https://www.comuniate.com/caras3/3506.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 9,
+      "nextMatch": "vs CEL (C)",
+      "isHome": true,
+      "last5Avg": 7.7,
+      "matchesPlayed": 12
     },
     {
       "id": "com_56578",
@@ -1550,7 +1913,11 @@
       "photo": "https://www.comuniate.com/caras3/3553.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.7,
+      "nextMatch": "vs BET (C)",
+      "isHome": true,
+      "last5Avg": 5.3,
+      "matchesPlayed": 10
     },
     {
       "id": "com_71021",
@@ -1564,7 +1931,11 @@
       "photo": "https://www.comuniate.com/caras3/4081.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 7.2,
+      "nextMatch": "vs BET (C)",
+      "isHome": true,
+      "last5Avg": 5.8,
+      "matchesPlayed": 14
     },
     {
       "id": "com_11866",
@@ -1578,7 +1949,11 @@
       "photo": "https://www.comuniate.com/caras3/2550.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2.8,
+      "nextMatch": "vs GET (F)",
+      "isHome": false,
+      "last5Avg": 2,
+      "matchesPlayed": 12
     },
     {
       "id": "com_22527",
@@ -1592,7 +1967,11 @@
       "photo": "https://www.comuniate.com/caras3/2953.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2.6,
+      "nextMatch": "vs ELC (C)",
+      "isHome": true,
+      "last5Avg": 3,
+      "matchesPlayed": 5
     },
     {
       "id": "com_18186",
@@ -1606,7 +1985,11 @@
       "photo": "https://www.comuniate.com/caras3/2818.png?v=3.97",
       "status": "injured",
       "startProb": 0,
-      "avg": 5.5,
+      "avg": 5.2,
+      "nextMatch": "vs CEL (C)",
+      "isHome": true,
+      "last5Avg": 5.4,
+      "matchesPlayed": 9,
       "note": "Molestias en el tobillo · Disponible para la jornada 15"
     },
     {
@@ -1621,7 +2004,9 @@
       "photo": "https://www.comuniate.com/caras3/3052.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.9,
+      "last5Avg": 4,
+      "matchesPlayed": 14
     },
     {
       "id": "com_239",
@@ -1635,7 +2020,11 @@
       "photo": "https://www.comuniate.com/caras3/1450.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 1.2,
+      "nextMatch": "vs OSA (F)",
+      "isHome": false,
+      "last5Avg": 2.3,
+      "matchesPlayed": 6
     },
     {
       "id": "com_6044",
@@ -1649,7 +2038,11 @@
       "photo": "https://www.comuniate.com/caras3/2403.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.6,
+      "nextMatch": "vs VAL (C)",
+      "isHome": true,
+      "last5Avg": 4.6,
+      "matchesPlayed": 13
     },
     {
       "id": "com_58438",
@@ -1663,13 +2056,17 @@
       "photo": "https://www.comuniate.com/caras3/3628.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.8,
+      "nextMatch": "vs ELC (C)",
+      "isHome": true,
+      "last5Avg": 5,
+      "matchesPlayed": 9
     },
     {
       "id": "com_60858",
       "name": "Pablo Ramón",
       "pos": "DF",
-      "club": "RAC",
+      "club": "LAL",
       "clubFull": "Racing",
       "midweek": null,
       "value": 2240000,
@@ -1677,7 +2074,7 @@
       "photo": "https://www.comuniate.com/caras3/3762.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_68497",
@@ -1691,7 +2088,11 @@
       "photo": "https://www.comuniate.com/caras3/3969.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.3,
+      "nextMatch": "vs VAL (C)",
+      "isHome": true,
+      "last5Avg": 3.6,
+      "matchesPlayed": 10
     },
     {
       "id": "com_69889",
@@ -1705,7 +2106,11 @@
       "photo": "https://www.comuniate.com/caras3/4008.png?v=3.97",
       "status": "injured",
       "startProb": 0,
-      "avg": 5.5,
+      "avg": 5.9,
+      "nextMatch": "vs CEL (C)",
+      "isHome": true,
+      "last5Avg": 4.8,
+      "matchesPlayed": 8,
       "note": "Lesión de tobillo · Baja hasta mediados de diciembre"
     },
     {
@@ -1720,7 +2125,11 @@
       "photo": "https://www.comuniate.com/caras3/4062.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.2,
+      "nextMatch": "vs ATH (F)",
+      "isHome": false,
+      "last5Avg": 3,
+      "matchesPlayed": 13
     },
     {
       "id": "com_11697",
@@ -1734,7 +2143,11 @@
       "photo": "https://www.comuniate.com/caras3/2539.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5.7,
+      "nextMatch": "vs ESP (C)",
+      "isHome": true,
+      "last5Avg": 8.7,
+      "matchesPlayed": 12
     },
     {
       "id": "com_62904",
@@ -1748,7 +2161,11 @@
       "photo": "https://www.comuniate.com/caras3/3806.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 6.9,
+      "nextMatch": "vs ATH (F)",
+      "isHome": false,
+      "last5Avg": 6,
+      "matchesPlayed": 15
     },
     {
       "id": "com_20346",
@@ -1763,6 +2180,10 @@
       "status": "injured",
       "startProb": 0,
       "avg": 5.5,
+      "nextMatch": "vs GET (F)",
+      "isHome": false,
+      "last5Avg": 6.3,
+      "matchesPlayed": 11,
       "note": "SANCIÓN"
     },
     {
@@ -1777,13 +2198,17 @@
       "photo": "https://www.comuniate.com/caras3/4139.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.6,
+      "nextMatch": "vs RAY (F)",
+      "isHome": false,
+      "last5Avg": 3.5,
+      "matchesPlayed": 8
     },
     {
       "id": "com_36334",
       "name": "Adama Traoré",
       "pos": "DL",
-      "club": "DEP",
+      "club": "LAL",
       "clubFull": "Deportivo",
       "midweek": null,
       "value": 3780000,
@@ -1791,7 +2216,7 @@
       "photo": "https://www.comuniate.com/caras3/1801.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_28773",
@@ -1805,7 +2230,11 @@
       "photo": "https://www.comuniate.com/caras3/3331.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 7,
+      "nextMatch": "vs RMA (C)",
+      "isHome": true,
+      "last5Avg": 11,
+      "matchesPlayed": 9
     },
     {
       "id": "com_49382",
@@ -1819,7 +2248,11 @@
       "photo": "https://www.comuniate.com/caras3/3345.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.5,
+      "nextMatch": "vs BAR (F)",
+      "isHome": false,
+      "last5Avg": 5.6,
+      "matchesPlayed": 11
     },
     {
       "id": "com_361",
@@ -1833,7 +2266,11 @@
       "photo": "https://www.comuniate.com/caras3/1074.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.4,
+      "nextMatch": "vs RMA (C)",
+      "isHome": true,
+      "last5Avg": 4.4,
+      "matchesPlayed": 12
     },
     {
       "id": "com_12949",
@@ -1847,7 +2284,11 @@
       "photo": "https://www.comuniate.com/caras3/2596.png?v=3.97",
       "status": "doubt",
       "startProb": 50,
-      "avg": 5.5,
+      "avg": 6.4,
+      "nextMatch": "vs OSA (F)",
+      "isHome": false,
+      "last5Avg": 6,
+      "matchesPlayed": 9,
       "note": "Sobrecarga en el bíceps femoral · Duda para la jornada 15"
     },
     {
@@ -1862,7 +2303,11 @@
       "photo": "https://www.comuniate.com/caras3/2155.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5.3,
+      "nextMatch": "vs ATM (F)",
+      "isHome": false,
+      "last5Avg": 3.9,
+      "matchesPlayed": 13
     },
     {
       "id": "com_52372",
@@ -1876,13 +2321,17 @@
       "photo": "https://www.comuniate.com/caras3/3404.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.2,
+      "nextMatch": "vs GET (F)",
+      "isHome": false,
+      "last5Avg": 3.2,
+      "matchesPlayed": 14
     },
     {
       "id": "com_70950",
       "name": "Giacomo Quagliata",
       "pos": "DF",
-      "club": "DEP",
+      "club": "LAL",
       "clubFull": "Deportivo",
       "midweek": null,
       "value": 2310000,
@@ -1890,7 +2339,7 @@
       "photo": "https://www.comuniate.com/caras3/4047.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_71038",
@@ -1904,7 +2353,11 @@
       "photo": "https://www.comuniate.com/caras3/4082.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.1,
+      "nextMatch": "vs GET (F)",
+      "isHome": false,
+      "last5Avg": 4,
+      "matchesPlayed": 7
     },
     {
       "id": "com_15566",
@@ -1918,7 +2371,11 @@
       "photo": "https://www.comuniate.com/caras3/2727.png?v=3.97",
       "status": "injured",
       "startProb": 0,
-      "avg": 5.5,
+      "avg": 4.2,
+      "nextMatch": "vs VIL (F)",
+      "isHome": false,
+      "last5Avg": 5.5,
+      "matchesPlayed": 9,
       "note": "Lesión en el sóleo · Baja confirmada para la jornada 23"
     },
     {
@@ -1933,7 +2390,11 @@
       "photo": "https://www.comuniate.com/caras3/3578.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.8,
+      "nextMatch": "vs VIL (F)",
+      "isHome": false,
+      "last5Avg": 0.8,
+      "matchesPlayed": 13
     },
     {
       "id": "com_71574",
@@ -1947,7 +2408,11 @@
       "photo": "https://www.comuniate.com/caras3/4098.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.3,
+      "nextMatch": "vs CEL (C)",
+      "isHome": true,
+      "last5Avg": 3.5,
+      "matchesPlayed": 15
     },
     {
       "id": "com_56924",
@@ -1961,7 +2426,11 @@
       "photo": "https://www.comuniate.com/caras3/3574.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2.2,
+      "nextMatch": "vs RAY (F)",
+      "isHome": false,
+      "last5Avg": 0.5,
+      "matchesPlayed": 9
     },
     {
       "id": "com_55439",
@@ -1975,7 +2444,11 @@
       "photo": "https://www.comuniate.com/caras3/3484.png?v=3.97",
       "status": "doubt",
       "startProb": 50,
-      "avg": 5.5,
+      "avg": 4.4,
+      "nextMatch": "vs BAR (F)",
+      "isHome": false,
+      "last5Avg": 3,
+      "matchesPlayed": 7,
       "note": "Elongación en el recto anterior · Duda para la jornada 15"
     },
     {
@@ -1990,7 +2463,11 @@
       "photo": "https://www.comuniate.com/caras3/3216.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.9,
+      "nextMatch": "vs OSA (F)",
+      "isHome": false,
+      "last5Avg": 4,
+      "matchesPlayed": 13
     },
     {
       "id": "com_523868",
@@ -2004,7 +2481,9 @@
       "photo": "https://www.comuniate.com/caras3/4116.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2.3,
+      "last5Avg": 3,
+      "matchesPlayed": 13
     },
     {
       "id": "com_20449",
@@ -2018,7 +2497,11 @@
       "photo": "https://www.comuniate.com/caras3/2895.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5.4,
+      "nextMatch": "vs OSA (F)",
+      "isHome": false,
+      "last5Avg": 5.9,
+      "matchesPlayed": 14
     },
     {
       "id": "com_64200",
@@ -2032,14 +2515,18 @@
       "photo": "https://www.comuniate.com/caras3/3871.png?v=3.97",
       "status": "injured",
       "startProb": 0,
-      "avg": 5.5,
+      "avg": 2.5,
+      "nextMatch": "vs RAY (F)",
+      "isHome": false,
+      "last5Avg": 3.7,
+      "matchesPlayed": 12,
       "note": "Lesión en los isquiotibiales · Baja hasta finales de diciembre"
     },
     {
       "id": "com_13011",
       "name": "Fernando Calero",
       "pos": "DF",
-      "club": "MÁL",
+      "club": "LAL",
       "clubFull": "Málaga",
       "midweek": null,
       "value": 310000,
@@ -2047,7 +2534,7 @@
       "photo": "https://www.comuniate.com/caras3/2600.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_14811",
@@ -2061,7 +2548,11 @@
       "photo": "https://www.comuniate.com/caras3/2669.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.4,
+      "nextMatch": "vs RMA (C)",
+      "isHome": true,
+      "last5Avg": 4.3,
+      "matchesPlayed": 14
     },
     {
       "id": "com_53107",
@@ -2075,7 +2566,11 @@
       "photo": "https://www.comuniate.com/caras3/3433.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4,
+      "nextMatch": "vs RSO (C)",
+      "isHome": true,
+      "last5Avg": 3.5,
+      "matchesPlayed": 9
     },
     {
       "id": "com_64562",
@@ -2089,7 +2584,11 @@
       "photo": "https://www.comuniate.com/caras3/3891.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.6,
+      "nextMatch": "vs ATM (F)",
+      "isHome": false,
+      "last5Avg": 3.4,
+      "matchesPlayed": 14
     },
     {
       "id": "com_20131",
@@ -2103,14 +2602,18 @@
       "photo": "https://www.comuniate.com/caras3/2876.png?v=3.97",
       "status": "injured",
       "startProb": 0,
-      "avg": 5.5,
+      "avg": 3.5,
+      "nextMatch": "vs RAY (F)",
+      "isHome": false,
+      "last5Avg": 3.5,
+      "matchesPlayed": 11,
       "note": "Rotura de lig. cruzado anterior · Baja hasta junio"
     },
     {
       "id": "com_70945",
       "name": "Diego Villares",
       "pos": "MC",
-      "club": "DEP",
+      "club": "LAL",
       "clubFull": "Deportivo",
       "midweek": null,
       "value": 406000,
@@ -2118,13 +2621,13 @@
       "photo": "https://www.comuniate.com/caras3/4054.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_27869",
       "name": "Juan Berrocal",
       "pos": "DF",
-      "club": "MÁL",
+      "club": "LAL",
       "clubFull": "Málaga",
       "midweek": null,
       "value": 207000,
@@ -2132,7 +2635,7 @@
       "photo": "https://www.comuniate.com/caras3/3692.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_65704",
@@ -2146,7 +2649,11 @@
       "photo": "https://www.comuniate.com/caras3/3930.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5.4,
+      "nextMatch": "vs RSO (C)",
+      "isHome": true,
+      "last5Avg": 4.7,
+      "matchesPlayed": 14
     },
     {
       "id": "com_3728",
@@ -2160,7 +2667,11 @@
       "photo": "https://www.comuniate.com/caras3/2313.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5.6,
+      "nextMatch": "vs ATM (F)",
+      "isHome": false,
+      "last5Avg": 4.8,
+      "matchesPlayed": 11
     },
     {
       "id": "com_29",
@@ -2174,7 +2685,11 @@
       "photo": "https://www.comuniate.com/caras3/1995.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.5,
+      "nextMatch": "vs RMA (C)",
+      "isHome": true,
+      "last5Avg": 4.1,
+      "matchesPlayed": 14
     },
     {
       "id": "com_36048",
@@ -2188,7 +2703,11 @@
       "photo": "https://www.comuniate.com/caras3/3215.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.9,
+      "nextMatch": "vs ESP (C)",
+      "isHome": true,
+      "last5Avg": 5.1,
+      "matchesPlayed": 14
     },
     {
       "id": "com_1751425",
@@ -2202,7 +2721,11 @@
       "photo": "https://www.comuniate.com/caras3/4119.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3,
+      "nextMatch": "vs RAY (F)",
+      "isHome": false,
+      "last5Avg": 2.5,
+      "matchesPlayed": 5
     },
     {
       "id": "com_5920",
@@ -2216,7 +2739,11 @@
       "photo": "https://www.comuniate.com/caras3/2377.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2.5,
+      "nextMatch": "vs ESP (C)",
+      "isHome": true,
+      "last5Avg": 2.3,
+      "matchesPlayed": 8
     },
     {
       "id": "com_58958",
@@ -2230,7 +2757,11 @@
       "photo": "https://www.comuniate.com/caras3/3647.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 0.5,
+      "nextMatch": "vs LEV (C)",
+      "isHome": true,
+      "last5Avg": 0,
+      "matchesPlayed": 2
     },
     {
       "id": "com_48657",
@@ -2244,13 +2775,17 @@
       "photo": "https://www.comuniate.com/caras3/3298.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 12.1,
+      "nextMatch": "vs CEL (C)",
+      "isHome": true,
+      "last5Avg": 13,
+      "matchesPlayed": 14
     },
     {
       "id": "com_58820",
       "name": "Marc Casadó",
       "pos": "MC",
-      "club": "DEP",
+      "club": "LAL",
       "clubFull": "Deportivo",
       "midweek": null,
       "value": 1553000,
@@ -2258,7 +2793,7 @@
       "photo": "https://www.comuniate.com/caras3/3507.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_65625",
@@ -2272,7 +2807,11 @@
       "photo": "https://www.comuniate.com/caras3/3924.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.4,
+      "nextMatch": "vs RSO (C)",
+      "isHome": true,
+      "last5Avg": 2.8,
+      "matchesPlayed": 9
     },
     {
       "id": "com_70932",
@@ -2286,7 +2825,9 @@
       "photo": "https://www.comuniate.com/caras3/4127.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5,
+      "nextMatch": "vs ATH (F)",
+      "isHome": false
     },
     {
       "id": "com_5521760",
@@ -2300,7 +2841,7 @@
       "photo": "https://www.comuniate.com/caras3/0.png?v=1",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_3117",
@@ -2314,7 +2855,11 @@
       "photo": "https://www.comuniate.com/caras3/2301.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.5,
+      "nextMatch": "vs ELC (C)",
+      "isHome": true,
+      "last5Avg": 3.7,
+      "matchesPlayed": 4
     },
     {
       "id": "com_5916",
@@ -2328,7 +2873,9 @@
       "photo": "https://www.comuniate.com/caras3/2370.png?v=3.97",
       "status": "injured",
       "startProb": 0,
-      "avg": 5.5,
+      "avg": 2.4,
+      "last5Avg": 1.6,
+      "matchesPlayed": 10,
       "note": "Trabajo al margen · Disponible para la jornada 15"
     },
     {
@@ -2343,7 +2890,11 @@
       "photo": "https://www.comuniate.com/caras3/2591.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3,
+      "nextMatch": "vs RSO (C)",
+      "isHome": true,
+      "last5Avg": 3.6,
+      "matchesPlayed": 13
     },
     {
       "id": "com_59593",
@@ -2357,7 +2908,11 @@
       "photo": "https://www.comuniate.com/caras3/3697.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 7.3,
+      "nextMatch": "vs RSO (C)",
+      "isHome": true,
+      "last5Avg": 7,
+      "matchesPlayed": 4
     },
     {
       "id": "com_71530",
@@ -2371,7 +2926,11 @@
       "photo": "https://www.comuniate.com/caras3/3822.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.7,
+      "nextMatch": "vs RAY (F)",
+      "isHome": false,
+      "last5Avg": 4,
+      "matchesPlayed": 11
     },
     {
       "id": "com_71792",
@@ -2385,7 +2944,9 @@
       "photo": "https://www.comuniate.com/caras3/4025.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2,
+      "last5Avg": 1,
+      "matchesPlayed": 2
     },
     {
       "id": "com_12900",
@@ -2399,7 +2960,11 @@
       "photo": "https://www.comuniate.com/caras3/2565.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5.5,
+      "nextMatch": "vs ATH (F)",
+      "isHome": false,
+      "last5Avg": 5,
+      "matchesPlayed": 11
     },
     {
       "id": "com_22502",
@@ -2413,7 +2978,11 @@
       "photo": "https://www.comuniate.com/caras3/2943.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 6.9,
+      "nextMatch": "vs BET (C)",
+      "isHome": true,
+      "last5Avg": 5.7,
+      "matchesPlayed": 15
     },
     {
       "id": "com_56628",
@@ -2427,7 +2996,9 @@
       "photo": "https://www.comuniate.com/caras3/3562.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5.1,
+      "last5Avg": 4.7,
+      "matchesPlayed": 14
     },
     {
       "id": "com_68498",
@@ -2441,7 +3012,11 @@
       "photo": "https://www.comuniate.com/caras3/3971.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.9,
+      "nextMatch": "vs VAL (C)",
+      "isHome": true,
+      "last5Avg": 3,
+      "matchesPlayed": 9
     },
     {
       "id": "com_68835",
@@ -2455,7 +3030,11 @@
       "photo": "https://www.comuniate.com/caras3/3996.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2.3,
+      "nextMatch": "vs VIL (F)",
+      "isHome": false,
+      "last5Avg": 3.4,
+      "matchesPlayed": 10
     },
     {
       "id": "com_71140",
@@ -2469,7 +3048,11 @@
       "photo": "https://www.comuniate.com/caras3/4087.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.3,
+      "nextMatch": "vs ALA (F)",
+      "isHome": false,
+      "last5Avg": 4.8,
+      "matchesPlayed": 8
     },
     {
       "id": "com_61013",
@@ -2483,7 +3066,9 @@
       "photo": "https://www.comuniate.com/caras3/3780.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5,
+      "nextMatch": "vs ATM (F)",
+      "isHome": false
     },
     {
       "id": "com_68383",
@@ -2497,7 +3082,11 @@
       "photo": "https://www.comuniate.com/caras3/3962.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.9,
+      "nextMatch": "vs RAY (F)",
+      "isHome": false,
+      "last5Avg": 4.5,
+      "matchesPlayed": 12
     },
     {
       "id": "com_14379",
@@ -2511,14 +3100,18 @@
       "photo": "https://www.comuniate.com/caras3/2633.png?v=3.97",
       "status": "injured",
       "startProb": 0,
-      "avg": 5.5,
+      "avg": 3.8,
+      "nextMatch": "vs ELC (C)",
+      "isHome": true,
+      "last5Avg": 4.3,
+      "matchesPlayed": 6,
       "note": "Lesión de gemelo · Baja hasta mediados de diciembre"
     },
     {
       "id": "com_29223",
       "name": "Mario Soriano",
       "pos": "MC",
-      "club": "DEP",
+      "club": "LAL",
       "clubFull": "Deportivo",
       "midweek": null,
       "value": 11688000,
@@ -2526,7 +3119,7 @@
       "photo": "https://www.comuniate.com/caras3/4050.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_58467",
@@ -2540,7 +3133,9 @@
       "photo": "https://www.comuniate.com/caras3/3638.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.2,
+      "last5Avg": 4.8,
+      "matchesPlayed": 12
     },
     {
       "id": "com_28779",
@@ -2554,7 +3149,11 @@
       "photo": "https://www.comuniate.com/caras3/3188.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5.6,
+      "nextMatch": "vs RAY (F)",
+      "isHome": false,
+      "last5Avg": 3.6,
+      "matchesPlayed": 14
     },
     {
       "id": "com_58986",
@@ -2568,14 +3167,18 @@
       "photo": "https://www.comuniate.com/caras3/3651.png?v=3.97",
       "status": "doubt",
       "startProb": 50,
-      "avg": 5.5,
+      "avg": 2.5,
+      "nextMatch": "vs ELC (C)",
+      "isHome": true,
+      "last5Avg": 4.8,
+      "matchesPlayed": 12,
       "note": "Lesión en el sóleo · Duda para la jornada 15"
     },
     {
       "id": "com_71008",
       "name": "Rafita Garrido",
       "pos": "DF",
-      "club": "MÁL",
+      "club": "LAL",
       "clubFull": "Málaga",
       "midweek": null,
       "value": 1053000,
@@ -2583,7 +3186,7 @@
       "photo": "https://www.comuniate.com/caras3/4071.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_925296",
@@ -2597,7 +3200,11 @@
       "photo": "https://www.comuniate.com/caras3/4118.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2.8,
+      "nextMatch": "vs LEV (C)",
+      "isHome": true,
+      "last5Avg": 2.8,
+      "matchesPlayed": 10
     },
     {
       "id": "com_1256139",
@@ -2611,7 +3218,11 @@
       "photo": "https://www.comuniate.com/caras3/4121.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.9,
+      "nextMatch": "vs ALA (F)",
+      "isHome": false,
+      "last5Avg": 4.5,
+      "matchesPlayed": 7
     },
     {
       "id": "com_4836153",
@@ -2625,7 +3236,11 @@
       "photo": "https://www.comuniate.com/caras3/4157.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 6.2,
+      "nextMatch": "vs BET (C)",
+      "isHome": true,
+      "last5Avg": 7.3,
+      "matchesPlayed": 9
     },
     {
       "id": "com_23369",
@@ -2639,7 +3254,11 @@
       "photo": "https://www.comuniate.com/caras3/3017.png?v=3.97",
       "status": "doubt",
       "startProb": 50,
-      "avg": 5.5,
+      "avg": 5.3,
+      "nextMatch": "vs RSO (C)",
+      "isHome": true,
+      "last5Avg": 7,
+      "matchesPlayed": 6,
       "note": "Molestias musculares · Duda para la jornada 15"
     },
     {
@@ -2654,7 +3273,11 @@
       "photo": "https://www.comuniate.com/caras3/3728.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2.8,
+      "nextMatch": "vs RMA (C)",
+      "isHome": true,
+      "last5Avg": 3.8,
+      "matchesPlayed": 12
     },
     {
       "id": "com_5340038",
@@ -2668,7 +3291,11 @@
       "photo": "https://www.comuniate.com/caras3/4169.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.6,
+      "nextMatch": "vs GET (F)",
+      "isHome": false,
+      "last5Avg": 3,
+      "matchesPlayed": 5
     },
     {
       "id": "com_63406",
@@ -2682,7 +3309,11 @@
       "photo": "https://www.comuniate.com/caras3/3817.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.1,
+      "nextMatch": "vs ATH (F)",
+      "isHome": false,
+      "last5Avg": 3.4,
+      "matchesPlayed": 8
     },
     {
       "id": "com_71640",
@@ -2696,7 +3327,9 @@
       "photo": "https://www.comuniate.com/caras3/3951.png?v=3.97",
       "status": "injured",
       "startProb": 0,
-      "avg": 5.5,
+      "avg": 5.8,
+      "last5Avg": 5.8,
+      "matchesPlayed": 8,
       "note": "Luxación acromioclavicular · Baja hasta enero"
     },
     {
@@ -2711,7 +3344,11 @@
       "photo": "https://www.comuniate.com/caras3/1897.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.7,
+      "nextMatch": "vs BET (C)",
+      "isHome": true,
+      "last5Avg": 5.5,
+      "matchesPlayed": 15
     },
     {
       "id": "com_33734",
@@ -2725,7 +3362,11 @@
       "photo": "https://www.comuniate.com/caras3/3180.png?v=3.97",
       "status": "injured",
       "startProb": 0,
-      "avg": 5.5,
+      "avg": 6.4,
+      "nextMatch": "vs ATM (F)",
+      "isHome": false,
+      "last5Avg": 4.8,
+      "matchesPlayed": 11,
       "note": "Trabajo al margen · Disponible para la jornada 15"
     },
     {
@@ -2740,7 +3381,11 @@
       "photo": "https://www.comuniate.com/caras3/2764.png?v=3.97",
       "status": "injured",
       "startProb": 0,
-      "avg": 5.5,
+      "avg": 6.4,
+      "nextMatch": "vs LEV (C)",
+      "isHome": true,
+      "last5Avg": 6.1,
+      "matchesPlayed": 14,
       "note": "SANCIÓN"
     },
     {
@@ -2755,7 +3400,11 @@
       "photo": "https://www.comuniate.com/caras3/2416.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.3,
+      "nextMatch": "vs ALA (F)",
+      "isHome": false,
+      "last5Avg": 6.7,
+      "matchesPlayed": 7
     },
     {
       "id": "com_4753",
@@ -2769,7 +3418,11 @@
       "photo": "https://www.comuniate.com/caras3/2326.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2.4,
+      "nextMatch": "vs RMA (C)",
+      "isHome": true,
+      "last5Avg": 3.4,
+      "matchesPlayed": 9
     },
     {
       "id": "com_12902",
@@ -2783,7 +3436,9 @@
       "photo": "https://www.comuniate.com/caras3/2587.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5,
+      "nextMatch": "vs LEV (C)",
+      "isHome": true
     },
     {
       "id": "com_48203",
@@ -2797,7 +3452,11 @@
       "photo": "https://www.comuniate.com/caras3/3282.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.6,
+      "nextMatch": "vs VAL (C)",
+      "isHome": true,
+      "last5Avg": 5.6,
+      "matchesPlayed": 13
     },
     {
       "id": "com_52404",
@@ -2811,7 +3470,9 @@
       "photo": "https://www.comuniate.com/caras3/3416.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.2,
+      "last5Avg": 2.3,
+      "matchesPlayed": 5
     },
     {
       "id": "com_4836242",
@@ -2825,7 +3486,11 @@
       "photo": "https://www.comuniate.com/caras3/4159.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.8,
+      "nextMatch": "vs BAR (F)",
+      "isHome": false,
+      "last5Avg": 0,
+      "matchesPlayed": 6
     },
     {
       "id": "com_14791",
@@ -2839,7 +3504,11 @@
       "photo": "https://www.comuniate.com/caras3/2664.png?v=3.97",
       "status": "injured",
       "startProb": 0,
-      "avg": 5.5,
+      "avg": 1.4,
+      "nextMatch": "vs RMA (C)",
+      "isHome": true,
+      "last5Avg": 2.5,
+      "matchesPlayed": 5,
       "note": "Rotura de lig. cruzado anterior · Baja hasta mayo"
     },
     {
@@ -2854,7 +3523,11 @@
       "photo": "https://www.comuniate.com/caras3/3825.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5.8,
+      "nextMatch": "vs RAY (F)",
+      "isHome": false,
+      "last5Avg": 5.8,
+      "matchesPlayed": 12
     },
     {
       "id": "com_53143",
@@ -2868,7 +3541,11 @@
       "photo": "https://www.comuniate.com/caras3/3451.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2.9,
+      "nextMatch": "vs ESP (C)",
+      "isHome": true,
+      "last5Avg": 2.6,
+      "matchesPlayed": 14
     },
     {
       "id": "com_64459",
@@ -2882,7 +3559,11 @@
       "photo": "https://www.comuniate.com/caras3/3884.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5.5,
+      "nextMatch": "vs BET (C)",
+      "isHome": true,
+      "last5Avg": 5.8,
+      "matchesPlayed": 15
     },
     {
       "id": "com_4947931",
@@ -2896,7 +3577,11 @@
       "photo": "https://www.comuniate.com/caras3/4162.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2.3,
+      "nextMatch": "vs RAY (F)",
+      "isHome": false,
+      "last5Avg": 2.7,
+      "matchesPlayed": 8
     },
     {
       "id": "com_340",
@@ -2910,7 +3595,11 @@
       "photo": "https://www.comuniate.com/caras3/1249.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 6.4,
+      "nextMatch": "vs ATM (F)",
+      "isHome": false,
+      "last5Avg": 5.1,
+      "matchesPlayed": 13
     },
     {
       "id": "com_431",
@@ -2924,7 +3613,11 @@
       "photo": "https://www.comuniate.com/caras3/1952.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.7,
+      "nextMatch": "vs CEL (C)",
+      "isHome": true,
+      "last5Avg": 4.9,
+      "matchesPlayed": 12
     },
     {
       "id": "com_63784",
@@ -2938,7 +3631,11 @@
       "photo": "https://www.comuniate.com/caras3/3826.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 0,
+      "nextMatch": "vs RAY (F)",
+      "isHome": false,
+      "last5Avg": 0,
+      "matchesPlayed": 0
     },
     {
       "id": "com_65269",
@@ -2952,7 +3649,11 @@
       "photo": "https://www.comuniate.com/caras3/3915.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 1.2,
+      "nextMatch": "vs OSA (F)",
+      "isHome": false,
+      "last5Avg": 1,
+      "matchesPlayed": 5
     },
     {
       "id": "com_68711",
@@ -2966,7 +3667,11 @@
       "photo": "https://www.comuniate.com/caras3/3989.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 0,
+      "nextMatch": "vs BET (C)",
+      "isHome": true,
+      "last5Avg": 0,
+      "matchesPlayed": 0
     },
     {
       "id": "com_68716",
@@ -2980,7 +3685,11 @@
       "photo": "https://www.comuniate.com/caras3/3993.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.4,
+      "nextMatch": "vs OSA (F)",
+      "isHome": false,
+      "last5Avg": 5.1,
+      "matchesPlayed": 12
     },
     {
       "id": "com_59506",
@@ -2994,13 +3703,17 @@
       "photo": "https://www.comuniate.com/caras3/3686.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5,
+      "nextMatch": "vs BAR (F)",
+      "isHome": false,
+      "last5Avg": 4,
+      "matchesPlayed": 9
     },
     {
       "id": "com_71012",
       "name": "Carlos López",
       "pos": "PT",
-      "club": "MÁL",
+      "club": "LAL",
       "clubFull": "Málaga",
       "midweek": null,
       "value": 195000,
@@ -3008,7 +3721,7 @@
       "photo": "https://www.comuniate.com/caras3/4066.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_15653",
@@ -3022,7 +3735,11 @@
       "photo": "https://www.comuniate.com/caras3/2731.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 6,
+      "nextMatch": "vs BET (C)",
+      "isHome": true,
+      "last5Avg": 8,
+      "matchesPlayed": 15
     },
     {
       "id": "com_17623",
@@ -3036,7 +3753,11 @@
       "photo": "https://www.comuniate.com/caras3/2791.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 0,
+      "nextMatch": "vs ATH (F)",
+      "isHome": false,
+      "last5Avg": 0,
+      "matchesPlayed": 0
     },
     {
       "id": "com_71132",
@@ -3050,7 +3771,11 @@
       "photo": "https://www.comuniate.com/caras3/4085.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2.3,
+      "nextMatch": "vs ATM (F)",
+      "isHome": false,
+      "last5Avg": 3.3,
+      "matchesPlayed": 8
     },
     {
       "id": "com_17615",
@@ -3064,7 +3789,11 @@
       "photo": "https://www.comuniate.com/caras3/2774.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.1,
+      "nextMatch": "vs ELC (C)",
+      "isHome": true,
+      "last5Avg": 4.5,
+      "matchesPlayed": 8
     },
     {
       "id": "com_70638",
@@ -3078,7 +3807,11 @@
       "photo": "https://www.comuniate.com/caras3/4058.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5.6,
+      "nextMatch": "vs CEL (C)",
+      "isHome": true,
+      "last5Avg": 7.6,
+      "matchesPlayed": 14
     },
     {
       "id": "com_15107",
@@ -3092,13 +3825,17 @@
       "photo": "https://www.comuniate.com/caras3/2682.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.2,
+      "nextMatch": "vs ATH (F)",
+      "isHome": false,
+      "last5Avg": 4.3,
+      "matchesPlayed": 15
     },
     {
       "id": "com_71509",
       "name": "Kevin Sánchez",
       "pos": "DL",
-      "club": "DEP",
+      "club": "LAL",
       "clubFull": "Deportivo",
       "midweek": null,
       "value": 191000,
@@ -3106,7 +3843,7 @@
       "photo": "https://www.comuniate.com/images/camisetas/6.png?v=1",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_118",
@@ -3120,7 +3857,9 @@
       "photo": "https://www.comuniate.com/caras3/1599.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5,
+      "nextMatch": "vs ESP (C)",
+      "isHome": true
     },
     {
       "id": "com_392",
@@ -3134,7 +3873,11 @@
       "photo": "https://www.comuniate.com/caras3/1876.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.8,
+      "nextMatch": "vs ESP (C)",
+      "isHome": true,
+      "last5Avg": 5.6,
+      "matchesPlayed": 12
     },
     {
       "id": "com_14670",
@@ -3148,7 +3891,11 @@
       "photo": "https://www.comuniate.com/caras3/1400.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5.2,
+      "nextMatch": "vs ATH (F)",
+      "isHome": false,
+      "last5Avg": 5.1,
+      "matchesPlayed": 14
     },
     {
       "id": "com_63869",
@@ -3162,7 +3909,11 @@
       "photo": "https://www.comuniate.com/caras3/3837.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 0,
+      "nextMatch": "vs OSA (F)",
+      "isHome": false,
+      "last5Avg": 0,
+      "matchesPlayed": 0
     },
     {
       "id": "com_65721",
@@ -3176,7 +3927,11 @@
       "photo": "https://www.comuniate.com/caras3/3936.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3,
+      "nextMatch": "vs CEL (C)",
+      "isHome": true,
+      "last5Avg": 0,
+      "matchesPlayed": 1
     },
     {
       "id": "com_4947925",
@@ -3190,13 +3945,17 @@
       "photo": "https://www.comuniate.com/caras3/4141.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2.5,
+      "nextMatch": "vs CEL (C)",
+      "isHome": true,
+      "last5Avg": 5,
+      "matchesPlayed": 2
     },
     {
       "id": "com_4774",
       "name": "Álvaro Fernández",
       "pos": "PT",
-      "club": "DEP",
+      "club": "LAL",
       "clubFull": "Deportivo",
       "midweek": null,
       "value": 163000,
@@ -3204,7 +3963,7 @@
       "photo": "https://www.comuniate.com/caras3/2331.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_61297",
@@ -3218,7 +3977,11 @@
       "photo": "https://www.comuniate.com/caras3/3799.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2.3,
+      "nextMatch": "vs VIL (F)",
+      "isHome": false,
+      "last5Avg": 3,
+      "matchesPlayed": 3
     },
     {
       "id": "com_63727",
@@ -3232,7 +3995,11 @@
       "photo": "https://www.comuniate.com/caras3/3848.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.5,
+      "nextMatch": "vs ALA (F)",
+      "isHome": false,
+      "last5Avg": 2.8,
+      "matchesPlayed": 11
     },
     {
       "id": "com_70181",
@@ -3246,7 +4013,11 @@
       "photo": "https://www.comuniate.com/caras3/4014.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.7,
+      "nextMatch": "vs BET (C)",
+      "isHome": true,
+      "last5Avg": 3,
+      "matchesPlayed": 3
     },
     {
       "id": "com_70917",
@@ -3260,13 +4031,15 @@
       "photo": "https://www.comuniate.com/caras3/4061.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": -0.2,
+      "last5Avg": -1,
+      "matchesPlayed": 6
     },
     {
       "id": "com_70949",
       "name": "Dani Barcia",
       "pos": "DF",
-      "club": "DEP",
+      "club": "LAL",
       "clubFull": "Deportivo",
       "midweek": null,
       "value": 160000,
@@ -3274,13 +4047,13 @@
       "photo": "https://www.comuniate.com/caras3/4115.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_3848674",
       "name": "Matteo Prati",
       "pos": "MC",
-      "club": "RAC",
+      "club": "LAL",
       "clubFull": "Racing",
       "midweek": null,
       "value": 790000,
@@ -3288,7 +4061,7 @@
       "photo": "https://www.comuniate.com/caras3/4146.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_6034",
@@ -3302,7 +4075,11 @@
       "photo": "https://www.comuniate.com/caras3/2379.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 6.2,
+      "nextMatch": "vs ALA (F)",
+      "isHome": false,
+      "last5Avg": 6.7,
+      "matchesPlayed": 13
     },
     {
       "id": "com_8171",
@@ -3316,7 +4093,11 @@
       "photo": "https://www.comuniate.com/caras3/2447.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 1.4,
+      "nextMatch": "vs VAL (C)",
+      "isHome": true,
+      "last5Avg": 1.1,
+      "matchesPlayed": 12
     },
     {
       "id": "com_96",
@@ -3330,7 +4111,11 @@
       "photo": "https://www.comuniate.com/caras3/1842.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5.1,
+      "nextMatch": "vs ATM (F)",
+      "isHome": false,
+      "last5Avg": 5.5,
+      "matchesPlayed": 8
     },
     {
       "id": "com_15109",
@@ -3344,7 +4129,11 @@
       "photo": "https://www.comuniate.com/caras3/2684.png?v=3.97",
       "status": "injured",
       "startProb": 0,
-      "avg": 5.5,
+      "avg": 2.7,
+      "nextMatch": "vs ATM (F)",
+      "isHome": false,
+      "last5Avg": 3,
+      "matchesPlayed": 3,
       "note": "Lesión de rodilla · Baja hasta enero"
     },
     {
@@ -3359,14 +4148,18 @@
       "photo": "https://www.comuniate.com/caras3/4083.png?v=3.97",
       "status": "injured",
       "startProb": 0,
-      "avg": 5.5,
+      "avg": 3.4,
+      "nextMatch": "vs ALA (F)",
+      "isHome": false,
+      "last5Avg": 2.6,
+      "matchesPlayed": 11,
       "note": "Rotura de lig. cruzado anterior · Baja hasta junio"
     },
     {
       "id": "com_51060",
       "name": "Juan Cruz",
       "pos": "MC",
-      "club": "MÁL",
+      "club": "LAL",
       "clubFull": "Málaga",
       "midweek": null,
       "value": 163000,
@@ -3374,7 +4167,7 @@
       "photo": "https://www.comuniate.com/caras3/2571.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_65136",
@@ -3388,7 +4181,11 @@
       "photo": "https://www.comuniate.com/caras3/3902.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2.8,
+      "nextMatch": "vs OSA (F)",
+      "isHome": false,
+      "last5Avg": 3.8,
+      "matchesPlayed": 11
     },
     {
       "id": "com_67942",
@@ -3402,7 +4199,11 @@
       "photo": "https://www.comuniate.com/caras3/3597.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2.1,
+      "nextMatch": "vs ELC (C)",
+      "isHome": true,
+      "last5Avg": 3.8,
+      "matchesPlayed": 11
     },
     {
       "id": "com_308",
@@ -3416,7 +4217,11 @@
       "photo": "https://www.comuniate.com/caras3/1732.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.5,
+      "nextMatch": "vs VAL (C)",
+      "isHome": true,
+      "last5Avg": 5,
+      "matchesPlayed": 12
     },
     {
       "id": "com_8953",
@@ -3430,13 +4235,17 @@
       "photo": "https://www.comuniate.com/caras3/2453.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2.5,
+      "nextMatch": "vs GET (F)",
+      "isHome": false,
+      "last5Avg": 2.4,
+      "matchesPlayed": 12
     },
     {
       "id": "com_27516",
       "name": "Andrés Martín",
       "pos": "DL",
-      "club": "RAC",
+      "club": "LAL",
       "clubFull": "Racing",
       "midweek": null,
       "value": 939000,
@@ -3444,7 +4253,7 @@
       "photo": "https://www.comuniate.com/caras3/3109.png?v=3.97",
       "status": "injured",
       "startProb": 0,
-      "avg": 5.5,
+      "avg": 5,
       "note": "Lesión en los isquiotibiales · Baja hasta principios de diciembre"
     },
     {
@@ -3459,7 +4268,11 @@
       "photo": "https://www.comuniate.com/caras3/4084.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2.1,
+      "nextMatch": "vs ATH (F)",
+      "isHome": false,
+      "last5Avg": 2.2,
+      "matchesPlayed": 9
     },
     {
       "id": "com_14691",
@@ -3473,7 +4286,11 @@
       "photo": "https://www.comuniate.com/caras3/2655.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.7,
+      "nextMatch": "vs LEV (C)",
+      "isHome": true,
+      "last5Avg": 4.2,
+      "matchesPlayed": 12
     },
     {
       "id": "com_33896",
@@ -3487,7 +4304,11 @@
       "photo": "https://www.comuniate.com/caras3/3181.png?v=3.97",
       "status": "doubt",
       "startProb": 50,
-      "avg": 5.5,
+      "avg": 3.8,
+      "nextMatch": "vs RSO (C)",
+      "isHome": true,
+      "last5Avg": 5.3,
+      "matchesPlayed": 9,
       "note": "Molestias sin determinar · Duda para la jornada 15"
     },
     {
@@ -3502,7 +4323,11 @@
       "photo": "https://www.comuniate.com/images/camisetas/8.png?v=1",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 1.5,
+      "nextMatch": "vs VAL (C)",
+      "isHome": true,
+      "last5Avg": 0,
+      "matchesPlayed": 2
     },
     {
       "id": "com_40089",
@@ -3516,7 +4341,11 @@
       "photo": "https://www.comuniate.com/caras3/3270.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.9,
+      "nextMatch": "vs GET (F)",
+      "isHome": false,
+      "last5Avg": 5.7,
+      "matchesPlayed": 7
     },
     {
       "id": "com_67870",
@@ -3530,14 +4359,16 @@
       "photo": "https://www.comuniate.com/caras3/3846.png?v=3.97",
       "status": "doubt",
       "startProb": 50,
-      "avg": 5.5,
+      "avg": 5,
+      "nextMatch": "vs OSA (F)",
+      "isHome": false,
       "note": "Molestias sin determinar · Duda para la jornada 15"
     },
     {
       "id": "com_70936",
       "name": "Manu Hernando",
       "pos": "DF",
-      "club": "RAC",
+      "club": "LAL",
       "clubFull": "Racing",
       "midweek": null,
       "value": 193000,
@@ -3545,13 +4376,13 @@
       "photo": "https://www.comuniate.com/caras3/4034.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_71003",
       "name": "Diego Murillo",
       "pos": "DF",
-      "club": "MÁL",
+      "club": "LAL",
       "clubFull": "Málaga",
       "midweek": null,
       "value": 629000,
@@ -3559,7 +4390,7 @@
       "photo": "https://www.comuniate.com/caras3/4067.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_11186",
@@ -3573,7 +4404,11 @@
       "photo": "https://www.comuniate.com/caras3/2498.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.9,
+      "nextMatch": "vs GET (F)",
+      "isHome": false,
+      "last5Avg": 4,
+      "matchesPlayed": 7
     },
     {
       "id": "com_17568",
@@ -3587,7 +4422,11 @@
       "photo": "https://www.comuniate.com/caras3/2785.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.4,
+      "nextMatch": "vs ALA (F)",
+      "isHome": false,
+      "last5Avg": 3,
+      "matchesPlayed": 10
     },
     {
       "id": "com_55452",
@@ -3601,14 +4440,16 @@
       "photo": "https://www.comuniate.com/caras3/3487.png?v=3.97",
       "status": "injured",
       "startProb": 0,
-      "avg": 5.5,
+      "avg": 5,
+      "nextMatch": "vs GET (F)",
+      "isHome": false,
       "note": "Rotura de lig. cruzado anterior · Baja hasta diciembre"
     },
     {
       "id": "com_61167",
       "name": "Adam Aznou",
       "pos": "DF",
-      "club": "MÁL",
+      "club": "LAL",
       "clubFull": "Málaga",
       "midweek": null,
       "value": 189000,
@@ -3616,7 +4457,7 @@
       "photo": "https://www.comuniate.com/caras3/3788.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_270",
@@ -3630,7 +4471,11 @@
       "photo": "https://www.comuniate.com/caras3/1602.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.6,
+      "nextMatch": "vs ELC (C)",
+      "isHome": true,
+      "last5Avg": 5.1,
+      "matchesPlayed": 14
     },
     {
       "id": "com_65669",
@@ -3644,7 +4489,11 @@
       "photo": "https://www.comuniate.com/caras3/3926.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2.8,
+      "nextMatch": "vs OSA (F)",
+      "isHome": false,
+      "last5Avg": 0,
+      "matchesPlayed": 4
     },
     {
       "id": "com_70183",
@@ -3658,13 +4507,17 @@
       "photo": "https://www.comuniate.com/caras3/4015.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3,
+      "nextMatch": "vs LEV (C)",
+      "isHome": true,
+      "last5Avg": 0,
+      "matchesPlayed": 1
     },
     {
       "id": "com_71000",
       "name": "Rafa Rodriguez",
       "pos": "MC",
-      "club": "MÁL",
+      "club": "LAL",
       "clubFull": "Málaga",
       "midweek": null,
       "value": 188000,
@@ -3672,7 +4525,7 @@
       "photo": "https://www.comuniate.com/caras3/4076.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_71633",
@@ -3686,7 +4539,11 @@
       "photo": "https://www.comuniate.com/caras3/4102.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2.2,
+      "nextMatch": "vs RAY (F)",
+      "isHome": false,
+      "last5Avg": 2.3,
+      "matchesPlayed": 5
     },
     {
       "id": "com_63",
@@ -3700,7 +4557,11 @@
       "photo": "https://www.comuniate.com/caras3/1125.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 8.1,
+      "nextMatch": "vs ATM (F)",
+      "isHome": false,
+      "last5Avg": 7.8,
+      "matchesPlayed": 10
     },
     {
       "id": "com_561",
@@ -3714,7 +4575,11 @@
       "photo": "https://www.comuniate.com/caras3/2158.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5.4,
+      "nextMatch": "vs BET (C)",
+      "isHome": true,
+      "last5Avg": 4.5,
+      "matchesPlayed": 15
     },
     {
       "id": "com_1719",
@@ -3728,7 +4593,11 @@
       "photo": "https://www.comuniate.com/caras3/2251.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.3,
+      "nextMatch": "vs RAY (F)",
+      "isHome": false,
+      "last5Avg": 5,
+      "matchesPlayed": 12
     },
     {
       "id": "com_16868",
@@ -3742,7 +4611,11 @@
       "photo": "https://www.comuniate.com/caras3/2748.png?v=3.97",
       "status": "injured",
       "startProb": 0,
-      "avg": 5.5,
+      "avg": 2.7,
+      "nextMatch": "vs ESP (C)",
+      "isHome": true,
+      "last5Avg": 2,
+      "matchesPlayed": 9,
       "note": "Fractura de mandíbula · Puede competir con máscara"
     },
     {
@@ -3757,7 +4630,11 @@
       "photo": "https://www.comuniate.com/caras3/3018.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2,
+      "nextMatch": "vs ESP (C)",
+      "isHome": true,
+      "last5Avg": 3,
+      "matchesPlayed": 3
     },
     {
       "id": "com_28772",
@@ -3771,7 +4648,11 @@
       "photo": "https://www.comuniate.com/caras3/3168.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2,
+      "nextMatch": "vs RMA (C)",
+      "isHome": true,
+      "last5Avg": 2,
+      "matchesPlayed": 1
     },
     {
       "id": "com_35922",
@@ -3785,7 +4666,11 @@
       "photo": "https://www.comuniate.com/caras3/3204.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 1.3,
+      "nextMatch": "vs ALA (F)",
+      "isHome": false,
+      "last5Avg": 2,
+      "matchesPlayed": 4
     },
     {
       "id": "com_58436",
@@ -3799,7 +4684,11 @@
       "photo": "https://www.comuniate.com/caras3/3625.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2.8,
+      "nextMatch": "vs ELC (C)",
+      "isHome": true,
+      "last5Avg": 2.5,
+      "matchesPlayed": 11
     },
     {
       "id": "com_607",
@@ -3813,7 +4702,11 @@
       "photo": "https://www.comuniate.com/caras3/2204.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 1.8,
+      "nextMatch": "vs VAL (C)",
+      "isHome": true,
+      "last5Avg": 1.7,
+      "matchesPlayed": 5
     },
     {
       "id": "com_15338",
@@ -3827,7 +4720,11 @@
       "photo": "https://www.comuniate.com/caras3/2691.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.1,
+      "nextMatch": "vs BET (C)",
+      "isHome": true,
+      "last5Avg": 3.8,
+      "matchesPlayed": 10
     },
     {
       "id": "com_59534",
@@ -3841,13 +4738,17 @@
       "photo": "https://www.comuniate.com/caras3/3557.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.9,
+      "nextMatch": "vs GET (F)",
+      "isHome": false,
+      "last5Avg": 5.5,
+      "matchesPlayed": 10
     },
     {
       "id": "com_70255",
       "name": "Iker Luque",
       "pos": "MC",
-      "club": "RAC",
+      "club": "LAL",
       "clubFull": "Racing",
       "midweek": null,
       "value": 1316000,
@@ -3855,7 +4756,7 @@
       "photo": "https://www.comuniate.com/caras3/4017.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_5691",
@@ -3869,7 +4770,9 @@
       "photo": "https://www.comuniate.com/caras3/2350.png?v=3.97",
       "status": "injured",
       "startProb": 0,
-      "avg": 5.5,
+      "avg": 5,
+      "nextMatch": "vs VIL (F)",
+      "isHome": false,
       "note": "Rotura de lig. cruzado anterior · Baja confirmada para la jornada 23"
     },
     {
@@ -3884,7 +4787,11 @@
       "photo": "https://www.comuniate.com/caras3/2838.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2.4,
+      "nextMatch": "vs VAL (C)",
+      "isHome": true,
+      "last5Avg": 2.6,
+      "matchesPlayed": 11
     },
     {
       "id": "com_5517530",
@@ -3898,7 +4805,7 @@
       "photo": "https://www.comuniate.com/caras3/0.png?v=1",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_306",
@@ -3912,7 +4819,11 @@
       "photo": "https://www.comuniate.com/caras3/1679.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4,
+      "nextMatch": "vs ATM (F)",
+      "isHome": false,
+      "last5Avg": 5,
+      "matchesPlayed": 5
     },
     {
       "id": "com_5917",
@@ -3926,7 +4837,11 @@
       "photo": "https://www.comuniate.com/caras3/2371.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2.8,
+      "nextMatch": "vs VIL (F)",
+      "isHome": false,
+      "last5Avg": 1.6,
+      "matchesPlayed": 10
     },
     {
       "id": "com_60227",
@@ -3940,13 +4855,17 @@
       "photo": "https://www.comuniate.com/caras3/3731.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": -1,
+      "nextMatch": "vs CEL (C)",
+      "isHome": true,
+      "last5Avg": -1,
+      "matchesPlayed": 1
     },
     {
       "id": "com_70947",
       "name": "Noé Carrillo",
       "pos": "MC",
-      "club": "DEP",
+      "club": "LAL",
       "clubFull": "Deportivo",
       "midweek": null,
       "value": 160000,
@@ -3954,7 +4873,7 @@
       "photo": "https://www.comuniate.com/caras3/4052.png?v=3.97",
       "status": "injured",
       "startProb": 0,
-      "avg": 5.5,
+      "avg": 5,
       "note": "Lesión en el sóleo · Baja confirmada para la jornada 15"
     },
     {
@@ -3969,7 +4888,9 @@
       "photo": "https://www.comuniate.com/caras3/3087.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.3,
+      "last5Avg": 2.8,
+      "matchesPlayed": 9
     },
     {
       "id": "com_59395",
@@ -3983,7 +4904,11 @@
       "photo": "https://www.comuniate.com/caras3/3675.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2.9,
+      "nextMatch": "vs LEV (C)",
+      "isHome": true,
+      "last5Avg": 3.2,
+      "matchesPlayed": 13
     },
     {
       "id": "com_65188",
@@ -3997,13 +4922,17 @@
       "photo": "https://www.comuniate.com/caras3/4000.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 0,
+      "nextMatch": "vs ATH (F)",
+      "isHome": false,
+      "last5Avg": 0,
+      "matchesPlayed": 1
     },
     {
       "id": "com_71002",
       "name": "Ramón Enríquez",
       "pos": "MC",
-      "club": "MÁL",
+      "club": "LAL",
       "clubFull": "Málaga",
       "midweek": null,
       "value": 561000,
@@ -4011,7 +4940,7 @@
       "photo": "https://www.comuniate.com/caras3/4074.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_24742",
@@ -4025,7 +4954,11 @@
       "photo": "https://www.comuniate.com/caras3/3042.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 1.7,
+      "nextMatch": "vs LEV (C)",
+      "isHome": true,
+      "last5Avg": 3,
+      "matchesPlayed": 3
     },
     {
       "id": "com_25579",
@@ -4039,7 +4972,11 @@
       "photo": "https://www.comuniate.com/caras3/3072.png?v=3.97",
       "status": "injured",
       "startProb": 0,
-      "avg": 5.5,
+      "avg": 3.1,
+      "nextMatch": "vs RAY (F)",
+      "isHome": false,
+      "last5Avg": 2.8,
+      "matchesPlayed": 13,
       "note": "Rotura en el recto interno · Baja hasta finales de diciembre"
     },
     {
@@ -4054,13 +4991,17 @@
       "photo": "https://www.comuniate.com/caras3/3776.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4,
+      "nextMatch": "vs ATM (F)",
+      "isHome": false,
+      "last5Avg": 5,
+      "matchesPlayed": 5
     },
     {
       "id": "com_71010",
       "name": "Ángel Recio",
       "pos": "DF",
-      "club": "MÁL",
+      "club": "LAL",
       "clubFull": "Málaga",
       "midweek": null,
       "value": 586000,
@@ -4068,7 +5009,7 @@
       "photo": "https://www.comuniate.com/caras3/4069.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_7784",
@@ -4082,7 +5023,11 @@
       "photo": "https://www.comuniate.com/caras3/2428.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.5,
+      "nextMatch": "vs ALA (F)",
+      "isHome": false,
+      "last5Avg": 3,
+      "matchesPlayed": 8
     },
     {
       "id": "com_53111",
@@ -4096,7 +5041,11 @@
       "photo": "https://www.comuniate.com/caras3/3428.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 7.4,
+      "nextMatch": "vs ATM (F)",
+      "isHome": false,
+      "last5Avg": 8,
+      "matchesPlayed": 14
     },
     {
       "id": "com_68259",
@@ -4110,13 +5059,17 @@
       "photo": "https://www.comuniate.com/caras3/3953.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.6,
+      "nextMatch": "vs RSO (C)",
+      "isHome": true,
+      "last5Avg": 3.8,
+      "matchesPlayed": 10
     },
     {
       "id": "com_70941",
       "name": "Bil Nsongo",
       "pos": "DL",
-      "club": "DEP",
+      "club": "LAL",
       "clubFull": "Deportivo",
       "midweek": null,
       "value": 8984000,
@@ -4124,13 +5077,13 @@
       "photo": "https://www.comuniate.com/caras3/4056.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_70992",
       "name": "Chupete",
       "pos": "DL",
-      "club": "MÁL",
+      "club": "LAL",
       "clubFull": "Málaga",
       "midweek": null,
       "value": 1007000,
@@ -4138,7 +5091,7 @@
       "photo": "https://www.comuniate.com/caras3/4080.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_4947932",
@@ -4152,13 +5105,17 @@
       "photo": "https://www.comuniate.com/caras3/2567.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.2,
+      "nextMatch": "vs LEV (C)",
+      "isHome": true,
+      "last5Avg": 3.4,
+      "matchesPlayed": 9
     },
     {
       "id": "com_31128",
       "name": "Julen Lobete",
       "pos": "DL",
-      "club": "MÁL",
+      "club": "LAL",
       "clubFull": "Málaga",
       "midweek": null,
       "value": 160000,
@@ -4166,7 +5123,7 @@
       "photo": "https://www.comuniate.com/caras3/3145.png?v=3.97",
       "status": "injured",
       "startProb": 0,
-      "avg": 5.5,
+      "avg": 5,
       "note": "Rotura de lig. cruzado anterior · Baja hasta abril"
     },
     {
@@ -4181,7 +5138,11 @@
       "photo": "https://www.comuniate.com/caras3/3549.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.1,
+      "nextMatch": "vs RMA (C)",
+      "isHome": true,
+      "last5Avg": 4.7,
+      "matchesPlayed": 7
     },
     {
       "id": "com_3844425",
@@ -4195,7 +5156,11 @@
       "photo": "https://www.comuniate.com/caras3/4144.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3,
+      "nextMatch": "vs BAR (F)",
+      "isHome": false,
+      "last5Avg": 3,
+      "matchesPlayed": 8
     },
     {
       "id": "com_65727",
@@ -4209,7 +5174,11 @@
       "photo": "https://www.comuniate.com/caras3/3862.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2,
+      "nextMatch": "vs LEV (C)",
+      "isHome": true,
+      "last5Avg": 1.8,
+      "matchesPlayed": 11
     },
     {
       "id": "com_55666",
@@ -4223,7 +5192,11 @@
       "photo": "https://www.comuniate.com/caras3/3529.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5,
+      "nextMatch": "vs ATH (F)",
+      "isHome": false,
+      "last5Avg": 3.7,
+      "matchesPlayed": 7
     },
     {
       "id": "com_52371",
@@ -4237,7 +5210,11 @@
       "photo": "https://www.comuniate.com/caras3/3394.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.3,
+      "nextMatch": "vs ELC (C)",
+      "isHome": true,
+      "last5Avg": 3.4,
+      "matchesPlayed": 12
     },
     {
       "id": "com_19524",
@@ -4251,7 +5228,11 @@
       "photo": "https://www.comuniate.com/caras3/2847.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 0,
+      "nextMatch": "vs ATM (F)",
+      "isHome": false,
+      "last5Avg": 0,
+      "matchesPlayed": 0
     },
     {
       "id": "com_60859",
@@ -4265,7 +5246,9 @@
       "photo": "https://www.comuniate.com/caras3/3761.png?v=3.97",
       "status": "injured",
       "startProb": 0,
-      "avg": 5.5,
+      "avg": 5,
+      "nextMatch": "vs ESP (C)",
+      "isHome": true,
       "note": "Rotura de lig. cruzado anterior · Baja hasta abril"
     },
     {
@@ -4280,7 +5263,9 @@
       "photo": "https://www.comuniate.com/caras3/3840.png?v=3.97",
       "status": "doubt",
       "startProb": 50,
-      "avg": 5.5,
+      "avg": 5,
+      "nextMatch": "vs OSA (F)",
+      "isHome": false,
       "note": "Molestias sin determinar · Duda para la jornada 15"
     },
     {
@@ -4295,7 +5280,11 @@
       "photo": "https://www.comuniate.com/caras3/3276.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5,
+      "nextMatch": "vs ATH (F)",
+      "isHome": false,
+      "last5Avg": 5,
+      "matchesPlayed": 10
     },
     {
       "id": "com_64524",
@@ -4309,7 +5298,11 @@
       "photo": "https://www.comuniate.com/caras3/3888.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.5,
+      "nextMatch": "vs OSA (F)",
+      "isHome": false,
+      "last5Avg": 2.6,
+      "matchesPlayed": 10
     },
     {
       "id": "com_59633",
@@ -4323,7 +5316,9 @@
       "photo": "https://www.comuniate.com/caras3/3055.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2,
+      "last5Avg": 2,
+      "matchesPlayed": 5
     },
     {
       "id": "com_3848779",
@@ -4337,7 +5332,7 @@
       "photo": "https://www.comuniate.com/caras3/0.png?v=1",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_6035",
@@ -4351,7 +5346,11 @@
       "photo": "https://www.comuniate.com/caras3/2381.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 0,
+      "nextMatch": "vs BAR (F)",
+      "isHome": false,
+      "last5Avg": 0,
+      "matchesPlayed": 0
     },
     {
       "id": "com_69744",
@@ -4365,7 +5364,9 @@
       "photo": "https://www.comuniate.com/caras3/4003.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2.3,
+      "last5Avg": 2.5,
+      "matchesPlayed": 6
     },
     {
       "id": "com_25631",
@@ -4379,13 +5380,17 @@
       "photo": "https://www.comuniate.com/caras3/3074.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.3,
+      "nextMatch": "vs BAR (F)",
+      "isHome": false,
+      "last5Avg": 3,
+      "matchesPlayed": 14
     },
     {
       "id": "com_28774",
       "name": "Julen Agirrezabala",
       "pos": "PT",
-      "club": "RAC",
+      "club": "LAL",
       "clubFull": "Racing",
       "midweek": null,
       "value": 6337000,
@@ -4393,7 +5398,7 @@
       "photo": "https://www.comuniate.com/caras3/3140.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_28784",
@@ -4407,7 +5412,9 @@
       "photo": "https://www.comuniate.com/caras3/3238.png?v=3.97",
       "status": "injured",
       "startProb": 0,
-      "avg": 5.5,
+      "avg": 2.4,
+      "last5Avg": 2.7,
+      "matchesPlayed": 5,
       "note": "Fractura de tibia · Baja hasta junio"
     },
     {
@@ -4422,7 +5429,11 @@
       "photo": "https://www.comuniate.com/caras3/3160.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2.9,
+      "nextMatch": "vs CEL (C)",
+      "isHome": true,
+      "last5Avg": 2.3,
+      "matchesPlayed": 8
     },
     {
       "id": "com_54832",
@@ -4436,7 +5447,11 @@
       "photo": "https://www.comuniate.com/caras3/3458.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.9,
+      "nextMatch": "vs RSO (C)",
+      "isHome": true,
+      "last5Avg": 4.3,
+      "matchesPlayed": 11
     },
     {
       "id": "com_58951",
@@ -4450,7 +5465,11 @@
       "photo": "https://www.comuniate.com/caras3/3609.png?v=3.97",
       "status": "injured",
       "startProb": 0,
-      "avg": 5.5,
+      "avg": 3,
+      "nextMatch": "vs ATH (F)",
+      "isHome": false,
+      "last5Avg": 2.7,
+      "matchesPlayed": 5,
       "note": "Lesión en el abductor · Baja hasta principios de diciembre"
     },
     {
@@ -4465,13 +5484,17 @@
       "photo": "https://www.comuniate.com/caras3/3773.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5.9,
+      "nextMatch": "vs ALA (F)",
+      "isHome": false,
+      "last5Avg": 7,
+      "matchesPlayed": 14
     },
     {
       "id": "com_71795",
       "name": "Angeliño",
       "pos": "DF",
-      "club": "DEP",
+      "club": "LAL",
       "clubFull": "Deportivo",
       "midweek": null,
       "value": 207000,
@@ -4479,7 +5502,7 @@
       "photo": "https://www.comuniate.com/caras3/4107.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_1762",
@@ -4493,7 +5516,11 @@
       "photo": "https://www.comuniate.com/caras3/2241.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5.7,
+      "nextMatch": "vs RMA (C)",
+      "isHome": true,
+      "last5Avg": 5,
+      "matchesPlayed": 14
     },
     {
       "id": "com_19527",
@@ -4507,7 +5534,11 @@
       "photo": "https://www.comuniate.com/caras3/2851.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.1,
+      "nextMatch": "vs ELC (C)",
+      "isHome": true,
+      "last5Avg": 3.6,
+      "matchesPlayed": 14
     },
     {
       "id": "com_59064",
@@ -4521,7 +5552,11 @@
       "photo": "https://www.comuniate.com/caras3/3660.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 0,
+      "nextMatch": "vs VAL (C)",
+      "isHome": true,
+      "last5Avg": 0,
+      "matchesPlayed": 0
     },
     {
       "id": "com_11761",
@@ -4535,7 +5570,11 @@
       "photo": "https://www.comuniate.com/caras3/2545.png?v=3.97",
       "status": "injured",
       "startProb": 0,
-      "avg": 5.5,
+      "avg": 5,
+      "nextMatch": "vs ATM (F)",
+      "isHome": false,
+      "last5Avg": 5,
+      "matchesPlayed": 3,
       "note": "Trabajo al margen · Disponible para la jornada 15"
     },
     {
@@ -4550,7 +5589,11 @@
       "photo": "https://www.comuniate.com/caras3/2969.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 6.3,
+      "nextMatch": "vs CEL (C)",
+      "isHome": true,
+      "last5Avg": 5.9,
+      "matchesPlayed": 15
     },
     {
       "id": "com_59532",
@@ -4564,7 +5607,11 @@
       "photo": "https://www.comuniate.com/caras3/3688.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 0,
+      "nextMatch": "vs LEV (C)",
+      "isHome": true,
+      "last5Avg": 0,
+      "matchesPlayed": 0
     },
     {
       "id": "com_60861",
@@ -4578,7 +5625,11 @@
       "photo": "https://www.comuniate.com/caras3/3765.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 1.5,
+      "nextMatch": "vs BAR (F)",
+      "isHome": false,
+      "last5Avg": 1,
+      "matchesPlayed": 4
     },
     {
       "id": "com_61410",
@@ -4592,7 +5643,11 @@
       "photo": "https://www.comuniate.com/caras3/3796.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 0,
+      "nextMatch": "vs ESP (C)",
+      "isHome": true,
+      "last5Avg": 0,
+      "matchesPlayed": 0
     },
     {
       "id": "com_61093",
@@ -4606,7 +5661,11 @@
       "photo": "https://www.comuniate.com/caras3/3785.png?v=3.97",
       "status": "doubt",
       "startProb": 50,
-      "avg": 5.5,
+      "avg": 2,
+      "nextMatch": "vs RMA (C)",
+      "isHome": true,
+      "last5Avg": 1.2,
+      "matchesPlayed": 7,
       "note": "Lesión en los isquiotibiales · Duda para la jornada 15"
     },
     {
@@ -4621,7 +5680,11 @@
       "photo": "https://www.comuniate.com/caras3/1523.png?v=3.97",
       "status": "injured",
       "startProb": 0,
-      "avg": 5.5,
+      "avg": 3.3,
+      "nextMatch": "vs BAR (F)",
+      "isHome": false,
+      "last5Avg": 2.4,
+      "matchesPlayed": 12,
       "note": "Molestias sin determinar · Disponible para la jornada 15"
     },
     {
@@ -4636,7 +5699,11 @@
       "photo": "https://www.comuniate.com/caras3/1771.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.8,
+      "nextMatch": "vs LEV (C)",
+      "isHome": true,
+      "last5Avg": 3.7,
+      "matchesPlayed": 13
     },
     {
       "id": "com_71506",
@@ -4650,7 +5717,7 @@
       "photo": "https://www.comuniate.com/caras3/0.png?v=1",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_49296",
@@ -4664,7 +5731,11 @@
       "photo": "https://www.comuniate.com/caras3/3332.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 0.5,
+      "nextMatch": "vs LEV (C)",
+      "isHome": true,
+      "last5Avg": -1,
+      "matchesPlayed": 6
     },
     {
       "id": "com_5516712",
@@ -4678,7 +5749,7 @@
       "photo": "https://www.comuniate.com/caras3/0.png?v=1",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_4836172",
@@ -4692,13 +5763,15 @@
       "photo": "https://www.comuniate.com/caras3/4152.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2.6,
+      "last5Avg": 3.2,
+      "matchesPlayed": 9
     },
     {
       "id": "com_55966",
       "name": "Adrià Altimira",
       "pos": "DF",
-      "club": "DEP",
+      "club": "LAL",
       "clubFull": "Deportivo",
       "midweek": null,
       "value": 1179000,
@@ -4706,7 +5779,7 @@
       "photo": "https://www.comuniate.com/caras3/3514.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_64151",
@@ -4720,13 +5793,17 @@
       "photo": "https://www.comuniate.com/caras3/3868.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 1.5,
+      "nextMatch": "vs VAL (C)",
+      "isHome": true,
+      "last5Avg": 1.8,
+      "matchesPlayed": 8
     },
     {
       "id": "com_71139",
       "name": "Bright Ede",
       "pos": "DF",
-      "club": "DEP",
+      "club": "LAL",
       "clubFull": "Deportivo",
       "midweek": null,
       "value": 160000,
@@ -4734,7 +5811,7 @@
       "photo": "https://www.comuniate.com/caras3/4089.png?v=3.97",
       "status": "doubt",
       "startProb": 50,
-      "avg": 5.5,
+      "avg": 5,
       "note": "Lesión en el bíceps femoral · Duda para la jornada 15"
     },
     {
@@ -4749,7 +5826,11 @@
       "photo": "https://www.comuniate.com/caras3/2408.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.3,
+      "nextMatch": "vs ALA (F)",
+      "isHome": false,
+      "last5Avg": 2.8,
+      "matchesPlayed": 8
     },
     {
       "id": "com_11092",
@@ -4763,7 +5844,11 @@
       "photo": "https://www.comuniate.com/caras3/2491.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 0,
+      "nextMatch": "vs ALA (F)",
+      "isHome": false,
+      "last5Avg": 0,
+      "matchesPlayed": 0
     },
     {
       "id": "com_64468",
@@ -4777,7 +5862,11 @@
       "photo": "https://www.comuniate.com/caras3/3885.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.5,
+      "nextMatch": "vs ALA (F)",
+      "isHome": false,
+      "last5Avg": 2.6,
+      "matchesPlayed": 11
     },
     {
       "id": "com_71790",
@@ -4791,7 +5880,11 @@
       "photo": "https://www.comuniate.com/caras3/4105.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2.3,
+      "nextMatch": "vs VAL (C)",
+      "isHome": true,
+      "last5Avg": 2.7,
+      "matchesPlayed": 6
     },
     {
       "id": "com_78394",
@@ -4805,7 +5898,11 @@
       "photo": "https://www.comuniate.com/caras3/4110.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.3,
+      "nextMatch": "vs ESP (C)",
+      "isHome": true,
+      "last5Avg": 3.3,
+      "matchesPlayed": 9
     },
     {
       "id": "com_4888",
@@ -4819,7 +5916,11 @@
       "photo": "https://www.comuniate.com/caras3/2339.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5.2,
+      "nextMatch": "vs VIL (F)",
+      "isHome": false,
+      "last5Avg": 6.3,
+      "matchesPlayed": 14
     },
     {
       "id": "com_22668",
@@ -4833,7 +5934,11 @@
       "photo": "https://www.comuniate.com/caras3/2967.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2.9,
+      "nextMatch": "vs ELC (C)",
+      "isHome": true,
+      "last5Avg": 3.5,
+      "matchesPlayed": 11
     },
     {
       "id": "com_58992",
@@ -4847,7 +5952,11 @@
       "photo": "https://www.comuniate.com/caras3/3610.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2,
+      "nextMatch": "vs RMA (C)",
+      "isHome": true,
+      "last5Avg": 0,
+      "matchesPlayed": 1
     },
     {
       "id": "com_71649",
@@ -4861,7 +5970,11 @@
       "photo": "https://www.comuniate.com/caras3/4104.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.7,
+      "nextMatch": "vs RSO (C)",
+      "isHome": true,
+      "last5Avg": 5.2,
+      "matchesPlayed": 10
     },
     {
       "id": "com_5525296",
@@ -4875,7 +5988,7 @@
       "photo": "https://www.comuniate.com/caras3/0.png?v=1",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_564",
@@ -4889,7 +6002,11 @@
       "photo": "https://www.comuniate.com/caras3/2161.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5.6,
+      "nextMatch": "vs VIL (F)",
+      "isHome": false,
+      "last5Avg": 6.3,
+      "matchesPlayed": 14
     },
     {
       "id": "com_17452",
@@ -4903,7 +6020,11 @@
       "photo": "https://www.comuniate.com/caras3/2760.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3,
+      "nextMatch": "vs ATH (F)",
+      "isHome": false,
+      "last5Avg": 3,
+      "matchesPlayed": 2
     },
     {
       "id": "com_60290",
@@ -4917,7 +6038,11 @@
       "photo": "https://www.comuniate.com/caras3/3745.png?v=3.97",
       "status": "injured",
       "startProb": 0,
-      "avg": 5.5,
+      "avg": 0,
+      "nextMatch": "vs ATH (F)",
+      "isHome": false,
+      "last5Avg": 0,
+      "matchesPlayed": 0,
       "note": "Operado de la tibia · Baja hasta diciembre"
     },
     {
@@ -4932,7 +6057,11 @@
       "photo": "https://www.comuniate.com/caras3/4134.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3,
+      "nextMatch": "vs BET (C)",
+      "isHome": true,
+      "last5Avg": 3,
+      "matchesPlayed": 1
     },
     {
       "id": "com_48210",
@@ -4946,7 +6075,11 @@
       "photo": "https://www.comuniate.com/caras3/4099.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2.1,
+      "nextMatch": "vs ELC (C)",
+      "isHome": true,
+      "last5Avg": 1.5,
+      "matchesPlayed": 13
     },
     {
       "id": "com_56971",
@@ -4958,9 +6091,14 @@
       "value": 1212000,
       "trend24h": 17000,
       "photo": "https://www.comuniate.com/caras3/3542.png?v=3.97",
-      "status": "ok",
-      "startProb": 80,
-      "avg": 5.5
+      "status": "injured",
+      "startProb": 0,
+      "avg": 3,
+      "nextMatch": "vs VIL (F)",
+      "isHome": false,
+      "last5Avg": 2.8,
+      "matchesPlayed": 9,
+      "note": "Fatiga muscular · Disponible para la jornada 23"
     },
     {
       "id": "com_71179",
@@ -4974,14 +6112,18 @@
       "photo": "https://www.comuniate.com/caras3/4130.png?v=3.97",
       "status": "doubt",
       "startProb": 50,
-      "avg": 5.5,
+      "avg": 2.5,
+      "nextMatch": "vs CEL (C)",
+      "isHome": true,
+      "last5Avg": 2.5,
+      "matchesPlayed": 2,
       "note": "Sobrecarga muscular · Duda para la jornada 15"
     },
     {
       "id": "com_1737",
       "name": "Einar Galilea",
       "pos": "DF",
-      "club": "MÁL",
+      "club": "LAL",
       "clubFull": "Málaga",
       "midweek": null,
       "value": 176000,
@@ -4989,7 +6131,7 @@
       "photo": "https://www.comuniate.com/caras3/2261.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_18109",
@@ -5003,7 +6145,11 @@
       "photo": "https://www.comuniate.com/caras3/2812.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.2,
+      "nextMatch": "vs GET (F)",
+      "isHome": false,
+      "last5Avg": 4.8,
+      "matchesPlayed": 10
     },
     {
       "id": "com_59499",
@@ -5017,13 +6163,15 @@
       "photo": "https://www.comuniate.com/caras3/3685.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5,
+      "nextMatch": "vs ATM (F)",
+      "isHome": false
     },
     {
       "id": "com_71006",
       "name": "Álex Pastor",
       "pos": "DF",
-      "club": "MÁL",
+      "club": "LAL",
       "clubFull": "Málaga",
       "midweek": null,
       "value": 176000,
@@ -5031,13 +6179,13 @@
       "photo": "https://www.comuniate.com/caras3/4068.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_4947930",
       "name": "Jens-Lys Cajuste",
       "pos": "MC",
-      "club": "MÁL",
+      "club": "LAL",
       "clubFull": "Málaga",
       "midweek": null,
       "value": 294000,
@@ -5045,13 +6193,13 @@
       "photo": "https://www.comuniate.com/caras3/4161.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_364",
       "name": "Sergio Canales",
       "pos": "MC",
-      "club": "RAC",
+      "club": "LAL",
       "clubFull": "Racing",
       "midweek": null,
       "value": 10114000,
@@ -5059,7 +6207,7 @@
       "photo": "https://www.comuniate.com/caras3/947.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_15693",
@@ -5073,7 +6221,11 @@
       "photo": "https://www.comuniate.com/caras3/2736.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.6,
+      "nextMatch": "vs BAR (F)",
+      "isHome": false,
+      "last5Avg": 3.3,
+      "matchesPlayed": 12
     },
     {
       "id": "com_48194",
@@ -5087,7 +6239,11 @@
       "photo": "https://www.comuniate.com/caras3/3278.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.5,
+      "nextMatch": "vs BAR (F)",
+      "isHome": false,
+      "last5Avg": 4.2,
+      "matchesPlayed": 13
     },
     {
       "id": "com_71502",
@@ -5101,7 +6257,11 @@
       "photo": "https://www.comuniate.com/caras3/4097.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.4,
+      "nextMatch": "vs VAL (C)",
+      "isHome": true,
+      "last5Avg": 4.8,
+      "matchesPlayed": 13
     },
     {
       "id": "com_128",
@@ -5115,7 +6275,11 @@
       "photo": "https://www.comuniate.com/caras3/2009.png?v=3.97",
       "status": "injured",
       "startProb": 0,
-      "avg": 5.5,
+      "avg": 2,
+      "nextMatch": "vs BAR (F)",
+      "isHome": false,
+      "last5Avg": 2,
+      "matchesPlayed": 4,
       "note": "Molestias sin determinar · Disponible para la jornada 15"
     },
     {
@@ -5130,13 +6294,17 @@
       "photo": "https://www.comuniate.com/caras3/3121.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 0,
+      "nextMatch": "vs ATM (F)",
+      "isHome": false,
+      "last5Avg": 0,
+      "matchesPlayed": 0
     },
     {
       "id": "com_49275",
       "name": "André Almeida",
       "pos": "MC",
-      "club": "RAC",
+      "club": "LAL",
       "clubFull": "Racing",
       "midweek": null,
       "value": 297000,
@@ -5144,7 +6312,7 @@
       "photo": "https://www.comuniate.com/caras3/3325.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_53114",
@@ -5158,7 +6326,11 @@
       "photo": "https://www.comuniate.com/caras3/3444.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 8.8,
+      "nextMatch": "vs ATH (F)",
+      "isHome": false,
+      "last5Avg": 8.6,
+      "matchesPlayed": 14
     },
     {
       "id": "com_59126",
@@ -5172,7 +6344,11 @@
       "photo": "https://www.comuniate.com/caras3/3667.png?v=3.97",
       "status": "injured",
       "startProb": 0,
-      "avg": 5.5,
+      "avg": 6.3,
+      "nextMatch": "vs ESP (C)",
+      "isHome": true,
+      "last5Avg": 4.5,
+      "matchesPlayed": 4,
       "note": "Lesión en los isquiotibiales · Baja hasta mediados de diciembre"
     },
     {
@@ -5187,7 +6363,11 @@
       "photo": "https://www.comuniate.com/caras3/3807.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.3,
+      "nextMatch": "vs ALA (F)",
+      "isHome": false,
+      "last5Avg": 3.3,
+      "matchesPlayed": 12
     },
     {
       "id": "com_71642",
@@ -5201,7 +6381,11 @@
       "photo": "https://www.comuniate.com/caras3/4103.png?v=3.97",
       "status": "injured",
       "startProb": 0,
-      "avg": 5.5,
+      "avg": 0,
+      "nextMatch": "vs BAR (F)",
+      "isHome": false,
+      "last5Avg": 0,
+      "matchesPlayed": 1,
       "note": "Indisposición · Disponible para la jornada 15"
     },
     {
@@ -5216,7 +6400,11 @@
       "photo": "https://www.comuniate.com/caras3/4158.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.7,
+      "nextMatch": "vs OSA (F)",
+      "isHome": false,
+      "last5Avg": 7.6,
+      "matchesPlayed": 11
     },
     {
       "id": "com_4836189",
@@ -5230,7 +6418,11 @@
       "photo": "https://www.comuniate.com/caras3/4151.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 1.7,
+      "nextMatch": "vs GET (F)",
+      "isHome": false,
+      "last5Avg": 2,
+      "matchesPlayed": 6
     },
     {
       "id": "com_48205",
@@ -5244,7 +6436,11 @@
       "photo": "https://www.comuniate.com/caras3/3279.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2.9,
+      "nextMatch": "vs GET (F)",
+      "isHome": false,
+      "last5Avg": 3.8,
+      "matchesPlayed": 10
     },
     {
       "id": "com_53144",
@@ -5256,9 +6452,14 @@
       "value": 203000,
       "trend24h": 13000,
       "photo": "https://www.comuniate.com/caras3/3450.png?v=3.97",
-      "status": "ok",
-      "startProb": 80,
-      "avg": 5.5
+      "status": "doubt",
+      "startProb": 50,
+      "avg": 2.3,
+      "nextMatch": "vs ESP (C)",
+      "isHome": true,
+      "last5Avg": 3,
+      "matchesPlayed": 6,
+      "note": "Molestias en el aductor · Duda para la jornada 15"
     },
     {
       "id": "com_70923",
@@ -5272,13 +6473,15 @@
       "photo": "https://www.comuniate.com/caras3/4060.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5,
+      "nextMatch": "vs RAY (F)",
+      "isHome": false
     },
     {
       "id": "com_70929",
       "name": "Juan Carlos Arana",
       "pos": "DL",
-      "club": "RAC",
+      "club": "LAL",
       "clubFull": "Racing",
       "midweek": null,
       "value": 198000,
@@ -5286,7 +6489,7 @@
       "photo": "https://www.comuniate.com/caras3/4043.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_27425",
@@ -5298,9 +6501,14 @@
       "value": 1840000,
       "trend24h": 12000,
       "photo": "https://www.comuniate.com/caras3/1566.png?v=3.97",
-      "status": "ok",
-      "startProb": 80,
-      "avg": 5.5
+      "status": "injured",
+      "startProb": 0,
+      "avg": 4.2,
+      "nextMatch": "vs RMA (C)",
+      "isHome": true,
+      "last5Avg": 4.5,
+      "matchesPlayed": 12,
+      "note": "SANCIÓN"
     },
     {
       "id": "com_63868",
@@ -5314,7 +6522,11 @@
       "photo": "https://www.comuniate.com/caras3/3841.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.3,
+      "nextMatch": "vs BET (C)",
+      "isHome": true,
+      "last5Avg": 3.3,
+      "matchesPlayed": 8
     },
     {
       "id": "com_65104",
@@ -5328,7 +6540,11 @@
       "photo": "https://www.comuniate.com/caras3/3900.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 1.8,
+      "nextMatch": "vs LEV (C)",
+      "isHome": true,
+      "last5Avg": 1.7,
+      "matchesPlayed": 5
     },
     {
       "id": "com_22486",
@@ -5342,13 +6558,17 @@
       "photo": "https://www.comuniate.com/caras3/2924.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2.3,
+      "nextMatch": "vs RAY (F)",
+      "isHome": false,
+      "last5Avg": 2.3,
+      "matchesPlayed": 12
     },
     {
       "id": "com_29238",
       "name": "Arnau Comas",
       "pos": "DF",
-      "club": "DEP",
+      "club": "LAL",
       "clubFull": "Deportivo",
       "midweek": null,
       "value": 160000,
@@ -5356,7 +6576,7 @@
       "photo": "https://www.comuniate.com/caras3/4044.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_55045",
@@ -5370,13 +6590,17 @@
       "photo": "https://www.comuniate.com/caras3/3186.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2.2,
+      "nextMatch": "vs RAY (F)",
+      "isHome": false,
+      "last5Avg": 1.7,
+      "matchesPlayed": 5
     },
     {
       "id": "com_71004",
       "name": "Carlos Puga",
       "pos": "DF",
-      "club": "MÁL",
+      "club": "LAL",
       "clubFull": "Málaga",
       "midweek": null,
       "value": 1106000,
@@ -5384,13 +6608,13 @@
       "photo": "https://www.comuniate.com/caras3/4072.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_71343",
       "name": "Jonathan Asp Jensen",
       "pos": "MC",
-      "club": "DEP",
+      "club": "LAL",
       "clubFull": "Deportivo",
       "midweek": null,
       "value": 165000,
@@ -5398,7 +6622,7 @@
       "photo": "https://www.comuniate.com/caras3/4095.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_10967",
@@ -5412,7 +6636,11 @@
       "photo": "https://www.comuniate.com/caras3/2488.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.4,
+      "nextMatch": "vs VIL (F)",
+      "isHome": false,
+      "last5Avg": 5.7,
+      "matchesPlayed": 14
     },
     {
       "id": "com_28776",
@@ -5426,7 +6654,11 @@
       "photo": "https://www.comuniate.com/caras3/3174.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.7,
+      "nextMatch": "vs VIL (F)",
+      "isHome": false,
+      "last5Avg": 3.3,
+      "matchesPlayed": 10
     },
     {
       "id": "com_29205",
@@ -5440,7 +6672,11 @@
       "photo": "https://www.comuniate.com/caras3/3170.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2.7,
+      "nextMatch": "vs CEL (C)",
+      "isHome": true,
+      "last5Avg": 2.7,
+      "matchesPlayed": 3
     },
     {
       "id": "com_55743",
@@ -5454,13 +6690,17 @@
       "photo": "https://www.comuniate.com/caras3/3399.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.8,
+      "nextMatch": "vs RSO (C)",
+      "isHome": true,
+      "last5Avg": 7,
+      "matchesPlayed": 10
     },
     {
       "id": "com_70931",
       "name": "Maguette Gueye",
       "pos": "MC",
-      "club": "RAC",
+      "club": "LAL",
       "clubFull": "Racing",
       "midweek": null,
       "value": 160000,
@@ -5468,7 +6708,7 @@
       "photo": "https://www.comuniate.com/caras3/4040.png?v=3.97",
       "status": "injured",
       "startProb": 0,
-      "avg": 5.5,
+      "avg": 5,
       "note": "Rotura en los isquiotibiales · Baja hasta mediados de diciembre"
     },
     {
@@ -5483,7 +6723,11 @@
       "photo": "https://www.comuniate.com/caras3/3411.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.3,
+      "nextMatch": "vs ELC (C)",
+      "isHome": true,
+      "last5Avg": 4,
+      "matchesPlayed": 4
     },
     {
       "id": "com_56583",
@@ -5497,14 +6741,18 @@
       "photo": "https://www.comuniate.com/caras3/3555.png?v=3.97",
       "status": "injured",
       "startProb": 0,
-      "avg": 5.5,
+      "avg": 4.5,
+      "nextMatch": "vs LEV (C)",
+      "isHome": true,
+      "last5Avg": 6,
+      "matchesPlayed": 2,
       "note": "Fractura de tibia · Baja hasta enero"
     },
     {
       "id": "com_64038",
       "name": "José Salinas",
       "pos": "DF",
-      "club": "MÁL",
+      "club": "LAL",
       "clubFull": "Málaga",
       "midweek": null,
       "value": 160000,
@@ -5512,7 +6760,7 @@
       "photo": "https://www.comuniate.com/caras3/3845.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_65475",
@@ -5526,7 +6774,11 @@
       "photo": "https://www.comuniate.com/caras3/3603.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.1,
+      "nextMatch": "vs ELC (C)",
+      "isHome": true,
+      "last5Avg": 4,
+      "matchesPlayed": 12
     },
     {
       "id": "com_2196106",
@@ -5540,7 +6792,11 @@
       "photo": "https://www.comuniate.com/caras3/4135.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2.7,
+      "nextMatch": "vs VAL (C)",
+      "isHome": true,
+      "last5Avg": 3.3,
+      "matchesPlayed": 12
     },
     {
       "id": "com_56926",
@@ -5554,13 +6810,17 @@
       "photo": "https://www.comuniate.com/caras3/3509.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 6.3,
+      "nextMatch": "vs CEL (C)",
+      "isHome": true,
+      "last5Avg": 6.2,
+      "matchesPlayed": 11
     },
     {
       "id": "com_70953",
       "name": "Miguel Loureiro",
       "pos": "DF",
-      "club": "DEP",
+      "club": "LAL",
       "clubFull": "Deportivo",
       "midweek": null,
       "value": 1429000,
@@ -5568,7 +6828,7 @@
       "photo": "https://www.comuniate.com/caras3/4045.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_3848780",
@@ -5582,7 +6842,11 @@
       "photo": "https://www.comuniate.com/caras3/4142.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2.5,
+      "nextMatch": "vs RMA (C)",
+      "isHome": true,
+      "last5Avg": 2.8,
+      "matchesPlayed": 10
     },
     {
       "id": "com_19927",
@@ -5596,7 +6860,9 @@
       "photo": "https://www.comuniate.com/caras3/2865.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5,
+      "nextMatch": "vs ELC (C)",
+      "isHome": true
     },
     {
       "id": "com_65674",
@@ -5610,7 +6876,11 @@
       "photo": "https://www.comuniate.com/caras3/3927.png?v=3.97",
       "status": "doubt",
       "startProb": 50,
-      "avg": 5.5,
+      "avg": 6.6,
+      "nextMatch": "vs BAR (F)",
+      "isHome": false,
+      "last5Avg": 4.7,
+      "matchesPlayed": 7,
       "note": "Sometido a artroscopia en la rodilla · Duda para la jornada 15"
     },
     {
@@ -5625,7 +6895,11 @@
       "photo": "https://www.comuniate.com/caras3/3907.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2.3,
+      "nextMatch": "vs RAY (F)",
+      "isHome": false,
+      "last5Avg": 2,
+      "matchesPlayed": 6
     },
     {
       "id": "com_4836181",
@@ -5639,7 +6913,11 @@
       "photo": "https://www.comuniate.com/caras3/4156.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.4,
+      "nextMatch": "vs VAL (C)",
+      "isHome": true,
+      "last5Avg": 3.8,
+      "matchesPlayed": 10
     },
     {
       "id": "com_5298724",
@@ -5653,7 +6931,11 @@
       "photo": "https://www.comuniate.com/caras3/3752.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2.3,
+      "nextMatch": "vs GET (F)",
+      "isHome": false,
+      "last5Avg": 3.5,
+      "matchesPlayed": 3
     },
     {
       "id": "com_35059",
@@ -5667,7 +6949,11 @@
       "photo": "https://www.comuniate.com/caras3/3184.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.5,
+      "nextMatch": "vs BAR (F)",
+      "isHome": false,
+      "last5Avg": 1.2,
+      "matchesPlayed": 13
     },
     {
       "id": "com_59581",
@@ -5681,7 +6967,11 @@
       "photo": "https://www.comuniate.com/caras3/3695.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 0,
+      "nextMatch": "vs RSO (C)",
+      "isHome": true,
+      "last5Avg": -3,
+      "matchesPlayed": 4
     },
     {
       "id": "com_60210",
@@ -5695,7 +6985,11 @@
       "photo": "https://www.comuniate.com/caras3/3698.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2.9,
+      "nextMatch": "vs RSO (C)",
+      "isHome": true,
+      "last5Avg": 4.7,
+      "matchesPlayed": 7
     },
     {
       "id": "com_68640",
@@ -5709,7 +7003,11 @@
       "photo": "https://www.comuniate.com/caras3/3980.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5.1,
+      "nextMatch": "vs RSO (C)",
+      "isHome": true,
+      "last5Avg": 4.3,
+      "matchesPlayed": 13
     },
     {
       "id": "com_69281",
@@ -5723,7 +7021,11 @@
       "photo": "https://www.comuniate.com/caras3/3999.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.8,
+      "nextMatch": "vs RAY (F)",
+      "isHome": false,
+      "last5Avg": 6.2,
+      "matchesPlayed": 13
     },
     {
       "id": "com_78750",
@@ -5737,7 +7039,11 @@
       "photo": "https://www.comuniate.com/caras3/4111.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.5,
+      "nextMatch": "vs VAL (C)",
+      "isHome": true,
+      "last5Avg": 3.5,
+      "matchesPlayed": 11
     },
     {
       "id": "com_14432",
@@ -5751,7 +7057,11 @@
       "photo": "https://www.comuniate.com/caras3/2637.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2.2,
+      "nextMatch": "vs ALA (F)",
+      "isHome": false,
+      "last5Avg": 2.7,
+      "matchesPlayed": 5
     },
     {
       "id": "com_15345",
@@ -5765,7 +7075,11 @@
       "photo": "https://www.comuniate.com/caras3/2719.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2.8,
+      "nextMatch": "vs VIL (F)",
+      "isHome": false,
+      "last5Avg": 2.5,
+      "matchesPlayed": 6
     },
     {
       "id": "com_55454",
@@ -5779,7 +7093,11 @@
       "photo": "https://www.comuniate.com/caras3/3485.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.5,
+      "nextMatch": "vs VIL (F)",
+      "isHome": false,
+      "last5Avg": 3,
+      "matchesPlayed": 8
     },
     {
       "id": "com_432",
@@ -5793,7 +7111,11 @@
       "photo": "https://www.comuniate.com/caras3/1844.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2.4,
+      "nextMatch": "vs GET (F)",
+      "isHome": false,
+      "last5Avg": 3.8,
+      "matchesPlayed": 11
     },
     {
       "id": "com_19562",
@@ -5807,7 +7129,11 @@
       "photo": "https://www.comuniate.com/caras3/2852.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.1,
+      "nextMatch": "vs VIL (F)",
+      "isHome": false,
+      "last5Avg": 4.6,
+      "matchesPlayed": 10
     },
     {
       "id": "com_23147",
@@ -5821,7 +7147,11 @@
       "photo": "https://www.comuniate.com/caras3/3001.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2.6,
+      "nextMatch": "vs OSA (F)",
+      "isHome": false,
+      "last5Avg": 3.3,
+      "matchesPlayed": 13
     },
     {
       "id": "com_52375",
@@ -5835,14 +7165,18 @@
       "photo": "https://www.comuniate.com/caras3/3409.png?v=3.97",
       "status": "injured",
       "startProb": 0,
-      "avg": 5.5,
+      "avg": 11.7,
+      "nextMatch": "vs CEL (C)",
+      "isHome": true,
+      "last5Avg": 11.6,
+      "matchesPlayed": 15,
       "note": "Lesión en el bíceps femoral · Baja hasta finales de diciembre"
     },
     {
       "id": "com_70940",
       "name": "Zakaria Eddahchouri",
       "pos": "DL",
-      "club": "DEP",
+      "club": "LAL",
       "clubFull": "Deportivo",
       "midweek": null,
       "value": 266000,
@@ -5850,7 +7184,7 @@
       "photo": "https://www.comuniate.com/caras3/4057.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_17459",
@@ -5864,7 +7198,9 @@
       "photo": "https://www.comuniate.com/caras3/2769.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5,
+      "nextMatch": "vs ATH (F)",
+      "isHome": false
     },
     {
       "id": "com_29166",
@@ -5878,7 +7214,11 @@
       "photo": "https://www.comuniate.com/caras3/3214.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.2,
+      "nextMatch": "vs CEL (C)",
+      "isHome": true,
+      "last5Avg": 2.6,
+      "matchesPlayed": 14
     },
     {
       "id": "com_33726",
@@ -5892,13 +7232,17 @@
       "photo": "https://www.comuniate.com/caras3/3179.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.2,
+      "nextMatch": "vs BAR (F)",
+      "isHome": false,
+      "last5Avg": 1.5,
+      "matchesPlayed": 12
     },
     {
       "id": "com_4775",
       "name": "Aarón Martín",
       "pos": "DF",
-      "club": "RAC",
+      "club": "LAL",
       "clubFull": "Racing",
       "midweek": null,
       "value": 178000,
@@ -5906,7 +7250,7 @@
       "photo": "https://www.comuniate.com/caras3/2332.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_29222",
@@ -5920,7 +7264,11 @@
       "photo": "https://www.comuniate.com/caras3/3240.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 6.2,
+      "nextMatch": "vs BET (C)",
+      "isHome": true,
+      "last5Avg": 7,
+      "matchesPlayed": 15
     },
     {
       "id": "com_48556",
@@ -5934,7 +7282,11 @@
       "photo": "https://www.comuniate.com/caras3/3244.png?v=3.97",
       "status": "doubt",
       "startProb": 50,
-      "avg": 5.5,
+      "avg": 3.7,
+      "nextMatch": "vs CEL (C)",
+      "isHome": true,
+      "last5Avg": 2,
+      "matchesPlayed": 9,
       "note": "Molestias sin determinar · Duda para la jornada 15"
     },
     {
@@ -5949,7 +7301,11 @@
       "photo": "https://www.comuniate.com/caras3/3469.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 10.7,
+      "nextMatch": "vs ATH (F)",
+      "isHome": false,
+      "last5Avg": 8.4,
+      "matchesPlayed": 15
     },
     {
       "id": "com_60271",
@@ -5963,7 +7319,11 @@
       "photo": "https://www.comuniate.com/caras3/3738.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.1,
+      "nextMatch": "vs ALA (F)",
+      "isHome": false,
+      "last5Avg": 2.8,
+      "matchesPlayed": 7
     },
     {
       "id": "com_22885",
@@ -5977,13 +7337,17 @@
       "photo": "https://www.comuniate.com/caras3/2981.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.8,
+      "nextMatch": "vs OSA (F)",
+      "isHome": false,
+      "last5Avg": 5,
+      "matchesPlayed": 4
     },
     {
       "id": "com_30444",
       "name": "Leo Román",
       "pos": "PT",
-      "club": "DEP",
+      "club": "LAL",
       "clubFull": "Deportivo",
       "midweek": null,
       "value": 6350000,
@@ -5991,7 +7355,7 @@
       "photo": "https://www.comuniate.com/caras3/3213.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_55088",
@@ -6005,7 +7369,11 @@
       "photo": "https://www.comuniate.com/caras3/3477.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 6.3,
+      "nextMatch": "vs BAR (F)",
+      "isHome": false,
+      "last5Avg": 15,
+      "matchesPlayed": 3
     },
     {
       "id": "com_68465",
@@ -6019,7 +7387,11 @@
       "photo": "https://www.comuniate.com/caras3/4028.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2.7,
+      "nextMatch": "vs OSA (F)",
+      "isHome": false,
+      "last5Avg": 2.6,
+      "matchesPlayed": 11
     },
     {
       "id": "com_64458",
@@ -6033,7 +7405,11 @@
       "photo": "https://www.comuniate.com/caras3/3824.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 0,
+      "nextMatch": "vs RAY (F)",
+      "isHome": false,
+      "last5Avg": 0,
+      "matchesPlayed": 0
     },
     {
       "id": "com_17614",
@@ -6047,7 +7423,11 @@
       "photo": "https://www.comuniate.com/caras3/2395.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2.7,
+      "nextMatch": "vs ELC (C)",
+      "isHome": true,
+      "last5Avg": 2.3,
+      "matchesPlayed": 10
     },
     {
       "id": "com_65090",
@@ -6061,7 +7441,11 @@
       "photo": "https://www.comuniate.com/caras3/3895.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2.8,
+      "nextMatch": "vs GET (F)",
+      "isHome": false,
+      "last5Avg": 3.2,
+      "matchesPlayed": 13
     },
     {
       "id": "com_71141",
@@ -6075,7 +7459,11 @@
       "photo": "https://www.comuniate.com/caras3/4088.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 1.2,
+      "nextMatch": "vs VAL (C)",
+      "isHome": true,
+      "last5Avg": 2.3,
+      "matchesPlayed": 5
     },
     {
       "id": "com_5523151",
@@ -6089,7 +7477,7 @@
       "photo": "https://www.comuniate.com/caras3/0.png?v=1",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_17450",
@@ -6103,7 +7491,11 @@
       "photo": "https://www.comuniate.com/caras3/2504.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.5,
+      "nextMatch": "vs ATM (F)",
+      "isHome": false,
+      "last5Avg": 3,
+      "matchesPlayed": 4
     },
     {
       "id": "com_58125",
@@ -6117,7 +7509,11 @@
       "photo": "https://www.comuniate.com/caras3/3400.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 1,
+      "nextMatch": "vs VAL (C)",
+      "isHome": true,
+      "last5Avg": 2.3,
+      "matchesPlayed": 10
     },
     {
       "id": "com_58383",
@@ -6131,7 +7527,9 @@
       "photo": "https://www.comuniate.com/caras3/3636.png?v=3.97",
       "status": "injured",
       "startProb": 0,
-      "avg": 5.5,
+      "avg": 5,
+      "nextMatch": "vs VAL (C)",
+      "isHome": true,
       "note": "Rotura de ligamento cruzado y menisco · Baja hasta mayo 2027"
     },
     {
@@ -6146,7 +7544,11 @@
       "photo": "https://www.comuniate.com/caras3/3387.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 6,
+      "nextMatch": "vs RSO (C)",
+      "isHome": true,
+      "last5Avg": 5.2,
+      "matchesPlayed": 13
     },
     {
       "id": "com_59042",
@@ -6160,13 +7562,13 @@
       "photo": "https://www.comuniate.com/caras3/3655.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_70948",
       "name": "Lucas Noubi",
       "pos": "DF",
-      "club": "DEP",
+      "club": "LAL",
       "clubFull": "Deportivo",
       "midweek": null,
       "value": 160000,
@@ -6174,7 +7576,7 @@
       "photo": "https://www.comuniate.com/caras3/4046.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_71138",
@@ -6188,13 +7590,17 @@
       "photo": "https://www.comuniate.com/caras3/4086.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 1.4,
+      "nextMatch": "vs GET (F)",
+      "isHome": false,
+      "last5Avg": 0,
+      "matchesPlayed": 5
     },
     {
       "id": "com_71791",
       "name": "Pedro Felipe",
       "pos": "DF",
-      "club": "RAC",
+      "club": "LAL",
       "clubFull": "Racing",
       "midweek": null,
       "value": 741000,
@@ -6202,7 +7608,7 @@
       "photo": "https://www.comuniate.com/caras3/4101.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_1034",
@@ -6216,7 +7622,9 @@
       "photo": "https://www.comuniate.com/caras3/1112.png?v=3.97",
       "status": "injured",
       "startProb": 0,
-      "avg": 5.5,
+      "avg": 5,
+      "nextMatch": "vs VAL (C)",
+      "isHome": true,
       "note": "Lesión de rodilla · Baja indefinida"
     },
     {
@@ -6231,7 +7639,11 @@
       "photo": "https://www.comuniate.com/caras3/3665.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 0,
+      "nextMatch": "vs RMA (C)",
+      "isHome": true,
+      "last5Avg": 0,
+      "matchesPlayed": 0
     },
     {
       "id": "com_1684",
@@ -6245,14 +7657,16 @@
       "photo": "https://www.comuniate.com/caras3/2202.png?v=3.97",
       "status": "injured",
       "startProb": 0,
-      "avg": 5.5,
+      "avg": 5,
+      "nextMatch": "vs ALA (F)",
+      "isHome": false,
       "note": "Rotura completa del tendón proximal del bíceps femoral · Baja hasta diciembre"
     },
     {
       "id": "com_61012",
       "name": "Pablo García",
       "pos": "DL",
-      "club": "RAC",
+      "club": "LAL",
       "clubFull": "Racing",
       "midweek": null,
       "value": 5344000,
@@ -6260,7 +7674,7 @@
       "photo": "https://www.comuniate.com/caras3/3777.png?v=3.97",
       "status": "injured",
       "startProb": 0,
-      "avg": 5.5,
+      "avg": 5,
       "note": "Lesión en los isquiotibiales · Baja confirmada para la jornada 15"
     },
     {
@@ -6275,7 +7689,9 @@
       "photo": "https://www.comuniate.com/caras3/3909.png?v=3.97",
       "status": "injured",
       "startProb": 0,
-      "avg": 5.5,
+      "avg": 5,
+      "nextMatch": "vs CEL (C)",
+      "isHome": true,
       "note": "Rotura de lig. cruzado anterior · Baja hasta marzo"
     },
     {
@@ -6290,13 +7706,13 @@
       "photo": "https://www.comuniate.com/caras3/0.png?v=1",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_27861",
       "name": "Pablo Martínez",
       "pos": "MC",
-      "club": "MÁL",
+      "club": "LAL",
       "clubFull": "Málaga",
       "midweek": null,
       "value": 536000,
@@ -6304,7 +7720,7 @@
       "photo": "https://www.comuniate.com/caras3/2873.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_48554",
@@ -6318,7 +7734,11 @@
       "photo": "https://www.comuniate.com/caras3/3288.png?v=3.97",
       "status": "injured",
       "startProb": 0,
-      "avg": 5.5,
+      "avg": 0,
+      "nextMatch": "vs LEV (C)",
+      "isHome": true,
+      "last5Avg": 0,
+      "matchesPlayed": 0,
       "note": "Rotura de lig. cruzado anterior · Baja hasta agosto"
     },
     {
@@ -6333,7 +7753,11 @@
       "photo": "https://www.comuniate.com/caras3/3475.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 11,
+      "nextMatch": "vs VIL (F)",
+      "isHome": false,
+      "last5Avg": 11,
+      "matchesPlayed": 1
     },
     {
       "id": "com_7024",
@@ -6347,7 +7771,11 @@
       "photo": "https://www.comuniate.com/caras3/2415.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5.6,
+      "nextMatch": "vs ATH (F)",
+      "isHome": false,
+      "last5Avg": 6,
+      "matchesPlayed": 14
     },
     {
       "id": "com_63871",
@@ -6361,7 +7789,11 @@
       "photo": "https://www.comuniate.com/caras3/3842.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4,
+      "nextMatch": "vs OSA (F)",
+      "isHome": false,
+      "last5Avg": 5.3,
+      "matchesPlayed": 6
     },
     {
       "id": "com_68677",
@@ -6375,7 +7807,11 @@
       "photo": "https://www.comuniate.com/caras3/3985.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2.8,
+      "nextMatch": "vs ATM (F)",
+      "isHome": false,
+      "last5Avg": 3,
+      "matchesPlayed": 4
     },
     {
       "id": "com_71149",
@@ -6389,7 +7825,11 @@
       "photo": "https://www.comuniate.com/caras3/4091.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2.5,
+      "nextMatch": "vs ALA (F)",
+      "isHome": false,
+      "last5Avg": 2,
+      "matchesPlayed": 8
     },
     {
       "id": "com_609",
@@ -6403,7 +7843,11 @@
       "photo": "https://www.comuniate.com/caras3/2206.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5.6,
+      "nextMatch": "vs VAL (C)",
+      "isHome": true,
+      "last5Avg": 6.3,
+      "matchesPlayed": 14
     },
     {
       "id": "com_64382",
@@ -6417,13 +7861,15 @@
       "photo": "https://www.comuniate.com/caras3/3875.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.9,
+      "last5Avg": 4.4,
+      "matchesPlayed": 14
     },
     {
       "id": "com_70998",
       "name": "Izan Merino",
       "pos": "MC",
-      "club": "MÁL",
+      "club": "LAL",
       "clubFull": "Málaga",
       "midweek": null,
       "value": 195000,
@@ -6431,7 +7877,7 @@
       "photo": "https://www.comuniate.com/caras3/4073.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_63780",
@@ -6445,7 +7891,11 @@
       "photo": "https://www.comuniate.com/caras3/3832.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.7,
+      "nextMatch": "vs ATH (F)",
+      "isHome": false,
+      "last5Avg": 4.3,
+      "matchesPlayed": 10
     },
     {
       "id": "com_64411",
@@ -6459,7 +7909,11 @@
       "photo": "https://www.comuniate.com/caras3/3812.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.5,
+      "nextMatch": "vs ESP (C)",
+      "isHome": true,
+      "last5Avg": 3.8,
+      "matchesPlayed": 11
     },
     {
       "id": "com_67580",
@@ -6473,13 +7927,17 @@
       "photo": "https://www.comuniate.com/caras3/3940.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 0,
+      "nextMatch": "vs LEV (C)",
+      "isHome": true,
+      "last5Avg": 0,
+      "matchesPlayed": 0
     },
     {
       "id": "com_70993",
       "name": "Haitam Abaida",
       "pos": "DL",
-      "club": "MÁL",
+      "club": "LAL",
       "clubFull": "Málaga",
       "midweek": null,
       "value": 173000,
@@ -6487,7 +7945,7 @@
       "photo": "https://www.comuniate.com/caras3/4079.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_51134",
@@ -6501,7 +7959,11 @@
       "photo": "https://www.comuniate.com/caras3/3356.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.6,
+      "nextMatch": "vs BAR (F)",
+      "isHome": false,
+      "last5Avg": 2.2,
+      "matchesPlayed": 11
     },
     {
       "id": "com_42",
@@ -6515,7 +7977,11 @@
       "photo": "https://www.comuniate.com/caras3/1083.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5.8,
+      "nextMatch": "vs BET (C)",
+      "isHome": true,
+      "last5Avg": 7,
+      "matchesPlayed": 12
     },
     {
       "id": "com_13005",
@@ -6529,7 +7995,11 @@
       "photo": "https://www.comuniate.com/caras3/2611.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 7,
+      "nextMatch": "vs ATH (F)",
+      "isHome": false,
+      "last5Avg": 7,
+      "matchesPlayed": 1
     },
     {
       "id": "com_18004",
@@ -6543,7 +8013,11 @@
       "photo": "https://www.comuniate.com/caras3/2808.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 7.3,
+      "nextMatch": "vs ELC (C)",
+      "isHome": true,
+      "last5Avg": 7.6,
+      "matchesPlayed": 14
     },
     {
       "id": "com_68516",
@@ -6557,7 +8031,7 @@
       "photo": "https://www.comuniate.com/caras3/0.png?v=1",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_15344",
@@ -6571,7 +8045,11 @@
       "photo": "https://www.comuniate.com/caras3/2718.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2,
+      "nextMatch": "vs ATH (F)",
+      "isHome": false,
+      "last5Avg": 2,
+      "matchesPlayed": 7
     },
     {
       "id": "com_28619",
@@ -6585,7 +8063,11 @@
       "photo": "https://www.comuniate.com/caras3/3130.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 1.9,
+      "nextMatch": "vs LEV (C)",
+      "isHome": true,
+      "last5Avg": 2.8,
+      "matchesPlayed": 9
     },
     {
       "id": "com_64199",
@@ -6599,7 +8081,9 @@
       "photo": "https://www.comuniate.com/caras3/3512.png?v=3.97",
       "status": "injured",
       "startProb": 0,
-      "avg": 5.5,
+      "avg": 5,
+      "nextMatch": "vs RMA (C)",
+      "isHome": true,
       "note": "Rotura de lig. cruzado anterior · Baja hasta enero 2027"
     },
     {
@@ -6614,7 +8098,11 @@
       "photo": "https://www.comuniate.com/caras3/4112.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2.6,
+      "nextMatch": "vs OSA (F)",
+      "isHome": false,
+      "last5Avg": 5,
+      "matchesPlayed": 8
     },
     {
       "id": "com_63866",
@@ -6628,7 +8116,11 @@
       "photo": "https://www.comuniate.com/caras3/3843.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 4.6,
+      "nextMatch": "vs BAR (F)",
+      "isHome": false,
+      "last5Avg": 5.5,
+      "matchesPlayed": 5
     },
     {
       "id": "com_5525212",
@@ -6642,7 +8134,7 @@
       "photo": "https://www.comuniate.com/caras3/0.png?v=1",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_65724",
@@ -6656,7 +8148,9 @@
       "photo": "https://www.comuniate.com/caras3/3932.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 0,
+      "last5Avg": 0,
+      "matchesPlayed": 0
     },
     {
       "id": "com_22471",
@@ -6670,13 +8164,17 @@
       "photo": "https://www.comuniate.com/caras3/2918.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3,
+      "nextMatch": "vs VIL (F)",
+      "isHome": false,
+      "last5Avg": 3,
+      "matchesPlayed": 1
     },
     {
       "id": "com_22595",
       "name": "Joaquín Muñoz",
       "pos": "MC",
-      "club": "MÁL",
+      "club": "LAL",
       "clubFull": "Málaga",
       "midweek": null,
       "value": 186000,
@@ -6684,7 +8182,7 @@
       "photo": "https://www.comuniate.com/caras3/2950.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_59642",
@@ -6698,7 +8196,11 @@
       "photo": "https://www.comuniate.com/caras3/3705.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 0,
+      "nextMatch": "vs BET (C)",
+      "isHome": true,
+      "last5Avg": 0,
+      "matchesPlayed": 0
     },
     {
       "id": "com_3046",
@@ -6712,7 +8214,11 @@
       "photo": "https://www.comuniate.com/caras3/2293.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3,
+      "nextMatch": "vs OSA (F)",
+      "isHome": false,
+      "last5Avg": 4,
+      "matchesPlayed": 4
     },
     {
       "id": "com_68361",
@@ -6726,13 +8232,17 @@
       "photo": "https://www.comuniate.com/caras3/3958.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 2.6,
+      "nextMatch": "vs ESP (C)",
+      "isHome": true,
+      "last5Avg": 3.6,
+      "matchesPlayed": 10
     },
     {
       "id": "com_70927",
       "name": "Giorgi Guliashvili",
       "pos": "DL",
-      "club": "RAC",
+      "club": "LAL",
       "clubFull": "Racing",
       "midweek": null,
       "value": 183000,
@@ -6740,7 +8250,7 @@
       "photo": "https://www.comuniate.com/caras3/4042.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_217",
@@ -6754,7 +8264,11 @@
       "photo": "https://www.comuniate.com/caras3/1780.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 0,
+      "nextMatch": "vs GET (F)",
+      "isHome": false,
+      "last5Avg": 0,
+      "matchesPlayed": 0
     },
     {
       "id": "com_29402",
@@ -6768,7 +8282,11 @@
       "photo": "https://www.comuniate.com/caras3/3135.png?v=3.97",
       "status": "injured",
       "startProb": 0,
-      "avg": 5.5,
+      "avg": 2,
+      "nextMatch": "vs LEV (C)",
+      "isHome": true,
+      "last5Avg": 3,
+      "matchesPlayed": 6,
       "note": "Calambres en los isquiotibiales · Disponible para la jornada 15"
     },
     {
@@ -6783,7 +8301,11 @@
       "photo": "https://www.comuniate.com/caras3/3833.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.4,
+      "nextMatch": "vs VIL (F)",
+      "isHome": false,
+      "last5Avg": 4,
+      "matchesPlayed": 11
     },
     {
       "id": "com_65476",
@@ -6797,13 +8319,17 @@
       "photo": "https://www.comuniate.com/caras3/3920.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 3.3,
+      "nextMatch": "vs ALA (F)",
+      "isHome": false,
+      "last5Avg": 4,
+      "matchesPlayed": 9
     },
     {
       "id": "com_70943",
       "name": "David Mella",
       "pos": "MC",
-      "club": "DEP",
+      "club": "LAL",
       "clubFull": "Deportivo",
       "midweek": null,
       "value": 200000,
@@ -6811,7 +8337,7 @@
       "photo": "https://www.comuniate.com/caras3/4051.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     },
     {
       "id": "com_3688394",
@@ -6825,7 +8351,11 @@
       "photo": "https://www.comuniate.com/caras3/4143.png?v=3.97",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 0,
+      "nextMatch": "vs GET (F)",
+      "isHome": false,
+      "last5Avg": 0,
+      "matchesPlayed": 0
     },
     {
       "id": "com_5521763",
@@ -6839,7 +8369,7 @@
       "photo": "https://www.comuniate.com/caras3/0.png?v=1",
       "status": "ok",
       "startProb": 80,
-      "avg": 5.5
+      "avg": 5
     }
   ],
   "news": [
