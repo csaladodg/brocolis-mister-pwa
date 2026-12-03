@@ -937,15 +937,15 @@ function renderRivalDetail(rival) {
     const avatarPlayer = matchLive ? { ...p, photo: matchLive.photo || p.photo } : p;
 
     row.innerHTML = `
-      <div class="row-left">
+      <button type="button" class="row-left" data-edit-clause="${p.id}" style="flex:1; text-align:left;" title="Toca para ajustar la cláusula">
         ${renderPlayerAvatar(avatarPlayer, 'sm')}
         <div class="row-info">
           <div class="row-name">${escapeHtml(p.name)} · ${escapeHtml(p.pos)} · ${escapeHtml(p.club)}</div>
           <div class="row-meta">
-            Cláusula <button type="button" class="btn-clause-edit ${p.affordable ? 'trend-up' : 'trend-down'}" data-edit-clause="${p.id}" title="Editar cláusula">${formatShortM(p.clausePrice)}</button> · ${formatAvg(p.analysis.xPts)} xPts (${p.xPtsPerMillion}/M€)
+            Cláusula <strong class="${p.affordable ? 'trend-up' : 'trend-down'}">${formatShortM(p.clausePrice)}</strong> · ${formatAvg(p.analysis.xPts)} xPts (${p.xPtsPerMillion}/M€)
           </div>
         </div>
-      </div>
+      </button>
       <div class="row-right">
         <button type="button" class="btn-small primary" data-sim-clause="${p.id}">Simular</button>
         <button type="button" class="btn-small danger" data-del-rp="${p.id}" aria-label="Quitar ${escapeHtml(p.name)}">×</button>
@@ -953,9 +953,10 @@ function renderRivalDetail(rival) {
     `;
 
     row.querySelector('[data-edit-clause]').addEventListener('click', () => {
-      editingClauseContext = { rivalId: rival.id, playerId: p.id };
-      document.getElementById('clause-dialog-subtitle').textContent = `${p.name} (${rival.name})`;
-      document.getElementById('clause-input').value = p.clausePrice || Math.round((p.value || 1000000) * 1.5);
+      const baseVal = p.value || 1000000;
+      editingClauseContext = { rivalId: rival.id, playerId: p.id, baseValue: baseVal };
+      document.getElementById('clause-dialog-subtitle').textContent = `${p.name} (${rival.name}) · Valor ${formatShortM(baseVal)}`;
+      document.getElementById('clause-input').value = p.clausePrice || Math.round(baseVal * 1.5);
       document.getElementById('clause-dialog').showModal();
     });
 
@@ -1600,14 +1601,80 @@ document.getElementById('btn-delete-rival').addEventListener('click', () => {
   );
 });
 
+function addPlayerToActiveRival(targetPlayer) {
+  if (!activeRivalId) return;
+  const rival = getRivalsList().find((r) => r.id === activeRivalId);
+  if (!rival) return;
+  rival.players = rival.players || [];
+  if (rival.players.some((p) => normalizeText(p.name) === normalizeText(targetPlayer.name))) {
+    showToast(`${targetPlayer.name} ya está en ${rival.name}`);
+    return;
+  }
+  rival.players.push({
+    ...targetPlayer,
+    clausePrice: Math.round((targetPlayer.value || 1000000) * 1.5),
+  });
+  saveState();
+  renderRivals();
+  showToast(`${targetPlayer.name} añadido a ${rival.name}`);
+}
+
+function renderRivalSearchResults(query) {
+  const container = document.getElementById('rival-search-results');
+  if (!container) return;
+  const q = normalizeText(query);
+  if (!q) {
+    container.classList.add('hidden');
+    container.innerHTML = '';
+    return;
+  }
+  const matches = getAllSearchablePlayers()
+    .filter((p) => normalizeText(p.name).includes(q) || normalizeText(p.club).includes(q))
+    .slice(0, 6);
+
+  container.classList.remove('hidden');
+  container.innerHTML = '';
+  if (matches.length === 0) {
+    container.innerHTML = '<p class="muted-copy">Sin coincidencias. Pulsa "Añadir" para meterlo manualmente.</p>';
+    return;
+  }
+  const rival = getRivalsList().find((r) => r.id === activeRivalId);
+  matches.forEach((p) => {
+    const alreadyIn = rival && (rival.players || []).some((x) => normalizeText(x.name) === normalizeText(p.name));
+    const row = document.createElement('div');
+    row.className = 'player-row';
+    row.innerHTML = `
+      <div class="row-left">
+        ${renderPlayerAvatar(p, 'sm')}
+        <div class="row-info">
+          <div class="row-name">${escapeHtml(p.name)} · ${escapeHtml(p.pos)} · ${escapeHtml(p.club)}</div>
+          <div class="row-meta">Valor ${formatShortM(p.value)} · Cláusula +50 %: ${formatShortM(Math.round((p.value || 1000000) * 1.5))}</div>
+        </div>
+      </div>
+      <button type="button" class="btn-small primary" ${alreadyIn ? 'disabled' : ''}>${alreadyIn ? 'En equipo' : '+ Añadir'}</button>
+    `;
+    const btn = row.querySelector('button');
+    if (!alreadyIn) {
+      btn.addEventListener('click', () => {
+        addPlayerToActiveRival(p);
+        document.getElementById('rival-player-input').value = '';
+        renderRivalSearchResults('');
+      });
+    }
+    container.appendChild(row);
+  });
+}
+
+document.getElementById('rival-player-input').addEventListener('input', (e) => {
+  renderRivalSearchResults(e.target.value);
+});
+
 document.getElementById('add-rival-player-form').addEventListener('submit', (e) => {
   e.preventDefault();
   const input = document.getElementById('rival-player-input');
   const rawName = input.value.trim();
   const q = normalizeText(rawName);
   if (!q || !activeRivalId) return;
-  const rival = getRivalsList().find((r) => r.id === activeRivalId);
-  if (!rival) return;
 
   const match = getAllSearchablePlayers().find((p) => normalizeText(p.name).includes(q));
   const targetPlayer = match || {
@@ -1622,23 +1689,18 @@ document.getElementById('add-rival-player-form').addEventListener('submit', (e) 
     status: 'ok',
   };
 
-  rival.players = rival.players || [];
-  if (rival.players.some((p) => normalizeText(p.name) === normalizeText(targetPlayer.name))) {
-    showToast(`${targetPlayer.name} ya está en ${rival.name}`);
-    return;
-  }
-  rival.players.push({
-    ...targetPlayer,
-    clausePrice: Math.round((targetPlayer.value || 1000000) * 1.5),
-  });
+  addPlayerToActiveRival(targetPlayer);
   input.value = '';
-  saveState();
-  renderRivals();
-  showToast(
-    match
-      ? `${targetPlayer.name} añadido a ${rival.name}`
-      : `${targetPlayer.name} añadido manualmente (toca su cláusula para ajustar)`
-  );
+  renderRivalSearchResults('');
+});
+
+document.querySelectorAll('[data-clause-pct]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    if (!editingClauseContext) return;
+    const pct = Number(btn.dataset.clausePct) || 50;
+    const base = editingClauseContext.baseValue || 1000000;
+    document.getElementById('clause-input').value = Math.round(base * (1 + pct / 100));
+  });
 });
 
 // Agente IA Copiloto
