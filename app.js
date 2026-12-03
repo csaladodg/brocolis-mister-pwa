@@ -62,13 +62,15 @@ function loadState() {
           ...r,
           players: (r.players || []).map((p) => ({ ...p, midweek: getClubMidweek(p.club) })),
         }));
-        const hermosillaSeed = RIVALS.find((r) => r.id === 'riv_hermosilla');
-        if (hermosillaSeed) {
-          const existingH = parsed.rivals.find((r) => normalizeText(r.name).includes('hermosilla'));
-          if (!existingH) {
-            parsed.rivals.push(structuredClone(hermosillaSeed));
-          } else if ((existingH.players || []).length < hermosillaSeed.players.length) {
-            existingH.players = structuredClone(hermosillaSeed.players);
+        for (const seedId of ['riv_hermosilla', 'riv_adrian_sousa']) {
+          const seed = RIVALS.find((r) => r.id === seedId);
+          if (!seed) continue;
+          const key = normalizeText(seed.name);
+          const existingR = parsed.rivals.find((r) => normalizeText(r.name).includes(key));
+          if (!existingR) {
+            parsed.rivals.push(structuredClone(seed));
+          } else if ((existingR.players || []).length < seed.players.length) {
+            existingR.players = structuredClone(seed.players);
           }
         }
       }

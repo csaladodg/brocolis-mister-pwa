@@ -123,6 +123,27 @@ export const RIVALS = [
       { id: 'h_zabiri', name: 'Y. Zabiri', pos: 'DL', club: 'RAC', avg: 7.8, startProb: 90, value: 21892500, clausePrice: 32838750 },
     ],
   },
+  {
+    id: 'riv_adrian_sousa',
+    name: 'Adrian Sousa',
+    estimatedCash: 3000000,
+    lastMatchPts: 0,
+    players: [
+      { id: 'as_soria', name: 'D. Soria', pos: 'PT', club: 'GET', avg: 5.6, startProb: 90, value: 10061000, clausePrice: 15091500 },
+      { id: 'as_laporte', name: 'A. Laporte', pos: 'DF', club: 'ATH', avg: 3.8, startProb: 80, value: 10766000, clausePrice: 16149000 },
+      { id: 'as_mandi', name: 'A. Mandi', pos: 'DF', club: 'LEV', avg: 4.2, startProb: 80, value: 2643000, clausePrice: 3964500 },
+      { id: 'as_salinas', name: 'J. Salinas', pos: 'DF', club: 'RAC', avg: 2.8, startProb: 75, value: 2207000, clausePrice: 3310500 },
+      { id: 'as_tchouameni', name: 'A. Tchouaméni', pos: 'MC', club: 'RMA', avg: 5.0, startProb: 85, value: 11500000, clausePrice: 17250000 },
+      { id: 'as_dsuarez', name: 'D. Suárez', pos: 'MC', club: 'ALA', avg: 4.8, startProb: 80, value: 1148000, clausePrice: 1722000 },
+      { id: 'as_dejong', name: 'F. De Jong', pos: 'MC', club: 'BAR', avg: 5.0, startProb: 0, status: 'injured', value: 6862000, clausePrice: 10293000 },
+      { id: 'as_gorrotxategi', name: 'J. Gorrotxategi', pos: 'MC', club: 'RSO', avg: 3.4, startProb: 75, value: 1946000, clausePrice: 2919000 },
+      { id: 'as_klee', name: 'K. Lee', pos: 'MC', club: 'ATM', avg: 6.0, startProb: 85, value: 13919000, clausePrice: 20878500 },
+      { id: 'as_agoume', name: 'L. Agoumé', pos: 'MC', club: 'SEV', avg: 5.1, startProb: 85, value: 10264000, clausePrice: 15396000 },
+      { id: 'as_iromero', name: 'I. Romero', pos: 'DL', club: 'SEV', avg: 4.7, startProb: 85, value: 4305000, clausePrice: 6457500 },
+      { id: 'as_mbappe', name: 'K. Mbappé', pos: 'DL', club: 'RMA', avg: 10.7, startProb: 95, value: 25230000, clausePrice: 37845000 },
+      { id: 'as_sadiq', name: 'U. Sadiq', pos: 'DL', club: 'VAL', avg: 3.9, startProb: 50, status: 'doubt', value: 1314000, clausePrice: 1971000 },
+    ],
+  },
 ];
 
 export const PLAYER_CATALOG = [
