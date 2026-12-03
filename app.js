@@ -697,7 +697,8 @@ function renderMarket() {
               ${
                 alreadyOwned
                   ? '<button type="button" class="btn-small" disabled>En tu plantilla</button>'
-                  : `<button type="button" class="btn-small primary" data-buy="${m.id}">Fichar (${formatShortM(m.suggestedBid)})</button>`
+                  : `<button type="button" class="btn-small primary" data-buy="${m.id}">Fichar (${formatShortM(m.suggestedBid)})</button>
+                     <button type="button" class="btn-small" data-add-direct="${m.id}">+ Al equipo</button>`
               }
             </div>`
           : ''
@@ -717,6 +718,24 @@ function renderMarket() {
     const buyBtn = card.querySelector('[data-buy]');
     if (buyBtn) {
       buyBtn.addEventListener('click', () => buyMarketPlayer(m));
+    }
+
+    const addDirectBtn = card.querySelector('[data-add-direct]');
+    if (addDirectBtn) {
+      addDirectBtn.addEventListener('click', () => {
+        if (state.squad.length >= LEAGUE_RULES.maxSquad) {
+          showToast(`Límite de ${LEAGUE_RULES.maxSquad} jugadores alcanzado en Brócolis`);
+          return;
+        }
+        if (state.squad.some((p) => p.id === m.id)) {
+          showToast(`${m.name} ya está en tu plantilla`);
+          return;
+        }
+        state.squad.push({ ...m, cards: 0, form: 'up', starter: false });
+        saveState();
+        renderAll();
+        showToast(`${m.name} añadido a tu equipo`);
+      });
     }
 
     const delMktBtn = card.querySelector('[data-remove-mkt]');
@@ -1200,7 +1219,7 @@ function renderSearchResults(query) {
   }
 
   matches.forEach((p) => {
-    const inSquad = state.squad.some((s) => s.id === p.id);
+    const inMarket = getActiveMarket().some((m) => normalizeText(m.name) === normalizeText(p.name) && m.club === p.club);
     const row = document.createElement('div');
     row.className = 'player-row';
     row.innerHTML = `
@@ -1214,9 +1233,9 @@ function renderSearchResults(query) {
       <div class="row-right">
         <button type="button" class="btn-small" data-sim-search="${p.id}">Simular</button>
         ${
-          inSquad
-            ? '<button type="button" class="btn-small" disabled>En equipo</button>'
-            : `<button type="button" class="btn-small primary" data-add-search="${p.id}">+ Añadir</button>`
+          inMarket
+            ? '<button type="button" class="btn-small" disabled>En mercado</button>'
+            : `<button type="button" class="btn-small primary" data-add-search="${p.id}">+ Al mercado</button>`
         }
       </div>
     `;
@@ -1231,15 +1250,13 @@ function renderSearchResults(query) {
     const addBtn = row.querySelector('[data-add-search]');
     if (addBtn) {
       addBtn.addEventListener('click', () => {
-        if (state.squad.length >= LEAGUE_RULES.maxSquad) {
-          showToast(`Límite de ${LEAGUE_RULES.maxSquad} jugadores alcanzado en Brócolis`);
-          return;
-        }
-        state.squad.push({ ...p, cards: p.cards || 0, form: p.form || 'steady', starter: false });
+        const existing = Array.isArray(state.customMarket) ? state.customMarket : [];
+        const { merged } = mergeUniquePlayers(existing, [enrichToMarketPlayer(p)]);
+        state.customMarket = merged;
         saveState();
         renderAll();
         renderSearchResults(document.getElementById('player-search-input').value);
-        showToast(`${p.name} añadido a tu plantilla`);
+        showToast(`${p.name} añadido al mercado`);
       });
     }
 
